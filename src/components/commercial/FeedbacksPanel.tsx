@@ -75,7 +75,7 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
 
   return (
     <div className="space-y-6">
-      <Panel title="Registrar feedback" subtitle="Feedback voluntário e autêntico, pelo canal interno. A cada 6 aprovados = R$ 50 (E.4). Uma paciente por mês.">
+      <Panel title="Registrar feedback" subtitle="O que a paciente falou espontaneamente. A cada 6 feedbacks aprovados no mês, R$ 50 de bônus.">
         <div className="grid gap-3 md:grid-cols-[1fr_140px]">
           <div>
             <label>Paciente</label>
@@ -99,7 +99,7 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
         </div>
       </Panel>
 
-      <Panel title="Feedbacks do mês" subtitle={`${rows.length} registrados • ${approvedCount} aprovados`}>
+      <Panel title="Feedbacks do mês" subtitle={`${rows.length} registrados, ${approvedCount} aprovados`}>
         {loading ? (
           <Empty>Carregando...</Empty>
         ) : rows.length === 0 ? (
@@ -117,7 +117,7 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
                     </span>
                   </p>
                   <p className="mt-1 whitespace-pre-line text-[12px] text-brand-text/75">{row.content}</p>
-                  <p className="mt-1 text-[11px] text-brand-taupe">{fmtDate(row.createdAt)} • {row.sellerName}</p>
+                  <p className="mt-1 text-[11px] text-brand-taupe">{fmtDate(row.createdAt)}, por {row.sellerName}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {isAdmin && (

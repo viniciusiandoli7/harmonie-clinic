@@ -109,6 +109,21 @@ export async function buildDailySummary(seller: Seller, day: string, cycleStart:
 
 export type DailySummary = Awaited<ReturnType<typeof buildDailySummary>>;
 
+/**
+ * Ciclo e meta definidos pela Dra. que cobrem o dia. Sem ciclo cadastrado, usa o mês
+ * corrente e a meta padrão.
+ */
+export async function getActiveCycle(day: string) {
+  const noon = new Date(`${day}T12:00:00-03:00`);
+  const cycle = await prisma.commercialCycle.findFirst({
+    where: { start: { lte: noon }, end: { gte: noon } },
+    orderBy: { updatedAt: "desc" },
+  });
+  if (cycle) return { id: cycle.id, start: cycle.start, end: cycle.end, goal: cycle.goal, defined: true };
+  const fallback = defaultCycle(day);
+  return { id: null, start: fallback.start, end: fallback.end, goal: DEFAULT_CYCLE_GOAL, defined: false };
+}
+
 /** Relatório do dia (ou rascunho pré-preenchido com o ciclo e as pendências em aberto do último dia). */
 export async function getDailyDraft(seller: Seller, day: string) {
   const existing = await prisma.dailyReport.findUnique({ where: { sellerName_date: { sellerName: seller.name, date: day } } });
@@ -119,14 +134,15 @@ export async function getDailyDraft(seller: Seller, day: string) {
         orderBy: { date: "desc" },
       });
 
-  const fallback = defaultCycle(day);
-  const cycleStart = existing?.cycleStart ?? previous?.cycleStart ?? fallback.start;
-  const cycleEnd = existing?.cycleEnd ?? previous?.cycleEnd ?? fallback.end;
-  const cycleGoal = existing?.cycleGoal ?? previous?.cycleGoal ?? DEFAULT_CYCLE_GOAL;
+  // Ciclo e meta vêm sempre do que a Dra. definiu (não mais da comercial).
+  const active = await getActiveCycle(day);
+  const cycleStart = active.start;
+  const cycleEnd = active.end;
+  const cycleGoal = active.goal;
 
   const carried = ((previous?.pendingJson as PendingItem[] | null) || []).filter((p) => p && !p.done && p.text);
 
-  const report = existing ?? {
+  const report = existing ? { ...existing, cycleStart, cycleEnd, cycleGoal } : {
     id: null,
     sellerId: seller.id,
     sellerName: seller.name,

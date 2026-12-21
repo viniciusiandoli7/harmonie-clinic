@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import {
-  DEFAULT_CYCLE_GOAL,
   buildDailySummary,
+  getActiveCycle,
   getDailyDraft,
   isValidDay,
   reportAsText,
@@ -70,12 +70,6 @@ function cleanText(value: unknown, max = 4000) {
   return typeof value === "string" ? value.slice(0, max) : null;
 }
 
-function parseDate(value: unknown) {
-  if (typeof value !== "string" || !value) return null;
-  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00-03:00` : value);
-  return Number.isNaN(date.getTime()) ? null : date;
-}
-
 /** Salva (rascunho) ou envia (submit: true) o fechamento do dia da própria conta. */
 export async function PUT(req: NextRequest) {
   const guard = await requireUser();
@@ -86,14 +80,10 @@ export async function PUT(req: NextRequest) {
   const day = isValidDay(body?.date) ? (body.date as string) : todaySaoPaulo();
   if (day > todaySaoPaulo()) return NextResponse.json({ error: "Não dá para fechar um dia que ainda não chegou." }, { status: 400 });
 
-  const cycleStart = parseDate(body?.cycleStart);
-  let cycleEnd = parseDate(body?.cycleEnd);
-  if (cycleEnd && body?.cycleEnd && /^\d{4}-\d{2}-\d{2}$/.test(body.cycleEnd)) {
-    cycleEnd = new Date(cycleEnd.getTime() + 24 * 60 * 60 * 1000 - 1); // fim do dia
-  }
-  if (cycleStart && cycleEnd && cycleEnd < cycleStart) {
-    return NextResponse.json({ error: "O fim do ciclo precisa ser depois do início." }, { status: 400 });
-  }
+  // Ciclo e meta são definidos pela Dra. (aba Metas e comissão), nunca pela comercial.
+  const cycle = await getActiveCycle(day);
+  const cycleStart = cycle.start;
+  const cycleEnd = cycle.end;
 
   const pending: PendingItem[] = Array.isArray(body?.pending)
     ? body.pending
@@ -102,14 +92,13 @@ export async function PUT(req: NextRequest) {
         .slice(0, 60)
     : [];
 
-  const goal = Number(body?.cycleGoal);
   const data = {
     sellerId: actor.id,
     sellerName: actor.name,
     date: day,
     cycleStart,
     cycleEnd,
-    cycleGoal: Number.isFinite(goal) && goal > 0 ? goal : DEFAULT_CYCLE_GOAL,
+    cycleGoal: cycle.goal,
     videoPosted: Boolean(body?.videoPosted),
     newContacts: Math.max(0, Math.min(9999, Math.round(Number(body?.newContacts) || 0))),
     answeredCalls: Math.max(0, Math.min(9999, Math.round(Number(body?.answeredCalls) || 0))),
@@ -122,7 +111,7 @@ export async function PUT(req: NextRequest) {
 
   const submit = Boolean(body?.submit);
   let summaryJson: any = undefined;
-  if (submit && data.cycleStart && data.cycleEnd) {
+  if (submit) {
     summaryJson = await buildDailySummary({ id: actor.id, name: actor.name }, day, data.cycleStart, data.cycleEnd, data.cycleGoal);
   }
 

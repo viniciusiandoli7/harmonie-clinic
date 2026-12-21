@@ -1046,3 +1046,16 @@ enum ClinicalEvolutionPlanStatus {
   FINISHED
   CANCELED
 }
+
+/// Ciclo comercial e meta definidos pela Dra. (vale para toda a equipe comercial).
+model CommercialCycle {
+  id            String   @id @default(uuid())
+  start         DateTime
+  end           DateTime
+  goal          Float
+  createdByName String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+
+  @@index([start, end])
+}

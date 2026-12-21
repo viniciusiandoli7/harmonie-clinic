@@ -35,6 +35,8 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
   const sellers = useSellers();
   const currentUser = useCurrentUser();
   const [sellerId, setSellerId] = useState("");
+  // Comercial vende em nome próprio por padrão; a Dra. escolhe a comercial (ou nenhuma).
+  const sellerValue = sellerId || (!currentUser.isAdmin && currentUser.id ? currentUser.id : "");
   
   const [paymentsList, setPaymentsList] = useState<Array<{method: string, amount: number, installments: number}>>([]);
   const [currentMethod, setCurrentMethod] = useState("PIX");
@@ -94,7 +96,7 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
           patientId: patient.id,
           patientName: patient.name,
           items: cart,
-          sellerId: sellerId || currentUser.id || undefined,
+          sellerId: sellerValue || undefined,
           subtotal,
           discount: numDiscount,
           total: finalTotal,
@@ -308,7 +310,8 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
               <h4 className="micro-label text-brand-primary mb-8 border-b border-brand-champagne/60 pb-3">Resumo</h4>
               <div className="mb-6">
                 <label className="mb-1">Vendedor(a)</label>
-                <select value={sellerId || currentUser.id || ""} onChange={(e) => setSellerId(e.target.value)} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-brand-primary bg-transparent text-brand-strong">
+                <select value={sellerValue} onChange={(e) => setSellerId(e.target.value)} className="h-11 w-full border px-3 text-[14px]">
+                  {currentUser.isAdmin && <option value="">Sem comercial (venda da Dra.)</option>}
                   {sellers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>

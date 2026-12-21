@@ -287,7 +287,7 @@ export async function GET(req: NextRequest) {
       severity: "warning",
       title: "Lembretes de amanhã",
       message: `${pendingReminders} paciente(s) ainda sem lembrete de WhatsApp para amanhã.`,
-      href: "/commercial?abrir=lembretes",
+      href: "/commercial?tab=lembretes",
       createdAt: now.toISOString(),
       dueAt: tomorrowStart.toISOString(),
       group: "Comercial",

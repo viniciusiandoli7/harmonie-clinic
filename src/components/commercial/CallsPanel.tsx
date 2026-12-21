@@ -81,7 +81,7 @@ export default function CallsPanel({ month, isAdmin }: { month: string; isAdmin:
           </div>
           <div>
             <label>Nome do contato</label>
-            <input value={form.contactName} onChange={(e) => setForm((f) => ({ ...f, contactName: e.target.value }))} className={inputClass} placeholder="Lead novo" />
+            <input value={form.contactName} onChange={(e) => setForm((f) => ({ ...f, contactName: e.target.value }))} className={inputClass} placeholder="Contato novo" />
           </div>
           <div>
             <label>Telefone</label>

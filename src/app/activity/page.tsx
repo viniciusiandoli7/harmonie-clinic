@@ -168,7 +168,7 @@ function ActivityContent() {
             <button key={name} type="button" onClick={() => setUserFilter(userFilter === name ? "" : name)} className={`premium-card p-4 text-left transition ${userFilter === name ? "ring-2 ring-brand-primary" : ""}`}>
               <p className="micro-label mb-1">{name}</p>
               <p className="font-serif text-3xl text-brand-primary">{count}</p>
-              <p className="text-[10px] uppercase tracking-[0.12em] text-brand-taupe">atividades</p>
+              <p className="micro-label text-brand-taupe">atividades</p>
             </button>
           ))}
         </div>
@@ -198,7 +198,7 @@ function ActivityContent() {
                         <span className={`w-fit shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] ${action.className}`}>
                           {action.label}
                         </span>
-                        <span className="w-fit shrink-0 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary/70">
+                        <span className="micro-label w-fit shrink-0 text-brand-primary/70">
                           {ENTITY_LABEL[log.entity] || log.entity}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-[13px] text-brand-strong">{log.description || "—"}</span>

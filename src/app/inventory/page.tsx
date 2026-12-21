@@ -175,7 +175,7 @@ export default function InventoryPage() {
         <div>
           <h1 className="page-title">Estoque</h1>
           <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/80">
-            Controle completo com produto, categoria, procedimento vinculado, entrada, disponibilidade, lote, validade, custo, status e vínculo automático pela agenda.
+            Controle completo com produto, categoria, procedimento vinculado, entrada, disponibilidade, lote, validade, custo, situação e vínculo automático pela agenda.
           </p>
         </div>
         <div className="flex h-12 min-w-72 items-center gap-3 rounded-full border border-brand-champagne/70 bg-brand-surface px-4 shadow-card">
@@ -236,7 +236,7 @@ export default function InventoryPage() {
             />
 
             <label className="block">
-              <span>12. Status</span>
+              <span>12. Situação</span>
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="h-12 w-full border px-4 text-sm">
                 {STATUSES.map((status) => <option key={status.value} value={status.value}>{status.label}</option>)}
               </select>

@@ -97,8 +97,8 @@ export default function ImageAuthorizationPage() {
   return (
     <div className="min-h-screen bg-[#F5EFE6] text-[#211C1A] font-sans">
       <header className="sticky top-0 z-40 bg-[#211C1A] px-5 py-5 text-center shadow-md">
-        <h1 className="font-serif text-lg md:text-xl uppercase tracking-widest text-[#C8A35F]">Mariana Thomaz Carmona</h1>
-        <p className="mt-1 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70"><ShieldCheck size={12}/> Autorização de imagem e voz</p>
+        <h1 className="font-serif text-lg md:text-xl text-[#C8A35F]">Mariana Thomaz Carmona</h1>
+        <p className="micro-label mt-1 flex items-center justify-center gap-1.5 text-white/70"><ShieldCheck size={12}/> Autorização de imagem e voz</p>
       </header>
 
       <main className="mx-auto max-w-4xl px-3 py-5 md:px-6 md:py-10">
@@ -114,7 +114,7 @@ export default function ImageAuthorizationPage() {
 
         <article className="border border-[#ECE7DD] bg-brand-surface p-5 shadow-sm md:p-9">
           <div className="border-b border-[#E8DCCB] pb-6 text-center">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#641C2C]">THOMAZ &amp; CARMONA LTDA.</p>
+            <p className="micro-label text-[#641C2C]">THOMAZ &amp; CARMONA LTDA.</p>
             <h2 className="mt-3 font-serif text-2xl md:text-3xl">{IMAGE_AUTHORIZATION_TITLE}</h2>
             <div className="mt-4 text-xs leading-relaxed text-[#64748B]">
               <div>Paciente: <strong className="text-[#211C1A]">{doc.patient?.name || "Não informado"}</strong></div>
@@ -127,7 +127,7 @@ export default function ImageAuthorizationPage() {
           <div className="mt-7 space-y-7">
             {IMAGE_AUTHORIZATION_SECTIONS.map((section) => (
               <section key={section.title}>
-                <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#641C2C]">{section.title}</h3>
+                <h3 className="micro-label mb-3 text-[#641C2C]">{section.title}</h3>
                 {"type" in section && section.type === "content-options" ? (
                   <>
                     <p className="mb-3 text-[14px] leading-7">{section.paragraphs[0]}</p>
@@ -178,7 +178,7 @@ export default function ImageAuthorizationPage() {
               <div className="mt-2 text-xs font-bold">{CONTRACTOR_INFO.companyName}</div>
               <div className="text-xs text-[#64748B]">CNPJ nº {CONTRACTOR_INFO.cnpj}</div>
               <div className="text-xs text-[#64748B]">Responsável profissional: {CONTRACTOR_INFO.professionalName} – {CONTRACTOR_INFO.professionalCredential}</div>
-              <div className="mt-1 text-[9px] uppercase tracking-widest text-[#A18C7C]">Assinatura da CONTRATADA fixa no sistema</div>
+              <div className="micro-label mt-1 text-[#A18C7C]">Assinatura da CONTRATADA fixa no sistema</div>
             </div>
 
             {doc.status === "PENDING" && (
@@ -186,8 +186,8 @@ export default function ImageAuthorizationPage() {
                 <h3 className="text-center font-serif text-xl">Assinatura eletrônica do(a) paciente</h3>
                 <p className="mt-2 text-center text-sm leading-relaxed text-[#64748B]">Após selecionar exatamente o conteúdo e os canais que autoriza, assine no quadro abaixo.</p>
                 <div className="mb-2 mt-6 flex items-end justify-between px-1">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#A18C7C]">Sua assinatura</span>
-                  <button type="button" onClick={() => sigCanvas.current?.clear()} className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-red-400"><Eraser size={12}/> Limpar</button>
+                  <span className="micro-label text-[#A18C7C]">Sua assinatura</span>
+                  <button type="button" onClick={() => sigCanvas.current?.clear()} className="micro-label flex items-center gap-1 text-red-400"><Eraser size={12}/> Limpar</button>
                 </div>
                 <div className="h-64 touch-none overflow-hidden rounded-xl border-2 border-dashed border-[#641C2C]/50 bg-brand-surface shadow-inner">
                   <SignatureCanvas ref={sigCanvas} penColor="#211C1A" canvasProps={{ className: "w-full h-full" }}/>

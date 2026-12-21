@@ -533,7 +533,7 @@ function TeamDailyReports() {
                     <p className="font-serif text-[24px] leading-tight text-brand-strong">{entry.seller.name}</p>
                     <p className={`text-[12px] ${status.cls}`}>{status.label}</p>
                   </div>
-                  <dl className="grid grid-cols-4 gap-4 text-center sm:gap-8">
+                  <dl className="grid grid-cols-2 gap-4 text-center min-[420px]:grid-cols-4 sm:gap-8">
                     {[
                       ["Contatos", entry.report.newContacts || 0],
                       ["Agendou", entry.summary.appointments.length],

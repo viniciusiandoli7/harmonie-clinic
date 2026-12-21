@@ -1,5 +1,6 @@
 "use client";
 
+import { ptLabel } from "@/lib/labels";
 import { useEffect, useState } from "react";
 import { CheckCircle2, MessageCircle, Plus, Send, Save } from "lucide-react";
 import { applyTemplate, buildWhatsAppLink } from "@/lib/clinic-intelligence";
@@ -35,16 +36,16 @@ export default function PatientPostCareSection({ patient }: Props) {
 
   return (
     <div className="space-y-8">
-      <section className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm">
-        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#641C2C]/70">Relacionamento</p>
-        <h3 className="font-serif text-2xl uppercase tracking-widest mt-2">Pós-procedimento e WhatsApp</h3>
+      <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+        <p className="micro-label text-[#641C2C]/70">Relacionamento</p>
+        <h3 className="font-serif text-2xl mt-2">Pós-procedimento e WhatsApp</h3>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-[#594438]/64">Acompanhamentos, retornos e mensagens prontas para manter a experiência da paciente mais cuidadosa.</p>
         <div className="mt-8 space-y-4">
           {tasks.length === 0 ? <div className="rounded-[10px] border border-dashed border-[#641C2C]/20 bg-[#F5EFE6]/60 p-8 text-center text-sm text-[#594438]/60">Nenhum acompanhamento pendente.</div> : tasks.map((task) => (
             <article key={task.id} className="rounded-[10px] border border-brand-champagne/70 bg-[#F5EFE6]/60 p-5">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#641C2C]">{new Date(task.dueDate).toLocaleDateString("pt-BR")} • {task.status}</p>
+                  <p className="micro-label text-[#641C2C]">{new Date(task.dueDate).toLocaleDateString("pt-BR")} • {ptLabel(task.status)}</p>
                   <p className="mt-1 text-sm font-bold text-[#211C1A]">{task.title}</p>
                   {task.message && <p className="mt-2 text-[12px] leading-6 text-[#594438]/68">{applyTemplate(task.message, patient, { data: new Date(task.dueDate).toLocaleDateString("pt-BR"), horario: new Date(task.dueDate).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) })}</p>}
                 </div>
@@ -58,8 +59,8 @@ export default function PatientPostCareSection({ patient }: Props) {
         </div>
       </section>
 
-      <form onSubmit={save} className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm">
-        <h3 className="font-serif text-xl uppercase tracking-widest mb-6">Criar acompanhamento</h3>
+      <form onSubmit={save} className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+        <h3 className="font-serif text-xl mb-6">Criar acompanhamento</h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_180px]">
           <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="input-premium" placeholder="Título" />
           <input required type="datetime-local" value={form.dueDate} onChange={e => setForm({ ...form, dueDate: e.target.value })} className="input-premium" />
@@ -68,14 +69,14 @@ export default function PatientPostCareSection({ patient }: Props) {
         <button className="btn-primary mt-5"><Save size={14}/> Salvar acompanhamento</button>
       </form>
 
-      <section className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm">
-        <h3 className="font-serif text-xl uppercase tracking-widest mb-6">Mensagens prontas</h3>
+      <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+        <h3 className="font-serif text-xl mb-6">Mensagens prontas</h3>
         <div className="grid gap-4 md:grid-cols-2">
           {templates.map((template) => (
             <div key={template.id} className="rounded-[10px] border border-brand-champagne/70 bg-[#F5EFE6]/60 p-5">
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#641C2C]">{template.category}</p>
+              <p className="micro-label text-[#641C2C]">{template.category}</p>
               <p className="mt-1 text-sm font-bold text-[#211C1A]">{template.title}</p>
-              {template.defaultTime && <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#641C2C]/70">Horário padrão: {template.defaultTime}</p>}
+              {template.defaultTime && <p className="micro-label mt-2 text-[#641C2C]/70">Horário padrão: {template.defaultTime}</p>}
               <p className="mt-2 text-[12px] leading-6 text-[#594438]/68">{applyTemplate(template.content, patient, { horario: template.defaultTime })}</p>
               <button onClick={() => send(template.content, { horario: template.defaultTime })} className="btn-secondary mt-4 h-10"><MessageCircle size={13}/> Enviar</button>
             </div>

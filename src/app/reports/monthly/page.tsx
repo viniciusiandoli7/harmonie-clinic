@@ -31,7 +31,7 @@ export default function MonthlyReportPage() {
       <section><h2>Resumo financeiro</h2><div class="grid">
         <div class="kpi"><div class="label">Faturamento</div><div class="value">${fmtCurrency(report.financial.income)}</div></div>
         <div class="kpi"><div class="label">Lucro líquido</div><div class="value">${fmtCurrency(report.financial.netProfit)}</div></div>
-        <div class="kpi"><div class="label">Ticket médio</div><div class="value">${fmtCurrency(report.financial.averageTicket)}</div></div>
+        <div class="kpi"><div class="label">Valor médio por venda</div><div class="value">${fmtCurrency(report.financial.averageTicket)}</div></div>
         <div class="kpi"><div class="label">Meta atingida</div><div class="value">${report.financial.goalPercentage}%</div></div>
       </div></section>
       <section><h2>Agenda e conversão</h2><div class="grid">
@@ -75,7 +75,7 @@ export default function MonthlyReportPage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <Kpi label="Faturamento" value={fmtCurrency(report.financial.income)} />
             <Kpi label="Lucro líquido" value={fmtCurrency(report.financial.netProfit)} />
-            <Kpi label="Ticket médio" value={fmtCurrency(report.financial.averageTicket)} />
+            <Kpi label="Valor médio por venda" value={fmtCurrency(report.financial.averageTicket)} />
             <Kpi label="Meta atingida" value={`${report.financial.goalPercentage}%`} />
           </div>
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -100,7 +100,7 @@ export default function MonthlyReportPage() {
           </Card>
         </main>
       ) : (
-        <div className="premium-card mt-10 p-10 text-center"><FileText className="mx-auto text-brand-primary" /><p className="mt-4 text-sm text-brand-text/60">Selecione o mês e gere o relatório.</p></div>
+        <div className="premium-card mt-10 p-5 sm:p-8 lg:p-10 text-center"><FileText className="mx-auto text-brand-primary" /><p className="mt-4 text-sm text-brand-text/60">Selecione o mês e gere o relatório.</p></div>
       )}
     </div>
   );

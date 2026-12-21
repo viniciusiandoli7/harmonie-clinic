@@ -396,7 +396,7 @@ export default function AgendaPage() {
 
         <div className={`mt-4 flex-1 space-y-5 lg:mt-0 lg:block ${formOpen ? "block" : "hidden"}`}>
           <div className="space-y-1 relative">
-            <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Paciente</label>
+            <label>Paciente</label>
             <input
               value={searchPatient}
               onFocus={() => setShowPatientDropdown(true)}
@@ -409,7 +409,7 @@ export default function AgendaPage() {
                 setFormData({ ...formData, patientId: exact?.id || "" });
               }}
               placeholder="Buscar ou selecionar paciente..."
-              className="w-full py-2 border-b border-[#E8DCCB] bg-transparent outline-none uppercase font-medium focus:border-[#641C2C] transition-colors"
+              className="h-11 w-full border px-3 text-[14px]"
             />
             {showPatientDropdown && (
               <div className="absolute left-0 right-0 top-full z-[80] mt-2 max-h-64 overflow-y-auto rounded-md border border-[#E8DCCB] bg-brand-surface shadow-[0_18px_45px_rgba(100,28,44,.14)]">
@@ -425,7 +425,7 @@ export default function AgendaPage() {
                         setFormData({ ...formData, patientId: patient.id });
                         setShowPatientDropdown(false);
                       }}
-                      className="block w-full border-b border-[#F4EEE6] px-4 py-3 text-left text-[12px] font-bold uppercase tracking-[0.06em] text-[#211C1A] hover:bg-[#F5EFE6]"
+                      className="block w-full border-b border-[#F4EEE6] px-4 py-3 text-left text-[14px] text-brand-strong hover:bg-brand-background"
                     >
                       {patient.name}
                       {patient.phone && <span className="ml-2 font-normal text-[#594438]/55">{patient.phone}</span>}
@@ -441,7 +441,7 @@ export default function AgendaPage() {
                   setSearchPatient("");
                   setFormData({ ...formData, patientId: "" });
                 }}
-                className="mt-2 text-[9px] font-bold uppercase tracking-[0.18em] text-[#641C2C]/70"
+                className="micro-label mt-2 text-[#641C2C]/70"
               >
                 Limpar paciente
               </button>
@@ -449,7 +449,7 @@ export default function AgendaPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Procedimentos</label>
+            <label>Procedimentos</label>
             <select 
               value="" 
               onChange={e => {
@@ -459,7 +459,7 @@ export default function AgendaPage() {
                   setFormData({...formData, procedures, durationMinutes: durationTouched ? formData.durationMinutes : suggestedDuration(procedures)});
                 }
               }} 
-              className="w-full py-1.5 border-b border-[#E8DCCB] bg-transparent outline-none uppercase font-medium focus:border-[#641C2C] transition-colors"
+              className="h-11 w-full border px-3 text-[14px]"
             >
               <option value="">Adicionar procedimento...</option>
               {PROCEDIMENTOS.map(p => <option key={p} value={p}>{p}</option>)}
@@ -467,7 +467,7 @@ export default function AgendaPage() {
             
             <div className="flex flex-wrap gap-1.5 mt-2">
               {formData.procedures.map(proc => (
-                <span key={proc} className="inline-flex items-center gap-1.5 bg-[#F5EFE6] border border-[#E8DCCB] text-[#641C2C] text-[8px] font-bold px-2 py-1 rounded uppercase">
+                <span key={proc} className="inline-flex items-center gap-1.5 bg-[#F5EFE6] border border-[#E8DCCB] text-brand-primary text-[12px] px-2 py-1 rounded">
                   {proc}
                   <button type="button" onClick={() => setFormData({...formData, procedures: formData.procedures.filter(p => p !== proc)})} className="hover:text-red-500 transition-colors">
                     <X size={10} strokeWidth={3} />
@@ -475,13 +475,13 @@ export default function AgendaPage() {
                 </span>
               ))}
               {formData.procedures.length === 0 && (
-                <span className="text-[9px] text-brand-taupe italic">Nenhum selecionado</span>
+                <span className="text-[12px] text-brand-taupe">Nenhum procedimento escolhido</span>
               )}
             </div>
           </div>
 
           <div className="space-y-1">
-             <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Data</label>
+             <label>Data</label>
              <input 
                type="date" 
                value={formData.date} 
@@ -499,7 +499,7 @@ export default function AgendaPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Horário</label>
+              <label>Horário</label>
               <select
                 value={formData.time}
                 onChange={e => setFormData(prev => ({ ...prev, time: e.target.value }))}
@@ -512,7 +512,7 @@ export default function AgendaPage() {
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Sala</label>
+              <label>Sala</label>
               <select 
                 value={formData.room} 
                 onChange={e => setFormData({...formData, room: e.target.value as any})} 
@@ -525,7 +525,7 @@ export default function AgendaPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Duração</label>
+            <label>Duração</label>
             <div className="grid grid-cols-4 gap-1">
               {DURATIONS.map((minutes) => (
                 <button
@@ -562,15 +562,15 @@ export default function AgendaPage() {
           <button 
             onClick={handleCreateAppointment} 
             disabled={saving}
-            className="w-full mt-6 disabled:opacity-50 bg-[#211C1A] hover:bg-[#641C2C] text-white py-3.5 rounded-sm text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-95"
+            className="btn-primary w-full mt-6 disabled:opacity-50"
           >
-            {saving ? "Agendando…" : "Confirmar Registro"}
+            {saving ? "Agendando…" : "Agendar consulta"}
           </button>
 
           <button
             type="button"
             onClick={openBlockModalFromForm}
-            className="w-full mt-2 border border-[#641C2C]/25 bg-[#F5EFE6] hover:bg-[#F1E8DE] text-[#641C2C] py-3 rounded-sm text-[9px] font-bold uppercase tracking-[0.18em] transition-all flex items-center justify-center gap-2"
+            className="btn-secondary mt-2 w-full h-11 flex items-center justify-center gap-2"
           >
             <CalendarOff size={14} /> Bloquear horário / diária
           </button>
@@ -718,7 +718,7 @@ export default function AgendaPage() {
                               key={`block-${block.id}`}
                               type="button"
                               onClick={(e) => { e.stopPropagation(); setEditingBlockedTime(block); }}
-                              className="w-full bg-[#F4E8E8] border border-[#DCC2C7] text-[#641C2C] p-1.5 text-left text-[8px] font-bold uppercase truncate shadow-sm border-l-2 border-l-[#641C2C] hover:bg-[#ECDCDD] transition-colors flex items-center gap-1"
+                              className="micro-label w-full bg-[#F4E8E8] border border-[#DCC2C7] text-[#641C2C] p-1.5 text-left truncate shadow-sm border-l-2 border-l-[#641C2C] hover:bg-[#ECDCDD] transition-colors flex items-center gap-1"
                             >
                               <CalendarOff size={9} className="shrink-0" />
                               <span className="truncate">{formatBlockedTimeLabel(block)}</span>
@@ -730,7 +730,7 @@ export default function AgendaPage() {
                               draggable 
                               onDragStart={e => { e.stopPropagation(); onDragStart(e, app.id); }} 
                               onClick={(e) => { e.stopPropagation(); setEditingAppointment(app); }} 
-                              className="bg-brand-surface border border-[#E8DCCB] text-[#211C1A] p-1.5 text-[8px] font-bold uppercase truncate cursor-move shadow-sm border-l-2 border-l-[#641C2C] hover:bg-[#F5EFE6] transition-colors"
+                              className="micro-label bg-brand-surface border border-[#E8DCCB] text-[#211C1A] p-1.5 truncate cursor-move shadow-sm border-l-2 border-l-[#641C2C] hover:bg-[#F5EFE6] transition-colors"
                             >
                               <span className="text-[#641C2C] mr-1">{app.localTime}</span> 
                               {app.patientName.split(' ')[0]}
@@ -820,9 +820,9 @@ function AppointmentCard({ app, onDragStart, compact, onClick, rowPx }: any) {
       className={`absolute inset-x-1 bg-brand-surface border border-[#E8DCCB] p-2 flex flex-col justify-start shadow-sm cursor-move border-l-4 border-l-[#641C2C] ${STATUS_STYLE[app.status] || ""} z-20 transition-all hover:shadow-md hover:border-[#641C2C] group/card rounded-sm overflow-hidden`}
       title={`${app.patientName} • ${app.timeRange}${app.procedureName ? ` • ${app.procedureName}` : ""}${app.createdByName ? ` • agendado por ${app.createdByName}` : ""}`}
     >
-      <p className="text-[#211C1A] text-[9px] font-extrabold uppercase tracking-wide truncate">{app.patientName}</p>
+      <p className="micro-label text-[#211C1A] font-extrabold truncate">{app.patientName}</p>
       <p className="text-[#641C2C] text-[8px] font-bold mt-0.5">{app.timeRange}</p>
-      {!compact && <p className="text-[#A18C7C] text-[8px] font-semibold truncate uppercase mt-0.5 leading-tight">{app.procedureName}</p>}
+      {!compact && <p className="micro-label text-[#A18C7C] truncate mt-0.5 leading-tight">{app.procedureName}</p>}
       {!compact && app.slots > 1 && app.createdByName && (
         <p className="text-[#A18C7C] text-[7px] font-semibold truncate mt-auto">por {app.createdByName}</p>
       )}

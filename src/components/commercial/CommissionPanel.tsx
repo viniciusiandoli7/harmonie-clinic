@@ -61,26 +61,26 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
     <div className="rounded-md border border-brand-champagne/70 bg-[#FDFBF8] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-primary/70">Vendedora</p>
+          <p className="micro-label text-brand-primary/70">Vendedora</p>
           <h3 className="font-serif text-2xl text-brand-strong">{seller.sellerName}</h3>
         </div>
         <div className="text-right">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-text/80">Total estimado</p>
+          <p className="micro-label text-brand-text/80">Total estimado</p>
           <p className="font-serif text-3xl text-brand-primary">{brl(seller.total)}</p>
         </div>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/80">Faturamento elegível</p>
+          <p className="micro-label text-brand-text/80">Faturamento elegível</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{brl(seller.eligible)}</p>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/80">Comissão ({pct(seller.rate)})</p>
+          <p className="micro-label text-brand-text/80">Comissão ({pct(seller.rate)})</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{brl(seller.commission)}</p>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/80">Bônus</p>
+          <p className="micro-label text-brand-text/80">Bônus</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{brl(seller.bonusTotal)}</p>
         </div>
       </div>
@@ -103,7 +103,7 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
           ["Feedbacks válidos", seller.feedbacks],
         ].map(([label, value]) => (
           <div key={String(label)} className="rounded-sm bg-brand-surface p-3">
-            <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-brand-taupe">{label}</p>
+            <p className="micro-label text-brand-taupe">{label}</p>
             <p className="mt-1 text-base font-semibold tabular-nums">{value}</p>
           </div>
         ))}

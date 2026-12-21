@@ -91,6 +91,10 @@
     letter-spacing: 0.16em;
     color: var(--taupe);
   }
+  label.micro-label,
+  p.micro-label {
+    display: block;
+  }
 
   input,
   select,
@@ -142,6 +146,66 @@
 }
 
 @layer components {
+  /* Modal padrão: folha que sobe de baixo no celular, caixa centralizada a partir do tablet. */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(33, 28, 26, 0.42);
+    padding: 0;
+  }
+  .modal-panel {
+    width: 100%;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--champagne);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--surface);
+    box-shadow: 0 -8px 32px rgba(57, 21, 29, 0.12);
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: modal-in 0.22s ease-out;
+  }
+  @media (min-width: 640px) {
+    .modal-overlay {
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .modal-panel {
+      max-height: 90dvh;
+      border-bottom: 1px solid var(--champagne);
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(57, 21, 29, 0.18);
+    }
+  }
+  .modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--champagne) 70%, transparent);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .modal-head {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+  /* Tabela larga: rola de lado dentro do próprio quadro, nunca a página toda. */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Superfície padrão: plana, linha fina champagne, sem vidro nem sombra pesada. */
   .card,
   .premium-card {
@@ -198,15 +262,19 @@
     border-color: rgba(100, 28, 44, 0.3);
   }
 
+  /* Rótulo pequeno em caixa alta (manual: tracking +150 a +250). Em <span> fica em linha. */
   .section-title,
   .micro-label {
-    display: block;
-    margin-bottom: 0.4rem;
     font-size: 10px;
+    line-height: 1.4;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: var(--taupe);
+  }
+  .section-title {
+    display: block;
+    margin-bottom: 0.4rem;
   }
 
   .page-title {
@@ -298,4 +366,9 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }

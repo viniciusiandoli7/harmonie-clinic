@@ -1,5 +1,6 @@
 "use client";
 
+import { ptLabel } from "@/lib/labels";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { User, MapPin, Stethoscope, Megaphone, CheckCircle } from "lucide-react";
@@ -198,7 +199,7 @@ export default function PatientForm({ mode, patient }: Props) {
       <div className="flex border-b border-[#E8DCCB] bg-[#F5EFE6] overflow-x-auto">
         <TabButton id="GERAL" icon={User} label="Dados Pessoais" activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabButton id="ENDERECO" icon={MapPin} label="Endereço" activeTab={activeTab} setActiveTab={setActiveTab} />
-        <TabButton id="CRM" icon={Megaphone} label="Relacionamento / CRM" activeTab={activeTab} setActiveTab={setActiveTab} />
+        <TabButton id="CRM" icon={Megaphone} label="Relacionamento" activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabButton id="ANAMNESE" icon={Stethoscope} label="Ficha de Anamnese" activeTab={activeTab} setActiveTab={setActiveTab} />
       </div>
 
@@ -218,7 +219,7 @@ export default function PatientForm({ mode, patient }: Props) {
               <CustomInput label="RG" field="rg" placeholder="00.000.000-0" formData={formData} handleChange={handleChange} />
             </div>
             <div>
-              <label className="mb-2 block text-[13px] text-brand-text">Alerta Crítico (Insight Clínico)</label>
+              <label className="mb-2 block text-[13px] text-brand-text">Alerta clínico importante</label>
               <textarea value={formData.notes} onChange={(e) => handleChange("notes", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong min-h-15" />
             </div>
           </div>
@@ -253,9 +254,9 @@ export default function PatientForm({ mode, patient }: Props) {
                 </select>
               </div>
               <div>
-                <label className="mb-2 block text-[13px] text-brand-text">Status no CRM</label>
+                <label className="mb-2 block text-[13px] text-brand-text">Etapa no relacionamento</label>
                 <select value={formData.crmStatus} onChange={(e) => handleChange("crmStatus", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong">
-                  {patientStatuses.map((status) => <option key={status} value={status}>{status}</option>)}
+                  {patientStatuses.map((status) => <option key={status} value={status}>{ptLabel(status)}</option>)}
                 </select>
               </div>
               <CustomInput label="Nome da indicação" field="referralName" placeholder="Quem indicou a paciente?" formData={formData} handleChange={handleChange} />
@@ -299,7 +300,7 @@ export default function PatientForm({ mode, patient }: Props) {
         {activeTab === "ANAMNESE" && (
           <div className="space-y-7 animate-in fade-in duration-300 pb-10">
             <div className="rounded-md border border-[#641C2C]/15 bg-[#F5EFE6]/70 p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#641C2C]">Ficha de anamnese</p>
+              <p className="micro-label text-[#641C2C]">Ficha de anamnese</p>
               <p className="mt-2 text-[13px] leading-6 text-[#594438]/70">
                 Essas respostas ficam salvas na ficha da paciente e podem ser preenchidas pela clínica ou pela paciente através do link on-line.
               </p>
@@ -382,7 +383,7 @@ export default function PatientForm({ mode, patient }: Props) {
       </div>
 
       <div className="bg-[#F8F3EC] border-t border-[#E8DCCB] p-6 flex justify-between items-center">
-        <p className="text-[10px] text-[#A18C7C] uppercase tracking-widest hidden md:block">Preencha as abas antes de salvar.</p>
+        <p className="micro-label text-[#A18C7C] hidden md:block">Preencha as abas antes de salvar.</p>
         <div className="flex gap-4">
           <button type="button" onClick={() => router.back()} className="px-6 py-3 text-[11px] font-bold uppercase tracking-widest text-[#A18C7C] hover:text-[#211C1A] transition-all">Cancelar</button>
           <button type="submit" disabled={saving || !formData.name} className="flex items-center gap-2 bg-[#641C2C] px-8 py-3 text-[11px] font-bold uppercase tracking-widest text-[#F5EFE6] hover:bg-[#39151D] transition-all active:scale-95 disabled:opacity-60 rounded-md shadow-md">

@@ -105,7 +105,7 @@ export default function ProceduresPage() {
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_.9fr]">
         <section className="space-y-4">
           {treatments.length === 0 ? (
-            <div className="premium-card p-10 text-center text-sm text-brand-text/80">Nenhum procedimento cadastrado ainda.</div>
+            <div className="premium-card p-5 sm:p-8 lg:p-10 text-center text-sm text-brand-text/80">Nenhum procedimento cadastrado ainda.</div>
           ) : treatments.map((t) => (
             <button key={t.id} onClick={() => edit(t)} className="premium-card w-full p-5 text-left transition hover:-translate-y-0.5 hover:shadow-[0_24px_70px_rgba(57,21,29,.10)]">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -113,7 +113,7 @@ export default function ProceduresPage() {
                   <p className="font-serif text-2xl text-brand-strong">{t.name}</p>
                   <p className="mt-2 text-[12px] text-brand-text/80">{t.averageDurationMinutes || 60} min • retorno {t.defaultReturnDays ? `${t.defaultReturnDays} dias` : "não definido"}</p>
                 </div>
-                <div className="grid grid-cols-3 gap-3 text-right">
+                <div className="grid grid-cols-3 gap-2 text-right sm:gap-3">
                   <Mini label="Preço" value={fmtCurrency(t.standardPrice)} />
                   <Mini label="Custo" value={fmtCurrency(t.calculatedCost || t.averageCost)} />
                   <Mini label="Margem" value={`${fmtCurrency(t.margin || 0)} • ${t.marginPercent || 0}%`} accent />
@@ -148,7 +148,7 @@ export default function ProceduresPage() {
             <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/60 p-4">
               <div className="flex items-center justify-between gap-4">
                 <p className="micro-label">Itens de custo</p>
-                <button type="button" onClick={() => setForm((prev: any) => ({ ...prev, costItems: [...prev.costItems, { name: "", type: "Produto", quantity: 1, unitCost: 0 }] }))} className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-primary">+ item</button>
+                <button type="button" onClick={() => setForm((prev: any) => ({ ...prev, costItems: [...prev.costItems, { name: "", type: "Produto", quantity: 1, unitCost: 0 }] }))} className="micro-label text-brand-primary">+ item</button>
               </div>
               <div className="mt-4 space-y-3">
                 {form.costItems.map((item: CostItem, index: number) => (
@@ -162,7 +162,7 @@ export default function ProceduresPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <label className="rounded-md border border-brand-champagne/70 bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresTerm} onChange={e => setForm({ ...form, requiresTerm: e.target.checked })} className="mr-2 accent-[#641C2C]"/>Termo</label>
               <label className="rounded-md border border-brand-champagne/70 bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresPhotos} onChange={e => setForm({ ...form, requiresPhotos: e.target.checked })} className="mr-2 accent-[#641C2C]"/>Fotos</label>
               <label className="rounded-md border border-brand-champagne/70 bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresBatch} onChange={e => setForm({ ...form, requiresBatch: e.target.checked })} className="mr-2 accent-[#641C2C]"/>Lote</label>
@@ -186,10 +186,10 @@ export default function ProceduresPage() {
 }
 
 function Field({ label, children }: any) {
-  return <label className="block"><span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-taupe">{label}</span>{children}</label>;
+  return <label className="block"><span className="micro-label mb-2 block text-brand-taupe">{label}</span>{children}</label>;
 }
 function Mini({ label, value, accent }: any) {
-  return <div><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-taupe">{label}</p><p className={`mt-1 text-[12px] font-bold ${accent ? "text-brand-primary" : "text-brand-strong"}`}>{value}</p></div>;
+  return <div><p className="micro-label text-brand-taupe">{label}</p><p className={`mt-1 text-[12px] font-bold ${accent ? "text-brand-primary" : "text-brand-strong"}`}>{value}</p></div>;
 }
 function Tag({ children }: any) {
   return <span className="rounded-full bg-brand-primary/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-brand-primary"><CheckCircle2 size={10} className="mr-1 inline" />{children}</span>;

@@ -1,5 +1,6 @@
 "use client";
 
+import { ptLabel } from "@/lib/labels";
 import { useEffect, useMemo, useState } from "react";
 import MonthlyKpis from "@/components/dashboard/MonthlyKpis";
 import DashboardCharts from "@/components/dashboard/DashboardCharts";
@@ -290,28 +291,28 @@ export default function DashboardPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-4">
         <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="micro-label text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Agendadas
           </p>
           <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.scheduled}</h2>
         </div>
 
         <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="micro-label text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Concluídas
           </p>
           <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.completed}</h2>
         </div>
 
         <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="micro-label text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Canceladas
           </p>
           <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.canceled}</h2>
         </div>
 
         <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="micro-label text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Tempo bloqueado
           </p>
           <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>
@@ -345,7 +346,7 @@ export default function DashboardPage() {
                         )}`}
                         style={{ fontFamily: 'Inter, sans-serif' }}
                       >
-                        {a.status}
+                        {ptLabel(a.status)}
                       </span>
 
                       <span

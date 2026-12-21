@@ -92,8 +92,8 @@ export default function EditPatientPage({ params }: PageProps) {
     <div className="min-h-screen bg-[#F8F3EC] px-4 py-4 md:px-8 xl:px-12 xl:py-8">
       <header className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.28em] text-[#641C2C] font-semibold mb-1">
-            Mariana Thomaz Carmona System
+          <p className="micro-label text-[#641C2C] mb-1">
+            Mariana Thomaz Carmona
           </p>
           <h1 className="text-[32px] leading-none text-[#211C1A] xl:text-[38px] tracking-[0.18em] font-serif font-bold">
             Editar paciente
@@ -105,7 +105,7 @@ export default function EditPatientPage({ params }: PageProps) {
       <div className="mt-6 flex items-center gap-3">
         <button
           onClick={() => router.push('/patients')}
-          className="inline-flex h-9 items-center justify-center gap-2 border border-[#641C2C] px-4 text-[11px] font-semibold text-[#211C1A] transition hover:bg-[#641C2C] hover:text-white uppercase tracking-[0.12em]"
+          className="btn-primary h-9"
         >
           ← Voltar para a Base
         </button>
@@ -115,12 +115,12 @@ export default function EditPatientPage({ params }: PageProps) {
         <p className="text-[12px] text-[#641C2C]">Atualize os dados cadastrais e observações do paciente.</p>
         <div className="flex flex-wrap gap-2">
           {whatsappLink && (
-            <a href={whatsappLink} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center justify-center bg-[#211C1A] px-4 text-[11px] font-semibold text-white transition hover:opacity-90 uppercase tracking-[0.12em]">
+            <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn-primary h-9">
               WhatsApp
             </a>
           )}
           {patient && (
-            <button onClick={handleToggleActive} disabled={changingStatus} className="inline-flex h-9 items-center justify-center border border-[#641C2C] px-4 text-[11px] font-semibold text-[#211C1A] transition hover:bg-[#641C2C] hover:text-white uppercase tracking-[0.12em] disabled:opacity-60">
+            <button onClick={handleToggleActive} disabled={changingStatus} className="btn-primary h-9 disabled:opacity-60">
               {changingStatus ? "Salvando..." : patient.isActive === false ? "Reativar paciente" : "Inativar paciente"}
             </button>
           )}
@@ -130,15 +130,15 @@ export default function EditPatientPage({ params }: PageProps) {
       {patient && (
         <div className="mt-6 border border-[#641C2C] bg-brand-surface p-5 rounded-xl shadow-md grid gap-3 text-[12px] md:grid-cols-3 font-sans">
           <div>
-            <div className="text-[9px] uppercase tracking-[0.18em] text-[#641C2C] font-semibold">Nome</div>
+            <div className="micro-label text-[#641C2C]">Nome</div>
             <div className="mt-1 font-semibold text-[#211C1A]">{patient.name}</div>
           </div>
           <div>
-            <div className="text-[9px] uppercase tracking-[0.18em] text-[#641C2C] font-semibold">E-mail</div>
+            <div className="micro-label text-[#641C2C]">E-mail</div>
             <div className="mt-1 text-[#211C1A]">{patient.email || "—"}</div>
           </div>
           <div>
-            <div className="text-[9px] uppercase tracking-[0.18em] text-[#641C2C] font-semibold">Telefone</div>
+            <div className="micro-label text-[#641C2C]">Telefone</div>
             <div className="mt-1 text-[#211C1A]">{patient.phone || "—"}</div>
           </div>
         </div>

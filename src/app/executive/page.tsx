@@ -1,5 +1,6 @@
 "use client";
 
+import { ptLabel } from "@/lib/labels";
 import { useEffect, useMemo, useState } from "react";
 import {
   BarChart3,
@@ -269,7 +270,7 @@ export default function ExecutiveDashboardPage() {
               <GoalField label="Meta de pacientes" type="number" value={goalForm.patientGoal} onChange={(v) => setGoalForm({ ...goalForm, patientGoal: v })} />
               <GoalField label="Meta de avaliações" type="number" value={goalForm.evaluationGoal} onChange={(v) => setGoalForm({ ...goalForm, evaluationGoal: v })} />
               <GoalField label="Meta de conversão (%)" type="number" value={goalForm.conversionGoal} onChange={(v) => setGoalForm({ ...goalForm, conversionGoal: v })} />
-              <GoalField label="Ticket alvo" type="number" value={goalForm.averageTicketGoal} onChange={(v) => setGoalForm({ ...goalForm, averageTicketGoal: v })} />
+              <GoalField label="Valor médio alvo" type="number" value={goalForm.averageTicketGoal} onChange={(v) => setGoalForm({ ...goalForm, averageTicketGoal: v })} />
               <label className="block xl:col-span-1">
                 <span>Observação da meta</span>
                 <input value={goalForm.notes} onChange={(e) => setGoalForm({ ...goalForm, notes: e.target.value })} className="h-12 w-full border px-4 text-sm" placeholder="Ex: fase inicial da agenda" />
@@ -285,9 +286,9 @@ export default function ExecutiveDashboardPage() {
       </section>
 
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Metric label="Leads" value={indicators.leads} detail={`Faltam ${fmtNumber(goalProgress.patientsRemaining)} para a meta`} progress={goalProgress.patientPercent} icon={<Users size={18} />} />
+        <Metric label="Novos contatos" value={indicators.leads} detail={`Faltam ${fmtNumber(goalProgress.patientsRemaining)} para a meta`} progress={goalProgress.patientPercent} icon={<Users size={18} />} />
         <Metric label="Conversão" value={`${indicators.conversion}%`} detail={`Meta ${goalProgress.conversionGoal}%`} progress={goalProgress.conversionPercent} icon={<TrendingUp size={18} />} />
-        <Metric label="Ticket médio" value={fmtCurrency(indicators.ticket)} detail={`Ticket alvo ${fmtCurrency(goalProgress.ticketGoal)}`} progress={goalProgress.ticketPercent} icon={<BarChart3 size={18} />} />
+        <Metric label="Valor médio por venda" value={fmtCurrency(indicators.ticket)} detail={`Valor médio alvo ${fmtCurrency(goalProgress.ticketGoal)}`} progress={goalProgress.ticketPercent} icon={<BarChart3 size={18} />} />
         <Metric label="Lucro" value={fmtCurrency(indicators.profit)} detail="Lucro financeiro no período da meta" icon={<BarChart3 size={18} />} />
         <Metric label="Retornos" value={indicators.returns} detail="Pacientes com agenda no período" icon={<Users size={18} />} />
         <Metric label="Indicações" value={indicators.referrals} detail="Origem indicação no período" icon={<Users size={18} />} />
@@ -300,7 +301,7 @@ export default function ExecutiveDashboardPage() {
         <Metric label="Meta de pacientes" value={goalProgress.patientGoal} icon={<Users size={18} />} />
         <Metric label="Meta de avaliações" value={goalProgress.evaluationGoal} icon={<Users size={18} />} />
         <Metric label="Meta de conversão" value={`${goalProgress.conversionGoal}%`} icon={<TrendingUp size={18} />} />
-        <Metric label="Ticket alvo" value={fmtCurrency(goalProgress.ticketGoal)} icon={<BarChart3 size={18} />} />
+        <Metric label="Valor médio alvo" value={fmtCurrency(goalProgress.ticketGoal)} icon={<BarChart3 size={18} />} />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_.9fr]">
@@ -324,9 +325,9 @@ export default function ExecutiveDashboardPage() {
         <section className="premium-card p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="micro-label">Backup</p>
+              <p className="micro-label">Cópia de segurança</p>
               <h2 className="mt-2 text-3xl">Histórico e segurança</h2>
-              <p className="mt-3 text-[13px] text-brand-text/80">Backup local manual com registro de histórico. A estrutura já separa o destino para futura sincronização em nuvem.</p>
+              <p className="mt-3 text-[13px] text-brand-text/80">Cópia de segurança feita neste computador, com histórico. No futuro, poderá ir também para a nuvem.</p>
             </div>
             <button onClick={runBackup} disabled={loadingBackup} className="btn-primary whitespace-nowrap"><CloudUpload size={15} /> {loadingBackup ? "Gerando..." : "Backup"}</button>
           </div>
@@ -334,7 +335,7 @@ export default function ExecutiveDashboardPage() {
             {backups.length === 0 ? <p className="text-sm text-brand-text/80">Nenhum backup registrado.</p> : backups.slice(0, 5).map((backup) => (
               <div key={backup.id} className="flex items-center justify-between rounded-md border border-brand-champagne/70 bg-brand-background/60 px-4 py-3 text-[12px]">
                 <span>{new Date(backup.createdAt).toLocaleString("pt-BR")}</span>
-                <span className="font-bold text-brand-primary">{backup.target} • {backup.status}</span>
+                <span className="font-bold text-brand-primary">{ptLabel(backup.target)} • {ptLabel(backup.status)}</span>
               </div>
             ))}
           </div>

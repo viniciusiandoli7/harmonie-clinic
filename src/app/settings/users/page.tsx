@@ -159,7 +159,7 @@ export default function TeamUsersPage() {
                         <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] ${user.role === "ADMIN" ? "bg-brand-primary text-white" : "bg-brand-background-secondary/50 text-brand-primary"}`}>
                           {user.role === "ADMIN" ? "Admin" : "Comercial"}
                         </span>
-                        {!user.isActive && <span className="text-[9px] font-bold uppercase text-red-600">Desativada</span>}
+                        {!user.isActive && <span className="micro-label text-red-600">Desativada</span>}
                       </p>
                       <p className="truncate text-[11px] text-brand-text/80">
                         @{user.username} • {user.jobTitle || "—"} • Último acesso: {formatDateTime(user.lastLoginAt)}

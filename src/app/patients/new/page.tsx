@@ -5,7 +5,7 @@ export default function NewPatientPage() {
     <div className="min-h-screen bg-[#F8F3EC] px-4 py-8 md:px-8 xl:px-12">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-[#641C2C] font-semibold mb-2 font-sans">
+          <p className="micro-label text-[#641C2C] mb-2 font-sans">
             Mariana Thomaz Carmona
           </p>
           <h1

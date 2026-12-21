@@ -126,8 +126,8 @@ export default function SignContractPage() {
     return (
       <div className="min-h-screen bg-[#F5EFE6] flex flex-col font-sans">
         <div className="bg-[#211C1A] py-6 px-6 text-center shadow-md">
-          <h1 className="text-xl font-serif uppercase tracking-widest text-[#C8A35F]">Mariana Thomaz Carmona</h1>
-          <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.2em] mt-1 flex items-center justify-center gap-1.5">
+          <h1 className="text-xl font-serif text-[#C8A35F]">Mariana Thomaz Carmona</h1>
+          <p className="micro-label text-white/70 mt-1 flex items-center justify-center gap-1.5">
             <ShieldCheck size={12} /> Assinatura de Contrato
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function SignContractPage() {
             <p className="text-[#60759B] text-sm max-w-sm leading-relaxed">
               Seu contrato foi assinado digitalmente com sucesso e já consta no nosso sistema.
             </p>
-            <div className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A18C7C] space-y-1">
+            <div className="micro-label mt-4 text-[#A18C7C] space-y-1">
               <p>Assinado por: {contract.signatureName || contract.patient?.name || "Contratante"}</p>
               {contract.signedAt && (
                 <p>Assinado em: {new Date(contract.signedAt).toLocaleString("pt-BR")}</p>
@@ -156,15 +156,15 @@ export default function SignContractPage() {
   return (
     <div className="min-h-screen bg-[#F5EFE6] font-sans text-[#211C1A]">
       <div className="sticky top-0 z-40 bg-[#211C1A] py-5 px-6 text-center shadow-md">
-        <h1 className="text-lg md:text-xl font-serif uppercase tracking-widest text-[#C8A35F]">Mariana Thomaz Carmona</h1>
-        <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.2em] mt-1 flex items-center justify-center gap-1.5">
+        <h1 className="text-lg md:text-xl font-serif text-[#C8A35F]">Mariana Thomaz Carmona</h1>
+        <p className="micro-label text-white/70 mt-1 flex items-center justify-center gap-1.5">
           <ShieldCheck size={12} /> Leitura e Assinatura de Contrato
         </p>
       </div>
 
       <main className="mx-auto w-full max-w-5xl px-3 py-5 md:px-6 md:py-10">
         <div className="mb-4 border border-[#E8DCCB] bg-[#F8F3EC] px-5 py-4 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#641C2C]">Antes de assinar</p>
+          <p className="micro-label text-[#641C2C]">Antes de assinar</p>
           <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
             Leia o contrato completo abaixo. Ao final do documento, faça sua assinatura no quadro indicado.
           </p>
@@ -179,7 +179,7 @@ export default function SignContractPage() {
 
         <section className="mt-6 border border-[#ECE7DD] bg-brand-surface p-5 md:p-8 shadow-sm">
           <div className="text-center mb-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#641C2C]">Confirmação de Contrato</p>
+            <p className="micro-label text-[#641C2C]">Confirmação de Contrato</p>
             <h2 className="mt-2 text-xl md:text-2xl font-serif text-[#211C1A]">Assinatura da paciente</h2>
             <p className="text-sm text-[#64748B] mt-2 leading-relaxed">
               Utilize o dedo ou uma caneta touch para assinar no quadro em branco abaixo.
@@ -192,11 +192,11 @@ export default function SignContractPage() {
             </div>
 
             <div className="flex justify-between items-end mb-2 px-1">
-              <span className="text-[10px] font-bold text-[#A18C7C] uppercase tracking-widest">Sua Assinatura</span>
+              <span className="micro-label text-[#A18C7C]">Sua Assinatura</span>
               <button
                 type="button"
                 onClick={handleClear}
-                className="text-[10px] font-bold text-red-400 uppercase tracking-widest hover:text-red-600 flex items-center gap-1"
+                className="micro-label text-red-400 hover:text-red-600 flex items-center gap-1"
               >
                 <Eraser size={12} /> Limpar
               </button>

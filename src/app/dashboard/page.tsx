@@ -186,7 +186,7 @@ export default function DashboardPage() {
           { label: "Faturamento do mês", value: fmtCurrency(summary.income) },
           { label: "Lucro líquido", value: fmtCurrency(summary.balance), tone: summary.balance >= 0 ? ("success" as const) : ("danger" as const) },
           { label: "Gastos do mês", value: fmtCurrency(summary.expense) },
-          { label: "Ticket médio", value: fmtCurrency(summary.averageTicket) },
+          { label: "Valor médio por venda", value: fmtCurrency(summary.averageTicket) },
         ]
       : []),
     { label: "Pacientes novas no mês", value: String(summary.newPatients) },

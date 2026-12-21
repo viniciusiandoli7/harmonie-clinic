@@ -595,7 +595,7 @@ export default function FinancePage() {
 
 
   if (loading) {
-    return <div className="min-h-screen p-10 font-serif text-2xl italic text-brand-primary">Sincronizando inteligência financeira...</div>;
+    return <div className="min-h-screen p-5 sm:p-8 lg:p-10 font-serif text-2xl italic text-brand-primary">Sincronizando inteligência financeira...</div>;
   }
 
   return (
@@ -604,7 +604,7 @@ export default function FinancePage() {
         <div>
           <h1 className="page-title">Financeiro</h1>
           <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
-            Fechamento automático do mês, filtros reais, status financeiro e exportações para conferência de caixa.
+            Fechamento automático do mês, filtros, situação financeira e exportações para conferência de caixa.
           </p>
         </div>
 
@@ -643,7 +643,7 @@ export default function FinancePage() {
       <section className="premium-card mt-6 p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="micro-label text-brand-primary/70">Insight da meta ativa</p>
+            <p className="micro-label text-brand-primary/70">Leitura da meta ativa</p>
             <h2 className="mt-2 text-2xl">De {activeGoalStart} até {activeGoalEnd}</h2>
             <p className="mt-2 text-[13px] leading-6 text-brand-text/80">
               Realizado: <strong>{fmtCurrency(activeGoalRevenue)}</strong>. Falta <strong>{fmtCurrency(activeGoalRemaining)}</strong> para bater a meta. Gastos pagos no período: <strong>{fmtCurrency(activeGoalExpense)}</strong>. {activeGoalDaysLeft > 0 ? `Restam ${activeGoalDaysLeft} dia(s) no período.` : "O período configurado já chegou ao fim."} A meta considera o valor final das vendas fechadas neste intervalo.
@@ -674,7 +674,7 @@ export default function FinancePage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-4">
             <MiniMetric label="Entradas financeiras" value={fmtCurrency(stats?.income)} />
             <MiniMetric label="Despesas" value={fmtCurrency(stats?.expense)} />
-            <MiniMetric label="Ticket médio" value={fmtCurrency(stats?.averageTicket)} />
+            <MiniMetric label="Valor médio por venda" value={fmtCurrency(stats?.averageTicket)} />
             <MiniMetric label="Mais vendido" value={stats?.topProcedure || "—"} />
           </div>
         </div>
@@ -707,7 +707,7 @@ export default function FinancePage() {
             <FilterInput label="Período inicial" type="date" value={filters.startDate} onChange={(v) => setFilters({ ...filters, startDate: v })} />
             <FilterInput label="Período final" type="date" value={filters.endDate} onChange={(v) => setFilters({ ...filters, endDate: v })} />
             <FilterSelect label="Tipo" value={filters.type} onChange={(v) => setFilters({ ...filters, type: v })} options={["", "INCOME", "EXPENSE"]} labels={{ "": "Todos", INCOME: "Entrada", EXPENSE: "Saída" }} />
-            <FilterSelect label="Status" value={filters.status} onChange={(v) => setFilters({ ...filters, status: v })} options={["", ...statusOptions]} labels={{ "": "Todos", PENDING: "Pendente", PARTIAL: "Parcelado", PAID: "Pago", CANCELED: "Vencido/Cancelado" }} />
+            <FilterSelect label="Situação" value={filters.status} onChange={(v) => setFilters({ ...filters, status: v })} options={["", ...statusOptions]} labels={{ "": "Todos", PENDING: "Pendente", PARTIAL: "Parcelado", PAID: "Pago", CANCELED: "Vencido/Cancelado" }} />
             <FilterSelect label="Categoria" value={filters.category} onChange={(v) => setFilters({ ...filters, category: v })} options={financialCategoryFilterOptions} labels={{ "": "Todas" }} />
             <FilterSelect label="Paciente" value={filters.patientId} onChange={(v) => setFilters({ ...filters, patientId: v })} options={["", ...patients.map((p) => p.id)]} labels={patients.reduce((acc, p) => ({ ...acc, [p.id]: p.name }), { "": "Todos" } as Record<string, string>)} />
             <FilterInput label="Procedimento" value={filters.procedure} onChange={(v) => setFilters({ ...filters, procedure: v })} />
@@ -1117,8 +1117,8 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-primary-dark/35 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-[10px] border border-brand-champagne/70 bg-brand-surface p-6 shadow-[0_28px_90px_rgba(57,21,29,.22)] animate-soft-in sm:p-8">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-6xl p-5 sm:p-8">
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
             <p className="micro-label">Contrato + custos da venda</p>
@@ -1240,7 +1240,7 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
             <ReadOnlyFinanceField label="20. Lucro pessoal esperado" value={fmtCurrency(personalProfit)} />
 
             <SelectField
-              label="21. Status financeiro"
+              label="21. Situação financeira"
               value={form.status}
               onChange={(v: string) => setForm({ ...form, status: v as TransactionStatus })}
               options={statusOptions}
@@ -1271,7 +1271,7 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
                     <span className="truncate">{file.name}</span>
                     <div className="flex items-center gap-3">
                       <a href={file.dataUrl} target="_blank" className="text-brand-primary underline">Visualizar</a>
-                      <a href={file.dataUrl} download={file.name} className="text-brand-primary underline">Download</a>
+                      <a href={file.dataUrl} download={file.name} className="text-brand-primary underline">Baixar</a>
                       <button type="button" onClick={() => setAttachments((prev) => prev.filter((_, i) => i !== index))} className="text-brand-danger">Excluir</button>
                     </div>
                   </div>
@@ -1387,8 +1387,8 @@ function ExpenseModal({ onClose, onSave }: any) {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-primary-dark/35 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[10px] border border-brand-champagne/70 bg-brand-surface p-6 shadow-[0_28px_90px_rgba(57,21,29,.22)] animate-soft-in sm:p-8">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-3xl p-5 sm:p-8">
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
             <p className="micro-label">Saídas da clínica</p>
@@ -1408,7 +1408,7 @@ function ExpenseModal({ onClose, onSave }: any) {
             <SelectField label="Categoria da saída" value={form.category} onChange={(v: string) => setForm({ ...form, category: v })} options={EXPENSE_FORM_CATEGORIES as unknown as string[]} labels={{}} />
             <Field label="Valor da saída" type="number" value={form.amount} onChange={(v: string) => setForm({ ...form, amount: v })} required />
             <SelectField label="Forma de pagamento" value={form.paymentMethod} onChange={(v: string) => setForm({ ...form, paymentMethod: v })} options={paymentMethods as unknown as string[]} labels={paymentMethods.reduce((acc: any, method: string) => ({ ...acc, [method]: paymentMethodLabel(method) }), {})} />
-            <SelectField label="Status da saída" value={form.status} onChange={(v: string) => setForm({ ...form, status: v as TransactionStatus })} options={["PAID", "PENDING", "PARTIAL", "CANCELED"]} labels={{ PAID: "Pago", PENDING: "Pendente", PARTIAL: "Parcelado", CANCELED: "Vencido/Cancelado" }} />
+            <SelectField label="Situação da saída" value={form.status} onChange={(v: string) => setForm({ ...form, status: v as TransactionStatus })} options={["PAID", "PENDING", "PARTIAL", "CANCELED"]} labels={{ PAID: "Pago", PENDING: "Pendente", PARTIAL: "Parcelado", CANCELED: "Vencido/Cancelado" }} />
             <SelectField label="Essa saída entra no custo fixo mensal?" value={form.fixedCostImpact} onChange={(v: string) => setForm({ ...form, fixedCostImpact: v as "SIM" | "NAO" })} options={["SIM", "NAO"]} labels={{ SIM: "Sim", NAO: "Não" }} />
           </div>
 
@@ -1529,7 +1529,7 @@ function FinanceCard({ label, value, accent, isText }: any) {
 function MiniMetric({ label, value }: any) {
   return (
     <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/55 p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-taupe">{label}</p>
+      <p className="micro-label text-brand-taupe">{label}</p>
       <p className="mt-3 truncate text-[14px] font-semibold text-brand-strong" title={value}>{value}</p>
     </div>
   );

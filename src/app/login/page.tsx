@@ -70,7 +70,7 @@ export default function LoginPage() {
         <img src={brand.logoOffWhite} alt="Mariana Carmona" className="relative h-14 w-auto self-start object-contain opacity-90" />
 
         <div className="relative max-w-md">
-          <p className="text-[11px] font-light uppercase tracking-[0.3em] text-brand-champagne">Por que eu escolhi</p>
+          <p className="micro-label font-light text-brand-champagne">Por que eu escolhi</p>
           <p className="login-quote mt-4 font-serif text-[76px] italic leading-[0.95] text-brand-background">a naturalidade</p>
           <span className="mt-8 block h-px w-20 bg-brand-champagne/70" />
           <p className="mt-8 max-w-sm text-[14px] font-light leading-7 text-brand-background/75">
@@ -78,7 +78,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <p className="relative text-[11px] font-light uppercase tracking-[0.3em] text-brand-champagne/80">
+        <p className="micro-label relative font-light text-brand-champagne/80">
           Rejuvenescimento · Harmonização · Pele
         </p>
       </aside>

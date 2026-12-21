@@ -115,10 +115,10 @@ export default function TransactionModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-2xl border border-[#ECE7DD] bg-brand-surface shadow-2xl">
-        <div className="border-b border-[#ECE7DD] bg-[#F8F3EC] px-6 py-4">
-          <h2 className="text-xl font-medium text-[#111827]">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-2xl">
+        <div className="modal-head">
+          <h2 className="text-[24px] leading-tight">
             {initialData ? "Editar transação" : "Nova transação"}
           </h2>
         </div>
@@ -132,7 +132,7 @@ export default function TransactionModal({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[#8E9AAF]">
+              <label className="mb-2">
                 Data
               </label>
               <input
@@ -145,7 +145,7 @@ export default function TransactionModal({
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[#8E9AAF]">
+              <label className="mb-2">
                 Tipo
               </label>
               <select
@@ -160,7 +160,7 @@ export default function TransactionModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[#8E9AAF]">
+            <label className="mb-2">
               Descrição
             </label>
             <input
@@ -173,7 +173,7 @@ export default function TransactionModal({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[#8E9AAF]">
+              <label className="mb-2">
                 Categoria
               </label>
               <input
@@ -185,7 +185,7 @@ export default function TransactionModal({
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[#8E9AAF]">
+              <label className="mb-2">
                 Valor
               </label>
               <input
@@ -201,7 +201,7 @@ export default function TransactionModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[#8E9AAF]">
+            <label className="mb-2">
               Observações
             </label>
             <textarea

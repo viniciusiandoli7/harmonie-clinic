@@ -49,7 +49,7 @@ function toLocalInputValue(date: Date) {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A18C7C]">
+    <label className="mb-2">
       {children}
     </label>
   );
@@ -192,11 +192,11 @@ export default function AppointmentEditModal({
   }
 
   return (
-    <div className="fixed inset-0 z-90 flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-2xl border border-[#F0ECE4] bg-brand-surface shadow-[0_20px_60px_rgba(17,17,17,0.18)]">
-        <div className="flex items-center justify-between border-b border-[#F0ECE4] bg-[#F8F3EC] px-6 py-4">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-2xl">
+        <div className="modal-head">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.34em] text-[#C8A35F]">Agenda</p>
+            <p className="micro-label text-[#C8A35F]">Agenda</p>
             <h2 className="mt-2 text-[28px] text-[#111111]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
               {title}
             </h2>
@@ -273,7 +273,7 @@ export default function AppointmentEditModal({
             </div>
 
             <div>
-              <FieldLabel>Status Inicial</FieldLabel>
+              <FieldLabel>Situação inicial</FieldLabel>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as AppointmentStatus)}

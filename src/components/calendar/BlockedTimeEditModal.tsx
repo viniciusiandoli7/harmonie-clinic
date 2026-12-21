@@ -29,7 +29,7 @@ function toLocalInputValue(date: Date) {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A18C7C]">
+    <label className="mb-2">
       {children}
     </label>
   );
@@ -122,11 +122,11 @@ export default function BlockedTimeEditModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-xl border border-[#F0ECE4] bg-brand-surface shadow-[0_20px_60px_rgba(17,17,17,0.18)]">
-        <div className="flex items-center justify-between border-b border-[#F0ECE4] bg-[#F8F3EC] px-6 py-4">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-xl">
+        <div className="modal-head">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.34em] text-[#C8A35F]">
+            <p className="micro-label text-[#C8A35F]">
               Agenda
             </p>
             <h2

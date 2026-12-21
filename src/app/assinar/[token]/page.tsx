@@ -56,7 +56,7 @@ export default function SignDocumentPage() {
         <p className="text-[#60759B] text-sm max-w-xs leading-relaxed mb-8">
           Seu documento foi assinado digitalmente com sucesso e já está anexado ao seu prontuário.
         </p>
-        <p className="text-[10px] font-bold text-[#641C2C] uppercase tracking-widest flex items-center justify-center gap-2">
+        <p className="micro-label text-[#641C2C] flex items-center justify-center gap-2">
           <ShieldCheck size={14} /> Mariana Thomaz Carmona
         </p>
       </div>
@@ -69,10 +69,10 @@ export default function SignDocumentPage() {
       
       {/* HEADER DA CLÍNICA */}
       <div className="bg-[#211C1A] py-6 px-6 text-center shadow-md">
-        <h1 className="text-xl font-serif uppercase tracking-widest text-[#641C2C]">
+        <h1 className="text-xl font-serif text-[#641C2C]">
           Mariana Thomaz Carmona
         </h1>
-        <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.2em] mt-1 flex items-center justify-center gap-1.5">
+        <p className="micro-label text-white/70 mt-1 flex items-center justify-center gap-1.5">
           <ShieldCheck size={12} /> Assinatura Digital
         </p>
       </div>
@@ -90,10 +90,10 @@ export default function SignDocumentPage() {
         {/* QUADRO DE DESENHO */}
         <div className="flex-1 flex flex-col">
           <div className="flex justify-between items-end mb-2 px-1">
-            <span className="text-[10px] font-bold text-[#A18C7C] uppercase tracking-widest">Sua Assinatura</span>
+            <span className="micro-label text-[#A18C7C]">Sua Assinatura</span>
             <button 
               onClick={handleClear}
-              className="text-[10px] font-bold text-red-400 uppercase tracking-widest hover:text-red-600 flex items-center gap-1"
+              className="micro-label text-red-400 hover:text-red-600 flex items-center gap-1"
             >
               <Eraser size={12} /> Limpar
             </button>
@@ -119,7 +119,7 @@ export default function SignDocumentPage() {
           >
             {loading ? "Enviando de forma segura..." : <><CheckCircle size={18} /> Confirmar Assinatura</>}
           </button>
-          <p className="text-center text-[9px] text-brand-taupe mt-4 uppercase tracking-wider">
+          <p className="micro-label text-center text-brand-taupe mt-4">
             Ao assinar, você concorda com os termos da sessão realizada.
           </p>
         </div>

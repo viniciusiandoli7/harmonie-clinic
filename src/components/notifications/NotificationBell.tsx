@@ -160,7 +160,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
           </div>
 
           <div className="flex items-center justify-between gap-3 border-b border-brand-champagne/70 px-5 py-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-taupe">
+            <span className="micro-label text-brand-taupe">
               {unreadCount > 0 ? `${unreadCount} não lida${unreadCount > 1 ? "s" : ""}` : "Tudo em dia"}
             </span>
             <div className="flex items-center gap-2">
@@ -200,13 +200,13 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-[11px] font-bold uppercase tracking-[0.16em] text-brand-primary/58">{item.group}</p>
+                          <p className="micro-label truncate text-brand-primary/58">{item.group}</p>
                           <h4 className="mt-1 text-[13px] font-bold text-brand-strong">{item.title}</h4>
                         </div>
                         {unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-danger" />}
                       </div>
                       <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-brand-text/80">{item.message}</p>
-                      <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/38">{formatRelative(item.dueAt || item.createdAt)}</p>
+                      <p className="micro-label mt-2 text-brand-text/38">{formatRelative(item.dueAt || item.createdAt)}</p>
                     </div>
                   </div>
                 );

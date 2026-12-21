@@ -71,7 +71,7 @@ export default function EvolutionAcknowledgementPage() {
   return (
     <main className="min-h-screen bg-[#F5EFE6] px-4 py-10 text-[#211C1A]">
       <div className="mx-auto max-w-lg">
-        <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#641C2C]">Mariana Thomaz Carmona</p>
+        <p className="micro-label text-center text-[#641C2C]">Mariana Thomaz Carmona</p>
         <h1 className="mt-2 text-center font-serif text-3xl">Visto da evolução</h1>
 
         <div className="mt-8 rounded-md border border-[#E8DFD2] bg-brand-surface p-6 shadow-sm">
@@ -110,7 +110,7 @@ export default function EvolutionAcknowledgementPage() {
                 {info.description && <p className="whitespace-pre-line border-t border-[#E8DFD2] pt-3 text-[13px] leading-relaxed">{info.description}</p>}
               </dl>
 
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-widest text-[#594438]/70">Seu visto</p>
+              <p className="micro-label mt-6 text-[#594438]/70">Seu visto</p>
               <div className="mt-2 overflow-hidden rounded-sm border-2 border-dashed border-[#D9CBB8] bg-brand-surface">
                 <SignatureCanvas ref={sigRef} penColor="#211C1A" canvasProps={{ className: "h-48 w-full touch-none" }} />
               </div>

@@ -164,7 +164,7 @@ export default function MonthlyKpis() {
       </div>
 
       <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
-        <p className="text-sm text-brand-text">Ticket médio</p>
+        <p className="text-sm text-brand-text">Valor médio por venda</p>
         <h2 className="mt-2 text-2xl font-bold">{formatPrice(summary.avgTicket)}</h2>
         <p className="mt-2 text-xs text-brand-text">
           Pendente: {formatPrice(summary.revenuePending)}

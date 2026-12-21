@@ -52,7 +52,7 @@ function Field({ label, name, value, onChange, placeholder = "" }: {
 }) {
   return (
     <label className="block">
-      <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#641C2C]">{label}</span>
+      <span className="micro-label block text-[#641C2C]">{label}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(name, e.target.value)}
@@ -72,7 +72,7 @@ function ShortField({ label, name, value, onChange, placeholder = "" }: {
 }) {
   return (
     <label className="block">
-      <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#641C2C]">{label}</span>
+      <span className="micro-label block text-[#641C2C]">{label}</span>
       <input
         value={value}
         onChange={(e) => onChange(name, e.target.value)}
@@ -91,7 +91,7 @@ function YesNo({ label, name, value, onChange }: {
 }) {
   return (
     <div>
-      <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#641C2C]">{label}</span>
+      <span className="micro-label block text-[#641C2C]">{label}</span>
       <div className="mt-2 grid grid-cols-2 gap-2">
         <button
           type="button"
@@ -220,7 +220,7 @@ export default function PublicAnamnesePage() {
     <main className="min-h-screen bg-[#F5EFE6] px-4 py-8 text-[#211C1A] sm:px-6 lg:px-8">
       <form onSubmit={submit} className="mx-auto max-w-4xl overflow-hidden rounded-[10px] border border-[#E8DCCB] bg-[#FDFBF7] shadow-[0_22px_70px_rgba(57,21,29,.10)]">
         <header className="border-b border-[#E8DCCB] bg-white/70 px-6 py-8 sm:px-10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#641C2C]">Dra. Mariana Thomaz Carmona</p>
+          <p className="micro-label text-[#641C2C]">Dra. Mariana Thomaz Carmona</p>
           <h1 className="mt-3 font-serif text-3xl leading-tight sm:text-5xl">Ficha de Anamnese</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#594438]/70">
             {firstName}, preencha com calma. Essas informações ficam salvas na sua ficha clínica e ajudam a tornar seu atendimento mais seguro e personalizado.
@@ -272,7 +272,7 @@ export default function PublicAnamnesePage() {
           </div>
 
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#641C2C]">Pressão</span>
+            <span className="micro-label block text-[#641C2C]">Pressão</span>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
               {["ALTA", "NORMAL", "BAIXA"].map((pressure) => (
                 <button
@@ -322,7 +322,7 @@ export default function PublicAnamnesePage() {
         </section>
 
         <footer className="flex flex-col gap-3 border-t border-[#E8DCCB] bg-white/70 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#594438]/55">Ficha sigilosa de atendimento</p>
+          <p className="micro-label text-[#594438]/55">Ficha sigilosa de atendimento</p>
           <button
             type="submit"
             disabled={saving || !form.consentSigned}

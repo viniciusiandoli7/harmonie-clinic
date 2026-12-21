@@ -70,17 +70,17 @@ export default function PatientTreatmentPlanSection({ patientId }: Props) {
 
   return (
     <div className="space-y-8">
-      <section className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm">
+      <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#641C2C]/70">Estratégia individual</p>
-            <h3 className="font-serif text-2xl uppercase tracking-widest mt-2">Plano de tratamento</h3>
+            <p className="micro-label text-[#641C2C]/70">Estratégia individual</p>
+            <h3 className="font-serif text-2xl mt-2">Plano de tratamento</h3>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-[#594438]/64">
               Consulte os planos existentes e registre, em campo livre, o que foi explicado para a paciente durante a avaliação.
             </p>
           </div>
           <div className="rounded-[10px] bg-[#641C2C]/10 px-5 py-3 text-right">
-            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#641C2C]">Plano em aberto</p>
+            <p className="micro-label text-[#641C2C]">Plano em aberto</p>
             <p className="font-serif text-2xl text-[#211C1A]">{plans.filter(p => p.status === "ACTIVE").length}</p>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function PatientTreatmentPlanSection({ patientId }: Props) {
                     {plan.notes && <p className="mt-3 rounded-md bg-white/60 p-4 text-[12px] leading-6 text-[#594438]/70">{plan.notes}</p>}
                   </div>
                   <div className="text-right">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#641C2C]">Estimativa</p>
+                    <p className="micro-label text-[#641C2C]">Estimativa</p>
                     <p className="font-serif text-xl">{fmtCurrency(plan.totalEstimated)}</p>
                   </div>
                 </div>
@@ -129,8 +129,8 @@ export default function PatientTreatmentPlanSection({ patientId }: Props) {
         </div>
       </section>
 
-      <form onSubmit={saveNote} className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm">
-        <h3 className="font-serif text-xl uppercase tracking-widest mb-3">Observações do plano</h3>
+      <form onSubmit={saveNote} className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+        <h3 className="font-serif text-xl mb-3">Observações do plano</h3>
         <p className="mb-6 max-w-2xl text-sm leading-7 text-[#594438]/64">
           Use este campo para registrar o que foi apresentado para a paciente: prioridades, procedimentos sugeridos, valores conversados, etapas futuras, orientações e decisões tomadas.
         </p>
@@ -156,7 +156,7 @@ export default function PatientTreatmentPlanSection({ patientId }: Props) {
           ) : (
             notes.map((note) => (
               <article key={note.id} className="rounded-[10px] border border-brand-champagne/70 bg-[#F5EFE6]/60 p-5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#641C2C]/70">{formatDate(note.createdAt)}</p>
+                <p className="micro-label text-[#641C2C]/70">{formatDate(note.createdAt)}</p>
                 <p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#211C1A]">{note.content}</p>
               </article>
             ))

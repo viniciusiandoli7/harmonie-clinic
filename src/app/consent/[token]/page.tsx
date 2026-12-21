@@ -1,5 +1,6 @@
 "use client";
 
+import { ptLabel } from "@/lib/labels";
 import { useEffect, useState } from "react";
 
 type ConsentDocument = {
@@ -67,13 +68,13 @@ export default function ConsentPage({
   }
 
   if (!doc) {
-    return <div className="min-h-screen bg-[#F5EFE6] p-10">Carregando...</div>;
+    return <div className="min-h-screen bg-[#F5EFE6] p-5 sm:p-8 lg:p-10">Carregando...</div>;
   }
 
   return (
     <div className="min-h-screen bg-[#F5EFE6] px-6 py-12">
-      <div className="mx-auto max-w-4xl border border-[#ECE7DD] bg-brand-surface p-8 md:p-10">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-[#641C2C]">
+      <div className="mx-auto max-w-4xl border border-[#ECE7DD] bg-brand-surface p-8 md:p-5 sm:p-8 lg:p-10">
+        <p className="micro-label text-[#641C2C]">
           Mariana Thomaz Carmona
         </p>
 
@@ -92,7 +93,7 @@ export default function ConsentPage({
             <strong>Tratamento:</strong> {doc.treatmentName}
           </div>
           <div>
-            <strong>Status:</strong> {doc.status}
+            <strong>Situação:</strong> {ptLabel(doc.status)}
           </div>
         </div>
 

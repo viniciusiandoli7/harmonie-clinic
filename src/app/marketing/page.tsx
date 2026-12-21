@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, useEffect } from "react";
 import {
-  Wand2, Download, Sparkles, LayoutTemplate, 
+  Download, LayoutTemplate, 
   Trash2, Maximize2, Share2, MousePointer2, 
   Upload, Type, ImageIcon, Palette, Focus
 } from "lucide-react";
@@ -43,7 +43,6 @@ export default function MarketingStudioPage() {
   const [goal, setGoal] = useState<MarketingGoal>("INSTAGRAM_POST");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [prompt, setPrompt] = useState("");
   const [monthlyIndicators, setMonthlyIndicators] = useState({ seguidores: 0, mensagens: 0, agendamentos: 0, comparecimentos: 0, fechamentos: 0, depoimentos: 0, googleReviews: 0, indicacoes: 0 });
 
   // ESTADO DE CAMADAS UNIFICADO (Totalmente Arrastável)
@@ -118,7 +117,7 @@ export default function MarketingStudioPage() {
 
         <div className="flex-1 space-y-8 overflow-y-auto p-5 sm:p-6">
           <section className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/70 p-5">
-            <HeaderField icon={<Focus size={14} className="text-brand-primary" />} label="Indicadores Mensais" />
+            <HeaderField icon={<Focus size={14} className="text-brand-primary" />} label="Indicadores do mês" />
             <div className="grid grid-cols-2 gap-3">
               {Object.entries(monthlyIndicators).map(([key, value]) => (
                 <label key={key} className="block">
@@ -137,52 +136,38 @@ export default function MarketingStudioPage() {
             </div>
           </section>
 
-          {/* Gerador de Imagem */}
-          <section>
-            <HeaderField icon={<Sparkles size={14} className="text-brand-primary" />} label="AI Visual Engine" />
-            <textarea 
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              placeholder="Descreva a estética da imagem... (Ex: Luxo minimalista, luz dourada, tons pastéis)"
-              className="w-full p-4 bg-brand-background border border-brand-champagne/70 text-[12px] outline-none min-h-[110px] focus:border-brand-primary transition-colors resize-none italic"
-            />
-            <button className="btn-primary w-full mt-4">
-              <Wand2 size={14} className="group-hover:animate-pulse" /> Gerar Arte com IA
-            </button>
-          </section>
-
           {/* Configuração de Tela */}
           <section className="space-y-4">
-            <HeaderField icon={<LayoutTemplate size={14} />} label="Proporção da Arte" />
+            <HeaderField icon={<LayoutTemplate size={14} />} label="Proporção" />
             <div className="grid grid-cols-2 gap-3">
-              <FormatBtn active={goal === 'INSTAGRAM_POST'} label="FEED (1:1)" onClick={() => setGoal("INSTAGRAM_POST")} />
-              <FormatBtn active={goal === 'STORY'} label="STORY (9:16)" onClick={() => setGoal("STORY")} />
+              <FormatBtn active={goal === 'INSTAGRAM_POST'} label="Feed (1:1)" onClick={() => setGoal("INSTAGRAM_POST")} />
+              <FormatBtn active={goal === 'STORY'} label="Story (9:16)" onClick={() => setGoal("STORY")} />
             </div>
           </section>
 
           {/* PROPRIEDADES CONTEXTUAIS (SÓ APARECE SE ALGO FOR SELECIONADO) */}
           {selectedLayer && (
              <section className="pt-8 border-t border-brand-background space-y-6 animate-in fade-in slide-in-from-top-4 duration-300">
-                <HeaderField icon={<Palette size={14} />} label="Propriedades do Elemento" />
+                <HeaderField icon={<Palette size={14} />} label="Elemento selecionado" />
                 
                 {selectedLayer.type === 'image' && (
                   <div className="space-y-4">
                      <div className="space-y-2">
-                        <label>Escala da Foto</label>
+                        <label>Escala da foto</label>
                         <div className="flex items-center gap-4">
                            <input type="range" min="50" max="250" value={selectedLayer.scale} onChange={(e) => updateLayer(selectedLayer.id, { scale: Number(e.target.value) })} className="w-full accent-[#641C2C] h-1" />
                            <span className="text-xs font-mono text-brand-primary">{selectedLayer.scale}%</span>
                         </div>
                      </div>
                      <button onClick={() => updateLayer(selectedLayer.id, { src: null })} className="w-full flex items-center justify-center gap-2 py-3 border border-brand-ruby/20 text-brand-ruby text-[11px] font-semibold hover:bg-brand-ruby/5 rounded-sm">
-                        <Trash2 size={14}/> Remover Mídia
+                        <Trash2 size={14}/> Remover mídia
                      </button>
                   </div>
                 )}
 
                 {selectedLayer.text !== undefined && (
                    <div className="space-y-1">
-                      <label>Conteúdo do Texto</label>
+                      <label>Texto</label>
                       <input type="text" value={selectedLayer.text} onChange={(e) => updateLayer(selectedLayer.id, { text: e.target.value })} className="w-full border-b border-brand-champagne/70 py-2 text-sm outline-none focus:border-brand-primary" />
                    </div>
                 )}
@@ -192,7 +177,7 @@ export default function MarketingStudioPage() {
 
         <div className="p-8 border-t border-brand-background">
           <button onClick={handleExport} className="btn-primary w-full">
-            <Download size={15} /> Exportar Ficha de Marketing
+            <Download size={15} /> Exportar arte
           </button>
         </div>
       </aside>
@@ -301,7 +286,7 @@ function HeaderField({ icon, label }: any) {
 
 function FormatBtn({ active, label, onClick }: any) {
   return (
-    <button onClick={onClick} className={`py-3 text-[11px] font-semibold border transition-all rounded-sm ${active ? 'bg-brand-strong text-white border-brand-strong' : 'bg-brand-surface text-brand-taupe border-brand-champagne/70 hover:border-brand-primary'}`}>
+    <button onClick={onClick} className={`py-3 text-[11px] font-semibold border transition-all rounded-sm ${active ? 'bg-brand-primary text-brand-background border-brand-primary' : 'bg-brand-surface text-brand-taupe border-brand-champagne/70 hover:border-brand-primary'}`}>
       {label}
     </button>
   );

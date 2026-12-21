@@ -48,11 +48,11 @@ export default function IdleBalancesPanel() {
       title="Saldo parado"
       subtitle="Pacientes com tratamento pago e saldo sobrando, sem uso há um tempo. Ótimo para reagendar."
       action={
-        <div className="w-52"><select value={days} onChange={(e) => setDays(Number(e.target.value))} className={inputClass}>
-          <option value={30}>Sem uso há 30+ dias</option>
-          <option value={60}>Sem uso há 60+ dias</option>
-          <option value={90}>Sem uso há 90+ dias</option>
-          <option value={180}>Sem uso há 180+ dias</option>
+        <div className="w-56 shrink-0"><select value={days} onChange={(e) => setDays(Number(e.target.value))} className={inputClass}>
+          <option value={30}>Parado há 30+ dias</option>
+          <option value={60}>Parado há 60+ dias</option>
+          <option value={90}>Parado há 90+ dias</option>
+          <option value={180}>Parado há 180+ dias</option>
         </select></div>
       }
     >

@@ -199,7 +199,7 @@ export default function AgendaPage() {
   const prefillSlot = (day: Date, hour: string, room?: "SALA A" | "SALA B") => {
     setFormData((prev) => ({ ...prev, date: formatDate(day), time: hour, ...(room ? { room } : {}) }));
     setFormOpen(true);
-    if (typeof window !== "undefined" && window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window !== "undefined" && window.innerWidth < 1280) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // --- AUXILIARES DE DATA ---
@@ -383,18 +383,18 @@ export default function AgendaPage() {
   };
 
   return (
-    <div className="flex flex-col text-[12px] text-brand-strong lg:h-screen lg:flex-row lg:overflow-hidden">
+    <div className="flex flex-col text-[12px] text-brand-strong xl:h-screen xl:flex-row xl:overflow-hidden">
       
       {/* SIDEBAR AGENDAMENTO */}
-      <aside className="z-30 flex flex-col border-b border-brand-champagne bg-brand-surface px-4 py-4 sm:px-6 lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:p-6">
-        <div className="flex items-center justify-between lg:mb-6">
+      <aside className="z-30 flex flex-col border-b border-brand-champagne bg-brand-surface px-4 py-4 sm:px-6 xl:w-80 xl:shrink-0 xl:overflow-y-auto xl:border-b-0 xl:border-r xl:p-6">
+        <div className="flex items-center justify-between xl:mb-6">
           <h2 className="text-[24px] leading-tight">Novo agendamento</h2>
-          <button type="button" onClick={() => setFormOpen((v) => !v)} className="btn-secondary h-9 px-3 lg:hidden" aria-expanded={formOpen}>
+          <button type="button" onClick={() => setFormOpen((v) => !v)} className="btn-secondary h-9 px-3 xl:hidden" aria-expanded={formOpen}>
             {formOpen ? <><X size={14} /> Fechar</> : <><Plus size={14} /> Agendar</>}
           </button>
         </div>
 
-        <div className={`mt-4 flex-1 space-y-5 lg:mt-0 lg:block ${formOpen ?"block":"hidden"}`}>
+        <div className={`mt-4 flex-1 space-y-5 xl:mt-0 xl:block ${formOpen ?"block":"hidden"}`}>
           <div className="space-y-1 relative">
             <label>Paciente</label>
             <input
@@ -532,7 +532,7 @@ export default function AgendaPage() {
                   key={minutes}
                   type="button"
                   onClick={() => { setDurationTouched(true); setFormData(prev => ({ ...prev, durationMinutes: minutes })); }}
-                  className={`py-1.5 text-[11px] font-semibold border rounded-sm transition-colors ${formData.durationMinutes === minutes ?"bg-brand-primary text-white border-brand-primary":"border-brand-champagne/70 text-brand-text hover:border-brand-primary"}`}
+                  className={`py-1.5 text-[11px] font-semibold border rounded-sm transition-colors ${formData.durationMinutes === minutes ?"bg-brand-primary text-brand-background border-brand-primary":"border-brand-champagne/70 text-brand-text hover:border-brand-primary"}`}
                 >
                   {minutes < 60 ? `${minutes}min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60) : ""}`}
                 </button>
@@ -584,7 +584,7 @@ export default function AgendaPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="z-20 flex flex-col gap-3 border-b border-brand-champagne bg-brand-background px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
-            <h1 className="font-serif text-[28px] leading-tight text-brand-strong sm:text-[32px]">
+            <h1 className="font-serif text-[26px] leading-tight text-brand-strong first-letter:uppercase sm:text-[30px]">
               {currentDate.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </h1>
           </div>
@@ -610,7 +610,7 @@ export default function AgendaPage() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-x-auto p-3 sm:p-6 lg:overflow-y-auto">
+        <main className="flex-1 overflow-x-auto p-3 sm:p-6 xl:overflow-y-auto">
           <div className="mx-auto max-w-400 overflow-hidden rounded-md border border-brand-champagne bg-brand-surface">
             
             {/* --- VISUALIZAÇÃO DIA --- */}
@@ -709,7 +709,7 @@ export default function AgendaPage() {
                   >
                     {day && (
                       <>
-                        <span className={`text-[13px] font-sans font-semibold w-6 h-6 flex items-center justify-center rounded-full transition-colors ${day.toDateString() === new Date().toDateString() ? 'bg-brand-primary text-white' : 'text-brand-strong group-hover/day:bg-brand-champagne/50'}`}>
+                        <span className={`text-[13px] font-sans font-semibold w-6 h-6 flex items-center justify-center rounded-full transition-colors ${day.toDateString() === new Date().toDateString() ? 'bg-brand-primary text-brand-background' : 'text-brand-strong group-hover/day:bg-brand-champagne/50'}`}>
                           {day.getDate()}
                         </span>
                         <div className="mt-1 space-y-1">

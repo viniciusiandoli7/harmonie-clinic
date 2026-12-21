@@ -1,4 +1,5 @@
 "use client";
+import { ChevronLeft } from "lucide-react";
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -89,67 +90,37 @@ export default function EditPatientPage({ params }: PageProps) {
   }, [patient]);
 
   return (
-    <div className="min-h-screen bg-brand-surface px-4 py-4 md:px-8 xl:px-12 xl:py-8">
-      <header className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
-        <div>
-          <p className="micro-label text-brand-primary mb-1">
-            Mariana Thomaz Carmona
-          </p>
-          <h1 className="text-[32px] leading-none text-brand-strong xl:text-[38px] font-serif font-semibold">
-            Editar paciente
-          </h1>
+    <div className="mx-auto max-w-5xl text-brand-text">
+      <header className="mb-6 border-b border-brand-champagne/70 pb-6">
+        <button onClick={() => router.push(patientId ? `/patients/${patientId}` : "/patients")} className="mb-4 inline-flex items-center gap-1 text-[13px] text-brand-taupe transition-colors hover:text-brand-primary">
+          <ChevronLeft size={16} /> Voltar para a ficha
+        </button>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="page-title">Editar paciente</h1>
+            {patient?.name && <p className="mt-2 truncate text-[14px] text-brand-text/85">{patient.name}</p>}
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {whatsappLink && (
+              <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn-secondary h-11">
+                WhatsApp
+              </a>
+            )}
+            {patient && (
+              <button onClick={handleToggleActive} disabled={changingStatus} className="btn-secondary h-11 disabled:opacity-60">
+                {changingStatus ? "Salvando…" : patient.isActive === false ? "Reativar paciente" : "Inativar paciente"}
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* BOTÃO VOLTAR CORRIGIDO PARA QUEBRAR O LOOP */}
-      <div className="mt-6 flex items-center gap-3">
-        <button
-          onClick={() => router.push('/patients')}
-          className="btn-primary h-9"
-        >
-          ← Voltar para a Base
-        </button>
-      </div>
-
-      <div className="mt-6 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-        <p className="text-[12px] text-brand-primary">Atualize os dados cadastrais e observações do paciente.</p>
-        <div className="flex flex-wrap gap-2">
-          {whatsappLink && (
-            <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn-primary h-9">
-              WhatsApp
-            </a>
-          )}
-          {patient && (
-            <button onClick={handleToggleActive} disabled={changingStatus} className="btn-primary h-9 disabled:opacity-60">
-              {changingStatus ? "Salvando..." : patient.isActive === false ? "Reativar paciente" : "Inativar paciente"}
-            </button>
-          )}
-        </div>
-      </div>
-
-      {patient && (
-        <div className="mt-6 border border-brand-primary bg-brand-surface p-5 rounded-xl shadow-md grid gap-3 text-[12px] md:grid-cols-3 font-sans">
-          <div>
-            <div className="micro-label text-brand-primary">Nome</div>
-            <div className="mt-1 font-semibold text-brand-strong">{patient.name}</div>
-          </div>
-          <div>
-            <div className="micro-label text-brand-primary">E-mail</div>
-            <div className="mt-1 text-brand-strong">{patient.email || "—"}</div>
-          </div>
-          <div>
-            <div className="micro-label text-brand-primary">Telefone</div>
-            <div className="mt-1 text-brand-strong">{patient.phone || "—"}</div>
-          </div>
-        </div>
-      )}
-
       {loading ? (
-        <div className="mt-6 text-[12px] text-brand-primary">Carregando paciente...</div>
+        <div className="py-10 text-center text-[14px] text-brand-taupe">Carregando…</div>
       ) : error ? (
-        <div className="mt-6 border border-brand-ruby/60 bg-brand-ruby/5 px-4 py-3 text-[12px] text-brand-ruby rounded-xl">{error}</div>
+        <div className="rounded-md border border-brand-ruby/30 px-4 py-3 text-[13px] text-brand-ruby">{error}</div>
       ) : patient && (
-        <div className="mt-6">
+        <div>
           <PatientForm
             mode="edit"
             patient={{

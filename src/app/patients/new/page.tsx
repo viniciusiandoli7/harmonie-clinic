@@ -1,27 +1,18 @@
-import PatientForm from "../../../components/patients/PatientForm";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import PatientForm from "@/components/patients/PatientForm";
 
 export default function NewPatientPage() {
   return (
-    <div className="min-h-screen bg-brand-surface px-4 py-8 md:px-8 xl:px-12">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-8">
-          <p className="micro-label text-brand-primary mb-2 font-sans">
-            Mariana Thomaz Carmona
-          </p>
-          <h1
-            className="text-[32px] leading-none text-brand-strong mb-2"
-            style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700 }}
-          >
-            Novo Paciente
-          </h1>
-          <p className="text-[13px] text-brand-taupe font-sans">
-            Preencha os dados pessoais, anamnese e informações de origem e relacionamento.
-          </p>
-        </div>
-
-        {/* Aqui o Super Cadastro é renderizado */}
-        <PatientForm mode="create" />
-      </div>
+    <div className="mx-auto max-w-5xl text-brand-text">
+      <header className="mb-6 border-b border-brand-champagne/70 pb-6">
+        <Link href="/patients" className="mb-4 inline-flex items-center gap-1 text-[13px] text-brand-taupe transition-colors hover:text-brand-primary">
+          <ChevronLeft size={16} /> Pacientes
+        </Link>
+        <h1 className="page-title">Nova paciente</h1>
+        <p className="mt-3 text-[14px] text-brand-text/85">Dados pessoais, endereço, origem e anamnese.</p>
+      </header>
+      <PatientForm mode="create" />
     </div>
   );
 }

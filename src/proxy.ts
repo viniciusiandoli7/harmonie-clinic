@@ -15,6 +15,10 @@ const ADMIN_ONLY_APIS = [
   "/api/users",
   "/api/inventory-items",
   "/api/inventory-movements",
+  // Rotas legadas sem uso nas telas que apagam registros clínicos: só administração.
+  "/api/anamnesis",
+  "/api/medical-records",
+  "/api/patient-photos",
 ];
 
 function matches(pathname: string, prefixes: string[]) {

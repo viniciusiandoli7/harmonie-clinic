@@ -18,11 +18,11 @@ export default function PageHeader({
   return (
     <header className="mb-8 border-b border-brand-champagne/70 pb-6">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="page-title">{title}</h1>
           {description && <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/85">{description}</p>}
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+        {actions && <div className="flex shrink-0 flex-wrap items-center gap-3">{actions}</div>}
       </div>
       {children && <div className="mt-6">{children}</div>}
     </header>

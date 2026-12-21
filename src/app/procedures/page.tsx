@@ -99,7 +99,7 @@ export default function ProceduresPage() {
           <h1 className="page-title">Procedimentos</h1>
           <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">Cadastre preço padrão, custo médio, tempo, retorno, necessidade de termo, fotos, lote e mensagens pós-procedimento.</p>
         </div>
-        <button onClick={() => { setSelected(null); setForm(emptyForm); }} className="btn-primary h-12"><Plus size={15} /> Novo procedimento</button>
+        <button onClick={() => { setSelected(null); setForm(emptyForm); }} className="btn-primary h-11 w-fit shrink-0"><Plus size={15} /> Novo procedimento</button>
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_.9fr]">

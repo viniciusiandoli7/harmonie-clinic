@@ -61,7 +61,7 @@ const formatCEP = (value: string) => {
 };
 
 const TabButton = ({ id, icon: Icon, label, activeTab, setActiveTab }: any) => (
-  <button type="button" onClick={() => setActiveTab(id)} className={`flex items-center gap-2 px-5 py-3 text-[11px] font-semibold transition-all border-b-2 ${activeTab === id ?"border-brand-primary text-brand-primary bg-brand-surface":"border-transparent text-brand-taupe hover:text-brand-text"}`}>
+  <button type="button" onClick={() => setActiveTab(id)} className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-[13px] transition-colors ${activeTab === id ? "border-brand-primary font-medium text-brand-primary" : "border-transparent text-brand-text/75 hover:text-brand-strong"}`}>
     <Icon size={14} /> {label}
   </button>
 );
@@ -195,12 +195,12 @@ export default function PatientForm({ mode, patient }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-brand-surface border border-brand-champagne/70 shadow-sm rounded-xl overflow-hidden font-sans">
-      <div className="flex border-b border-brand-champagne/70 bg-brand-background overflow-x-auto">
-        <TabButton id="GERAL" icon={User} label="Dados Pessoais" activeTab={activeTab} setActiveTab={setActiveTab} />
+    <form onSubmit={handleSubmit} className="card overflow-hidden">
+      <div className="no-scrollbar flex overflow-x-auto border-b border-brand-champagne/70 px-2">
+        <TabButton id="GERAL" icon={User} label="Dados pessoais" activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabButton id="ENDERECO" icon={MapPin} label="Endereço" activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabButton id="CRM" icon={Megaphone} label="Relacionamento" activeTab={activeTab} setActiveTab={setActiveTab} />
-        <TabButton id="ANAMNESE" icon={Stethoscope} label="Ficha de Anamnese" activeTab={activeTab} setActiveTab={setActiveTab} />
+        <TabButton id="ANAMNESE" icon={Stethoscope} label="Anamnese" activeTab={activeTab} setActiveTab={setActiveTab} />
       </div>
 
       <div className="p-8 max-h-[70vh] overflow-y-auto">
@@ -209,12 +209,12 @@ export default function PatientForm({ mode, patient }: Props) {
         {activeTab === "GERAL" && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <CustomInput label="Nome Completo *" field="name" placeholder="Ex: Maria Silva" formData={formData} handleChange={handleChange} />
+              <CustomInput label="Nome completo *" field="name" placeholder="Ex.: Maria Silva" formData={formData} handleChange={handleChange} />
               <CustomInput label="E-mail" field="email" type="email" placeholder="paciente@exemplo.com" formData={formData} handleChange={handleChange} />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <CustomInput label="Telefone / WhatsApp" field="phone" mask="phone" placeholder="(11) 99999-8888" formData={formData} handleChange={handleChange} />
-              <CustomInput label="Data de Nascimento" field="birthDate" type="date" formData={formData} handleChange={handleChange} />
+              <CustomInput label="WhatsApp" field="phone" mask="phone" placeholder="(11) 99999-8888" formData={formData} handleChange={handleChange} />
+              <CustomInput label="Nascimento" field="birthDate" type="date" formData={formData} handleChange={handleChange} />
               <CustomInput label="CPF" field="cpf" mask="cpf" placeholder="000.000.000-00" formData={formData} handleChange={handleChange} />
               <CustomInput label="RG" field="rg" placeholder="00.000.000-0" formData={formData} handleChange={handleChange} />
             </div>
@@ -229,7 +229,7 @@ export default function PatientForm({ mode, patient }: Props) {
           <div className="space-y-6">
              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               <CustomInput label="CEP" field="zipCode" mask="cep" placeholder="00000-000" formData={formData} handleChange={handleChange} />
-              <div className="md:col-span-2"><CustomInput label="Endereço / Rua" field="address" formData={formData} handleChange={handleChange} /></div>
+              <div className="md:col-span-2"><CustomInput label="Rua" field="address" formData={formData} handleChange={handleChange} /></div>
               <CustomInput label="Número" field="addressNumber" formData={formData} handleChange={handleChange} />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -260,7 +260,7 @@ export default function PatientForm({ mode, patient }: Props) {
                 </select>
               </div>
               <CustomInput label="Nome da indicação" field="referralName" placeholder="Quem indicou a paciente?" formData={formData} handleChange={handleChange} />
-              <CustomInput label="Procedimento de Maior Interesse" field="interestProcedure" formData={formData} handleChange={handleChange} />
+              <CustomInput label="Procedimento de maior interesse" field="interestProcedure" formData={formData} handleChange={handleChange} />
               <div>
                 <label className="mb-2 block text-[13px] text-brand-text">Perfil da paciente</label>
                 <select value={formData.patientProfile} onChange={(e) => handleChange("patientProfile", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong">
@@ -382,13 +382,13 @@ export default function PatientForm({ mode, patient }: Props) {
         )}
       </div>
 
-      <div className="bg-brand-surface border-t border-brand-champagne/70 p-6 flex justify-between items-center">
-        <p className="micro-label text-brand-taupe hidden md:block">Preencha as abas antes de salvar.</p>
-        <div className="flex gap-4">
-          <button type="button" onClick={() => router.back()} className="px-6 py-3 text-[11px] font-semibold text-brand-taupe hover:text-brand-strong transition-all">Cancelar</button>
-          <button type="submit" disabled={saving || !formData.name} className="flex items-center gap-2 bg-brand-primary px-8 py-3 text-[11px] font-semibold text-brand-background hover:bg-brand-primary-dark transition-all active:scale-95 disabled:opacity-60 rounded-md shadow-md">
-            <CheckCircle size={14} />
-            {saving ? "Salvando..." : "Salvar Cadastro"}
+      <div className="flex flex-col-reverse gap-3 border-t border-brand-champagne/70 bg-brand-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <p className="hidden text-[12px] text-brand-taupe sm:block">Confira as abas antes de salvar.</p>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => router.back()} className="btn-secondary h-11 flex-1 sm:flex-none">Cancelar</button>
+          <button type="submit" disabled={saving || !formData.name} className="btn-primary h-11 flex-1 disabled:opacity-60 sm:flex-none">
+            <CheckCircle size={15} />
+            {saving ? "Salvando…" : "Salvar cadastro"}
           </button>
         </div>
       </div>

@@ -33,7 +33,7 @@ export default function RankingBoard({ month, currentUserId, currentUserName }: 
         <h2 id="ranking-title" className="text-[24px]">Ranking do mês</h2>
         <p className="text-[12px] text-brand-taupe">Pelo valor vendido</p>
       </div>
-      <ol className={`grid gap-3 ${rows.length > 1 ? "sm:grid-cols-2" : ""} ${rows.length > 2 ? "md:grid-cols-3" : ""}`}>
+      <ol className={`grid gap-3 ${rows.length > 1 ? "sm:grid-cols-2" : ""} ${rows.length > 2 ? "xl:grid-cols-3" : ""}`}>
         {rows.map((row, index) => {
           const leader = index === 0 && row.soldValue > 0;
           const isMe = (currentUserId && row.sellerId === currentUserId) || row.sellerName === currentUserName;

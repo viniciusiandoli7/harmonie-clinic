@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
+import { requireAdmin } from "@/lib/session";
 import { buildPatientUpdateData, patientErrorMessage, patientErrorStatus, toAuditJson } from "@/lib/patient-data";
 
 const paramsSchema = z.object({ id: z.string().min(1, "ID inválido") });
@@ -81,11 +82,29 @@ export async function PATCH(req: Request, context: Ctx) {
 }
 
 export async function DELETE(_: Request, context: Ctx) {
-  const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  // Exclusão definitiva só pela administração e só de ficha sem histórico
+  // (ex.: cadastro duplicado). Ficha com registros deve ser inativada.
+  const guard = await requireAdmin();
+  if (guard.error) return guard.error;
 
   try {
     const { id } = paramsSchema.parse(await context.params);
+
+    const [sessions, sales, transactions, contracts, consents, appointments, evolutions] = await Promise.all([
+      prisma.clinicalEvolutionSession.count({ where: { plan: { patientId: id } } }),
+      prisma.sale.count({ where: { patientId: id } }),
+      prisma.financialTransaction.count({ where: { patientId: id } }),
+      prisma.patientContract.count({ where: { patientId: id } }),
+      prisma.patientConsentDocument.count({ where: { patientId: id } }),
+      prisma.appointment.count({ where: { patientId: id } }),
+      prisma.clinicalEvolution.count({ where: { patientId: id } }),
+    ]);
+    if (sessions + sales + transactions + contracts + consents + appointments + evolutions > 0) {
+      return NextResponse.json(
+        { error: "Esta ficha tem histórico (consultas, evoluções, vendas ou documentos) e não pode ser excluída. Use \"Inativar paciente\" para tirá-la da lista sem perder nada." },
+        { status: 409 },
+      );
+    }
 
     const before = await prisma.patient.findUnique({ where: { id }, select: { id: true, name: true, phone: true, email: true } });
 

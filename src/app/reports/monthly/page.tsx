@@ -27,7 +27,7 @@ export default function MonthlyReportPage() {
       <style>
       body{font-family:Arial,sans-serif;background:#F5EFE6;color:#211C1A;padding:32px}h1,h2{font-family:Georgia,serif;color:#641C2C}section{background:#FBF8F3;border:1px solid rgba(100,28,44,.15);border-radius:18px;padding:20px;margin:14px 0}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid rgba(100,28,44,.12);padding:10px;text-align:left;font-size:12px}th{text-transform:uppercase;color:#641C2C;font-size:10px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:#F5EFE6;border-radius:14px;padding:14px}.label{font-size:9px;text-transform:uppercase;color:#594438;letter-spacing:.16em}.value{font-size:22px;color:#211C1A;margin-top:8px}
       </style></head><body>
-      <h1>Relatório do Período — Mariana Thomaz Carmona</h1><p>Período: ${new Date(report.period.start).toLocaleDateString("pt-BR")} a ${new Date(report.period.end).toLocaleDateString("pt-BR")}</p>
+      <h1>Relatório do Período — Mariana Thomaz Carmona</h1><p>Período: ${new Date(report.period.start).toLocaleDateString("pt-BR", { timeZone: "UTC" })} a ${new Date(report.period.end).toLocaleDateString("pt-BR", { timeZone: "UTC" })}</p>
       <section><h2>Resumo financeiro</h2><div class="grid">
         <div class="kpi"><div class="label">Faturamento</div><div class="value">${fmtCurrency(report.financial.income)}</div></div>
         <div class="kpi"><div class="label">Lucro líquido</div><div class="value">${fmtCurrency(report.financial.netProfit)}</div></div>
@@ -69,7 +69,7 @@ export default function MonthlyReportPage() {
         <main className="mt-8 space-y-6">
           <section className="premium-card p-5">
             <p className="micro-label text-brand-primary/70">Período conectado ao Executivo</p>
-            <h2 className="mt-2 text-2xl">{new Date(report.period.start).toLocaleDateString("pt-BR")} até {new Date(report.period.end).toLocaleDateString("pt-BR")}</h2>
+            <h2 className="mt-2 text-2xl">{new Date(report.period.start).toLocaleDateString("pt-BR", { timeZone: "UTC" })} até {new Date(report.period.end).toLocaleDateString("pt-BR", { timeZone: "UTC" })}</h2>
             <p className="mt-2 text-[13px] leading-6 text-brand-text/80">Faturamento e meta usam o valor final das vendas fechadas nesse intervalo. Entradas de caixa e saldo financeiro não são somados novamente à meta.</p>
           </section>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">

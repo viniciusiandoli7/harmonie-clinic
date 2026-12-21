@@ -356,7 +356,7 @@ export default function AppointmentEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-11 border border-brand-champagne/70 px-5 text-[12px] font-semibold text-brand-strong hover:bg-brand-surface-muted transition-colors"
+                className="btn-secondary h-11"
               >
                 Cancelar
               </button>
@@ -364,7 +364,7 @@ export default function AppointmentEditModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="h-11 bg-brand-strong px-5 text-[12px] font-semibold text-white disabled:opacity-60 hover:bg-brand-champagne transition-colors"
+                className="btn-primary h-11 disabled:opacity-60"
               >
                 {saving ? "Salvando..." : "Salvar alterações"}
               </button>

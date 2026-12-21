@@ -83,6 +83,7 @@ function statusLabel(value?: string | null) {
 }
 
 export default function InventoryPage() {
+  const [formOpen, setFormOpen] = useState(false);
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [search, setSearch] = useState("");
   const [saving, setSaving] = useState(false);
@@ -157,6 +158,7 @@ export default function InventoryPage() {
       alert(message);
     } else {
       setForm(emptyForm);
+      setFormOpen(false);
       await loadItems();
     }
 
@@ -171,40 +173,41 @@ export default function InventoryPage() {
 
   return (
     <div className="text-brand-text">
-      <header className="flex flex-col gap-6 mb-8 border-b border-brand-champagne/70 pb-6 xl:flex-row xl:items-end xl:justify-between">
-        <div>
+      <header className="mb-8 border-b border-brand-champagne/70 pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h1 className="page-title">Estoque</h1>
-          <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/80">
-            Controle completo com produto, categoria, procedimento vinculado, entrada, disponibilidade, lote, validade, custo, situação e vínculo automático pela agenda.
-          </p>
+          <button type="button" onClick={() => setFormOpen((v) => !v)} className={formOpen ? "btn-secondary h-11" : "btn-primary h-11"} aria-expanded={formOpen}>
+            {formOpen ? "Fechar cadastro" : <><PackagePlus size={15} /> Cadastrar produto</>}
+          </button>
         </div>
-        <div className="flex h-12 min-w-72 items-center gap-3 rounded-full border border-brand-champagne/70 bg-brand-surface px-4 shadow-card">
-          <Search size={16} className="text-brand-primary/55" />
+        <div className="search-shell mt-5 flex h-11 w-full items-center gap-3 rounded border border-brand-champagne bg-brand-surface px-3 sm:max-w-md">
+          <Search size={16} className="shrink-0 text-brand-taupe" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar produto, categoria, lote, procedimento ou paciente..."
-            className="h-full w-full border-0 bg-transparent text-[12px] font-semibold outline-none"
+            placeholder="Buscar produto, categoria, lote ou paciente"
+            aria-label="Buscar no estoque"
+            className="h-full min-w-0 flex-1 text-[14px]"
           />
         </div>
       </header>
 
-      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Metric label="Itens em alerta de reposição" value={lowStock} icon={<AlertTriangle size={18} />} />
         <Metric label="Validades nos próximos 60 dias" value={expiring} icon={<CalendarClock size={18} />} />
         <Metric label="Valor disponível em estoque" value={formatCurrency(totalValue)} icon={<PackagePlus size={18} />} />
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 2xl:grid-cols-[.9fr_1.1fr]">
-        <form onSubmit={createItem} className="premium-card p-6">
-          <p className="micro-label">Novo item</p>
-          <h2 className="mt-2 text-3xl">Cadastrar produto</h2>
+      <div className="mt-8 space-y-6">
+        {formOpen && (
+        <form onSubmit={createItem} className="premium-card p-5 sm:p-6">
+          <h2 className="text-[24px]">Cadastrar produto</h2>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Field label="1. Produto" value={form.product} onChange={(v: string) => setForm({ ...form, product: v })} required placeholder="Nome do produto/material" />
+            <Field label="Produto" value={form.product} onChange={(v: string) => setForm({ ...form, product: v })} required placeholder="Nome do produto/material" />
 
             <label className="block">
-              <span>2. Categoria</span>
+              <span>Categoria</span>
               <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="h-12 w-full border px-4 text-sm">
                 <option value="">Selecione...</option>
                 {CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
@@ -212,23 +215,23 @@ export default function InventoryPage() {
             </label>
 
             <label className="block sm:col-span-2">
-              <span>3. Procedimento vinculado</span>
+              <span>Procedimento vinculado</span>
               <select value={form.linkedProcedure} onChange={(e) => setForm({ ...form, linkedProcedure: e.target.value })} className="h-12 w-full border px-4 text-sm">
                 <option value="">Selecione o procedimento específico...</option>
                 {PROCEDURE_OPTIONS.map((procedure) => <option key={procedure} value={procedure}>{procedure}</option>)}
               </select>
               <p className="mt-1 text-[11px] text-brand-taupe">Escolha o procedimento específico para evitar baixar o item errado no financeiro/agenda.</p>
             </label>
-            <Field label="4. Quantidade de entrada" type="number" value={form.entryQuantity} onChange={(v: string) => setForm({ ...form, entryQuantity: v })} required />
-            <ReadOnlyField label="5. Quantidade disponível" value={`${entryQuantity}`} hint="Automático no cadastro" />
-            <Field label="6. Data de entrada" type="date" value={form.entryDate} onChange={(v: string) => setForm({ ...form, entryDate: v })} />
-            <Field label="7. Lote" value={form.batch} onChange={(v: string) => setForm({ ...form, batch: v })} />
-            <Field label="8. Validade" type="date" value={form.expiresAt} onChange={(v: string) => setForm({ ...form, expiresAt: v })} />
-            <Field label="9. Custo unitário" type="number" value={form.unitValue} onChange={(v: string) => setForm({ ...form, unitValue: v })} />
-            <ReadOnlyField label="10. Custo total" value={formatCurrency(totalCost)} hint="Entrada × custo unitário" />
+            <Field label="Quantidade de entrada" type="number" value={form.entryQuantity} onChange={(v: string) => setForm({ ...form, entryQuantity: v })} required />
+            <ReadOnlyField label="Quantidade disponível" value={`${entryQuantity}`} hint="Automático no cadastro" />
+            <Field label="Data de entrada" type="date" value={form.entryDate} onChange={(v: string) => setForm({ ...form, entryDate: v })} />
+            <Field label="Lote" value={form.batch} onChange={(v: string) => setForm({ ...form, batch: v })} />
+            <Field label="Validade" type="date" value={form.expiresAt} onChange={(v: string) => setForm({ ...form, expiresAt: v })} />
+            <Field label="Custo unitário" type="number" value={form.unitValue} onChange={(v: string) => setForm({ ...form, unitValue: v })} />
+            <ReadOnlyField label="Custo total" value={formatCurrency(totalCost)} hint="Entrada × custo unitário" />
 
             <Field
-              label="11. Valor dos materiais de aplicação"
+              label="Valor dos materiais de aplicação"
               type="number"
               value={form.applicationMaterialsValue}
               onChange={(v: string) => setForm({ ...form, applicationMaterialsValue: v })}
@@ -236,7 +239,7 @@ export default function InventoryPage() {
             />
 
             <label className="block">
-              <span>12. Situação</span>
+              <span>Situação</span>
               <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="h-12 w-full border px-4 text-sm">
                 {STATUSES.map((status) => <option key={status.value} value={status.value}>{status.label}</option>)}
               </select>
@@ -245,14 +248,14 @@ export default function InventoryPage() {
             <Field label="Qtd. mínima para alerta" type="number" value={form.minimumQuantity} onChange={(v: string) => setForm({ ...form, minimumQuantity: v })} required />
 
             <div className="sm:col-span-2 rounded-[10px] border border-dashed border-[rgba(100,28,44,.16)] bg-brand-surface-muted/35 p-4">
-              <p className="micro-label text-brand-primary/70">13 e 14 automáticos</p>
+              <p className="text-[13px] font-medium text-brand-primary">Preenchidos pela agenda</p>
               <p className="mt-2 text-[12px] leading-6 text-brand-text/80">
                 Paciente vinculado e data de saída serão preenchidos automaticamente quando esse procedimento for selecionado em um agendamento na agenda.
               </p>
             </div>
 
             <label className="block sm:col-span-2">
-              <span>15. Observação</span>
+              <span>Observação</span>
               <textarea
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -263,9 +266,10 @@ export default function InventoryPage() {
           </div>
 
           <button disabled={saving} className="btn-primary mt-6 w-full">
-            <PackagePlus size={15} /> {saving ? "Salvando..." : "Salvar item"}
+            <PackagePlus size={15} /> {saving ? "Salvando…" : "Salvar produto"}
           </button>
         </form>
+        )}
 
         <section className="premium-card overflow-hidden">
           <div className="border-b border-brand-champagne/70 px-6 py-5">
@@ -360,12 +364,12 @@ export default function InventoryPage() {
 
 function Metric({ label, value, icon }: any) {
   return (
-    <div className="premium-card flex items-center justify-between p-6">
-      <div>
+    <div className="premium-card flex items-start justify-between gap-3 p-5">
+      <div className="min-w-0">
         <p className="micro-label">{label}</p>
-        <p className="mt-3 font-semibold tabular-nums text-[24px] text-brand-primary">{value}</p>
+        <p className="mt-2 whitespace-nowrap text-[22px] font-semibold tabular-nums text-brand-strong">{value}</p>
       </div>
-      <div className="rounded-md bg-brand-primary/10 p-3 text-brand-primary">{icon}</div>
+      <div className="hidden shrink-0 rounded-full bg-brand-primary/8 p-2.5 text-brand-primary lg:block">{icon}</div>
     </div>
   );
 }

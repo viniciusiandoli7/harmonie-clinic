@@ -22,6 +22,7 @@ export default function ConsentPage({
   const [token, setToken] = useState("");
   const [signatureName, setSignatureName] = useState("");
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     async function run() {
@@ -32,12 +33,15 @@ export default function ConsentPage({
         cache: "no-store",
       });
 
-      if (!res.ok) return;
+      if (!res.ok) {
+        setError("Este link não é válido ou expirou. Peça um novo link à clínica.");
+        return;
+      }
       const data = await res.json();
       setDoc(data);
     }
 
-    run();
+    run().catch(() => setError("Não foi possível abrir o documento. Verifique a conexão e tente de novo."));
   }, [params]);
 
   async function handleSign() {
@@ -55,7 +59,11 @@ export default function ConsentPage({
         }),
       });
 
-      if (!res.ok) return;
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        alert(body?.error || "Não foi possível assinar. Tente de novo.");
+        return;
+      }
 
       const updated = await fetch(`/api/public/consent/${token}`, {
         cache: "no-store",
@@ -68,12 +76,19 @@ export default function ConsentPage({
   }
 
   if (!doc) {
-    return <div className="min-h-screen bg-brand-background p-5 sm:p-8 lg:p-10">Carregando...</div>;
+    return (
+      <div className="grid min-h-screen place-items-center bg-brand-background p-6">
+        <div className="card max-w-md px-6 py-8 text-center">
+          <h1 className="font-serif text-[24px] text-brand-strong">{error ? "Documento indisponível" : "Carregando…"}</h1>
+          {error && <p className="mt-2 text-[14px] text-brand-text/80">{error}</p>}
+        </div>
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-brand-background px-6 py-12">
-      <div className="mx-auto max-w-4xl border border-brand-champagne/70 bg-brand-surface p-8 md:p-5 sm:p-8 lg:p-10">
+      <div className="card mx-auto max-w-4xl p-5 sm:p-8 lg:p-10">
         <p className="micro-label text-brand-primary">
           Mariana Thomaz Carmona
         </p>

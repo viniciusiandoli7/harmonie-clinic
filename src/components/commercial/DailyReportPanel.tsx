@@ -403,7 +403,7 @@ function MyDailyReport() {
         <p className="py-16 text-center text-[14px] text-brand-taupe">{error || "Carregando…"}</p>
       ) : (
         <div className="mt-6 space-y-6">
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             <StatTile label="Novos contatos" value={form.newContacts} onChange={(v) => update({ newContacts: v })} />
             <StatTile label="Ligações atendidas" value={form.answeredCalls} onChange={(v) => update({ answeredCalls: v })} />
             <StatTile label="Agendamentos" value={summary.appointments.length} hint="Marcados por você na Agenda" />
@@ -414,7 +414,7 @@ function MyDailyReport() {
 
           <CycleCard cycle={summary.cycle} />
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 xl:grid-cols-2">
             <section className="card space-y-4 p-5 sm:p-6">
               <h3 className="text-[24px]">Rotina do dia</h3>
               <CheckRow checked={form.videoPosted} onChange={(v) => update({ videoPosted: v })} label="Vídeo no status" hint="Postado hoje" />

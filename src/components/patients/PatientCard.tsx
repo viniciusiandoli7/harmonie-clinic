@@ -3,8 +3,10 @@
 import { useState, useCallback, memo } from "react";
 import { MoreHorizontal, Phone, Edit3, MessageCircle, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const PatientCard = memo(({ p, onOpenSale }: { p: any; onOpenSale: (p: any) => void }) => {
+  const { isAdmin } = useCurrentUser();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const inactive = p.isActive === false;
@@ -40,9 +42,13 @@ const PatientCard = memo(({ p, onOpenSale }: { p: any; onOpenSale: (p: any) => v
   const handleDelete = useCallback(
     async (e: React.MouseEvent) => {
       e.stopPropagation();
-      if (confirm(`Excluir ficha de ${p.name}?`)) {
+      if (confirm(`Excluir definitivamente a ficha de ${p.name}? Só é possível para ficha sem histórico.`)) {
         const res = await fetch(`/api/patients/${p.id}`, { method: "DELETE" });
         if (res.ok) window.location.reload();
+        else {
+          const body = await res.json().catch(() => null);
+          alert(body?.error || "Não foi possível excluir a ficha.");
+        }
       }
     },
     [p.id, p.name],
@@ -95,10 +101,14 @@ const PatientCard = memo(({ p, onOpenSale }: { p: any; onOpenSale: (p: any) => v
                 <button onClick={handleWhatsApp} className="flex w-full items-center gap-2.5 px-3 py-2 text-brand-strong hover:bg-brand-primary/5">
                   <MessageCircle size={14} className="text-brand-taupe" /> WhatsApp
                 </button>
-                <div className="my-1 h-px bg-brand-champagne/60" />
-                <button onClick={handleDelete} className="flex w-full items-center gap-2.5 px-3 py-2 text-brand-ruby hover:bg-brand-ruby/5">
-                  <Trash2 size={14} /> Excluir ficha
-                </button>
+                {isAdmin && (
+                  <>
+                    <div className="my-1 h-px bg-brand-champagne/60" />
+                    <button onClick={handleDelete} className="flex w-full items-center gap-2.5 px-3 py-2 text-brand-ruby hover:bg-brand-ruby/5">
+                      <Trash2 size={14} /> Excluir ficha
+                    </button>
+                  </>
+                )}
               </div>
             </>
           )}

@@ -183,7 +183,7 @@ export default function BlockedTimeQuickModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-11 border border-brand-champagne/70 px-5 text-[12px] font-semibold text-brand-strong"
+              className="btn-secondary h-11"
             >
               Cancelar
             </button>
@@ -191,7 +191,7 @@ export default function BlockedTimeQuickModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-11 bg-brand-strong px-5 text-[12px] font-semibold text-white disabled:opacity-60"
+              className="btn-primary h-11 disabled:opacity-60"
             >
               {saving ? "Salvando..." : "Salvar bloqueio"}
             </button>

@@ -41,6 +41,13 @@ const ENTITY_LABEL: Record<string, string> = {
   BusinessGoal: "Metas",
   MonthlyClosing: "Fechamento",
   User: "Equipe",
+  DailyReport: "Fechamento do dia",
+  CommercialCycle: "Meta comercial",
+  CommissionClosing: "Comissão",
+  CommercialCall: "Ligação",
+  CommercialReminder: "Lembrete",
+  InternalFeedback: "Feedback",
+  BackupHistory: "Backup",
 };
 
 const ACTION_LABEL: Record<string, { label: string; className: string }> = {
@@ -157,7 +164,7 @@ function ActivityContent() {
             <span className="micro-label">Nova senha</span>
             <input type="password" required value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} className="mt-1 h-11 w-full rounded-md border border-brand-champagne/70 bg-brand-surface px-4" placeholder="mín. 8, letras e números" />
           </label>
-          <button className="h-11 rounded-full bg-brand-primary px-6 text-[11px] font-semibold text-white">Salvar</button>
+          <button className="btn-primary h-11">Salvar</button>
           {passwordMsg && <p className="text-[12px] font-semibold text-brand-primary md:col-span-3">{passwordMsg}</p>}
         </form>
       )}
@@ -186,7 +193,7 @@ function ActivityContent() {
           <div className="space-y-8">
             {grouped.map(([day, items]) => (
               <div key={day}>
-                <p className="micro-label mb-3 capitalize">{day}</p>
+                <p className="micro-label mb-3 first-letter:uppercase">{day}</p>
                 <ul className="divide-y divide-brand-champagne/60">
                   {items.map((log) => {
                     const action = ACTION_LABEL[log.action] || { label: log.action, className: "bg-brand-surface-muted text-brand-text" };

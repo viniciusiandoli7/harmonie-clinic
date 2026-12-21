@@ -27,7 +27,7 @@ function currentMonth() {
 
 type Cycle = { start: string; end: string; goal: number; defined: boolean };
 
-/** Ciclo comercial e meta da equipe: a Dra. define, as comerciais só veem. */
+/** Meta da clínica (a mesma do Executivo): a Dra. define, as comerciais só veem. */
 function CycleSettings({ isAdmin }: { isAdmin: boolean }) {
   const [cycle, setCycle] = useState<Cycle | null>(null);
   const [form, setForm] = useState({ start: "", end: "", goal: "" });
@@ -58,7 +58,7 @@ function CycleSettings({ isAdmin }: { isAdmin: boolean }) {
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "Não foi possível salvar.");
       setCycle(json);
-      setNotice({ ok: true, text: "Ciclo e meta salvos. Já valem para as comerciais." });
+      setNotice({ ok: true, text: "Meta salva. Já vale no Comercial, no Executivo e no Financeiro." });
     } catch (err) {
       setNotice({ ok: false, text: err instanceof Error ? err.message : "Não foi possível salvar." });
     } finally {
@@ -72,10 +72,10 @@ function CycleSettings({ isAdmin }: { isAdmin: boolean }) {
   return (
     <section className="card mb-6 p-5 sm:p-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-        <h2 className="text-[24px]">Ciclo comercial e meta</h2>
+        <h2 className="text-[24px]">Meta da clínica</h2>
         <p className="text-[13px] text-brand-taupe">
-          Em vigor: {fmt(cycle.start)} a {fmt(cycle.end)}, meta de {brl(cycle.goal)}
-          {!cycle.defined && " (padrão do mês)"}
+          {fmt(cycle.start)} a {fmt(cycle.end)}, {brl(cycle.goal)}
+          {!cycle.defined && " (sugerida, confirme para valer)"}
         </p>
       </div>
       {isAdmin ? (
@@ -93,12 +93,12 @@ function CycleSettings({ isAdmin }: { isAdmin: boolean }) {
             <input id="cycle-goal" type="number" required min={1} step={500} value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })} className="h-11 w-full border px-3" />
           </div>
           <button type="submit" disabled={saving} className="btn-primary h-11 disabled:opacity-60">
-            {saving ? "Salvando…" : "Salvar ciclo"}
+            {saving ? "Salvando…" : cycle.defined ? "Salvar meta" : "Confirmar meta"}
           </button>
           {notice && <p role="status" className={`text-[13px] sm:col-span-4 ${notice.ok ? "text-brand-success" : "text-brand-ruby"}`}>{notice.text}</p>}
         </form>
       ) : (
-        <p className="mt-2 text-[13px] text-brand-taupe">Definidos pela Dra. Mariana.</p>
+        <p className="mt-2 text-[13px] text-brand-taupe">Definida pela Dra. Mariana. É a mesma meta do fechamento do dia.</p>
       )}
     </section>
   );

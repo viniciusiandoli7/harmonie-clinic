@@ -13,7 +13,7 @@ type Summary = {
   salesToday: { id: string; patientId: string | null; patientName: string; description: string; value: number }[];
   salesTodayTotal: number;
   answeredCallsToday: number;
-  cycle: { start: string; end: string; goal: number; sold: number; salesCount: number; received: number; rate: number; commission: number; missing: number };
+  cycle: { start: string; end: string; goal: number; sold: number; salesCount: number; received: number; rate: number; commission: number; clinicSold: number; missing: number };
 };
 
 type Report = {
@@ -216,19 +216,19 @@ function PendingList({ items, onChange, readOnly }: { items: Pending[]; onChange
   );
 }
 
-/** Cartão vinho com a meta do ciclo definida pela Dra. */
-function CycleCard({ cycle }: { cycle: Summary["cycle"] }) {
-  const pct = cycle.goal > 0 ? Math.min(100, (cycle.sold / cycle.goal) * 100) : 0;
+/** Cartão vinho com a meta da clínica definida pela Dra. */
+function CycleCard({ cycle, sellerName }: { cycle: Summary["cycle"]; sellerName?: string }) {
+  const pct = cycle.goal > 0 ? Math.min(100, (cycle.clinicSold / cycle.goal) * 100) : 0;
   return (
-    <section className="rounded-[10px] bg-brand-primary-dark p-5 text-brand-background sm:p-6" aria-label="Meta do ciclo">
+    <section className="rounded-[10px] bg-brand-primary-dark p-5 text-brand-background sm:p-6" aria-label="Meta da clínica">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-serif text-[24px] text-brand-background">Meta do ciclo</h3>
+        <h3 className="font-serif text-[24px] text-brand-background">Meta da clínica</h3>
         <p className="text-[12px] text-brand-champagne">
           {shortDate(cycle.start)} a {shortDate(cycle.end)}, definida pela Dra.
         </p>
       </div>
       <p className="mt-4 text-[14px] text-brand-champagne">
-        <span className="text-[30px] font-semibold tabular-nums text-brand-background">{brl(cycle.sold)}</span> de {brl(cycle.goal)}
+        <span className="text-[30px] font-semibold tabular-nums text-brand-background">{brl(cycle.clinicSold)}</span> de {brl(cycle.goal)}
       </p>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-brand-background/15">
         <div className="h-full rounded-full bg-brand-champagne transition-[width] duration-700" style={{ width: `${pct}%` }} />
@@ -239,8 +239,8 @@ function CycleCard({ cycle }: { cycle: Summary["cycle"] }) {
           <dd className="mt-1 text-[16px] font-semibold tabular-nums text-brand-background">{brl(cycle.missing)}</dd>
         </div>
         <div>
-          <dt>Vendas no ciclo</dt>
-          <dd className="mt-1 text-[16px] font-semibold tabular-nums text-brand-background">{cycle.salesCount}</dd>
+          <dt>{sellerName ? `Vendas de ${sellerName.split(" ")[0]}` : "Suas vendas"}</dt>
+          <dd className="mt-1 text-[16px] font-semibold tabular-nums text-brand-background">{brl(cycle.sold)}</dd>
         </div>
         <div>
           <dt>Comissão estimada</dt>
@@ -580,7 +580,7 @@ function TeamDailyReports() {
                       )}
                     </div>
                     <DayRecords summary={entry.summary} />
-                    <CycleCard cycle={entry.summary.cycle} />
+                    <CycleCard cycle={entry.summary.cycle} sellerName={entry.seller.name} />
                     <button
                       type="button"
                       onClick={async () => {

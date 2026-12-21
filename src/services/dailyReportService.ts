@@ -1,7 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { commissionRate, roundMoney } from "@/lib/commission";
+import { getActiveBusinessGoalRaw } from "@/lib/goalsSql";
+import { safeQuery } from "@/lib/safeSql";
 
-export const DEFAULT_CYCLE_GOAL = 50000;
+/** Meta usada só enquanto a Dra. nunca definiu nenhuma (mesmo padrão do Executivo). */
+export const DEFAULT_CYCLE_GOAL = 30000;
+
+/** Data (AAAA-MM-DD) guardada em UTC na meta do Executivo. */
+const utcDayString = (value: Date | string) => new Date(value).toISOString().slice(0, 10);
+const spDayString = (value: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(value);
 const PAID_STATUSES = ["PAID", "COMPLETED"];
 
 export type PendingItem = { text: string; done: boolean };
@@ -72,6 +79,14 @@ export async function buildDailySummary(seller: Seller, day: string, cycleStart:
   ]);
 
   const soldInCycle = roundMoney(cycleSales.reduce((sum, s) => sum + (s.finalPrice || 0), 0));
+  // Realizado da meta = todas as vendas da clínica no período, igual ao Executivo.
+  const clinicStart = new Date(`${spDayString(cycleStart)}T00:00:00.000Z`);
+  const clinicEnd = new Date(new Date(`${spDayString(cycleEndInclusive)}T00:00:00.000Z`).getTime() + 24 * 60 * 60 * 1000);
+  const clinicSales = await prisma.sale.findMany({
+    where: { createdAt: { gte: clinicStart, lt: clinicEnd } },
+    select: { finalPrice: true, price: true },
+  });
+  const clinicSold = roundMoney(clinicSales.reduce((sum, s) => sum + (Number(s.finalPrice) || Number(s.price) || 0), 0));
   const receivedInCycle = roundMoney(cycleInstallments.reduce((sum, i) => sum + (i.amount || 0), 0));
   const rate = commissionRate(receivedInCycle);
 
@@ -102,7 +117,8 @@ export async function buildDailySummary(seller: Seller, day: string, cycleStart:
       received: receivedInCycle,
       rate,
       commission: roundMoney(receivedInCycle * rate),
-      missing: roundMoney(Math.max(0, cycleGoal - soldInCycle)),
+      clinicSold,
+      missing: roundMoney(Math.max(0, cycleGoal - clinicSold)),
     },
   };
 }
@@ -110,18 +126,28 @@ export async function buildDailySummary(seller: Seller, day: string, cycleStart:
 export type DailySummary = Awaited<ReturnType<typeof buildDailySummary>>;
 
 /**
- * Ciclo e meta definidos pela Dra. que cobrem o dia. Sem ciclo cadastrado, usa o mês
- * corrente e a meta padrão.
+ * Meta em vigor no dia: a mesma meta do Executivo (período + valor definidos pela Dra.).
+ * Sem meta para o período, usa o mês corrente com o último valor que a Dra. definiu.
  */
 export async function getActiveCycle(day: string) {
   const noon = new Date(`${day}T12:00:00-03:00`);
-  const cycle = await prisma.commercialCycle.findFirst({
-    where: { start: { lte: noon }, end: { gte: noon } },
-    orderBy: { updatedAt: "desc" },
-  });
-  if (cycle) return { id: cycle.id, start: cycle.start, end: cycle.end, goal: cycle.goal, defined: true };
+  const goal = await getActiveBusinessGoalRaw(prisma as any, noon).catch(() => null);
+  if (goal?.startDate && goal?.endDate && Number(goal.revenueGoal) > 0) {
+    return {
+      id: String(goal.id),
+      start: new Date(`${utcDayString(goal.startDate)}T00:00:00-03:00`),
+      end: new Date(`${utcDayString(goal.endDate)}T23:59:59.999-03:00`),
+      goal: Number(goal.revenueGoal),
+      defined: true,
+    };
+  }
   const fallback = defaultCycle(day);
-  return { id: null, start: fallback.start, end: fallback.end, goal: DEFAULT_CYCLE_GOAL, defined: false };
+  const last = await safeQuery<{ revenueGoal: number }>(
+    prisma as any,
+    `SELECT "revenueGoal" FROM "BusinessGoal" WHERE "revenueGoal" > 0 ORDER BY "updatedAt" DESC LIMIT 1`,
+  ).catch(() => []);
+  const goalValue = Number(last[0]?.revenueGoal) > 0 ? Number(last[0].revenueGoal) : DEFAULT_CYCLE_GOAL;
+  return { id: null, start: fallback.start, end: fallback.end, goal: goalValue, defined: false };
 }
 
 /** Relatório do dia (ou rascunho pré-preenchido com o ciclo e as pendências em aberto do último dia). */
@@ -191,7 +217,7 @@ export function reportAsText(report: {
   const day = new Date(`${report.date}T12:00:00-03:00`);
   const lines = [
     `🤎 FECHAMENTO DIÁRIO — ${report.sellerName}`,
-    `Ciclo comercial ${fmtDay(summary.cycle.start)} a ${fmtDay(summary.cycle.end)}`,
+    `Período da meta ${fmtDay(summary.cycle.start)} a ${fmtDay(summary.cycle.end)}`,
     `📅 Data do relatório: ${fmtDay(day)}`,
     "",
     `🎥 Vídeo no status: ${report.videoPosted ? "✅" : "—"}`,
@@ -206,10 +232,11 @@ export function reportAsText(report: {
     "",
     `💰 Vendas fechadas hoje: ${summary.salesToday.length ? brl(summary.salesTodayTotal) : "—"}`,
     ...summary.salesToday.map((s) => `* ${s.patientName} — ${s.description} (${brl(s.value)})`),
-    `💸 Vendas no ciclo: ${brl(summary.cycle.sold)} (${summary.cycle.salesCount})`,
+    `💸 Minhas vendas no período: ${brl(summary.cycle.sold)} (${summary.cycle.salesCount})`,
     "",
-    "🔄 Meta financeira do ciclo",
+    "🔄 Meta da clínica",
     `* Meta: ${brl(summary.cycle.goal)}`,
+    `* Vendido pela clínica: ${brl(summary.cycle.clinicSold)}`,
     `* Comissão até agora: ${brl(summary.cycle.commission)}`,
     `* Faltam para a meta: ${brl(summary.cycle.missing)}`,
   ];

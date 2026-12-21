@@ -22,17 +22,17 @@ export const COMMISSION_TIERS = [
 ] as const;
 
 export const INDIVIDUAL_GOALS = [
-  { key: "minima", label: "Meta mínima", value: 30000 },
-  { key: "principal", label: "Meta principal", value: 35000 },
+  { key: "minima", label: "Mínima", value: 30000 },
+  { key: "principal", label: "Principal", value: 35000 },
   { key: "supermeta", label: "Supermeta", value: 40000 },
-  { key: "excepcional", label: "Desempenho excepcional", value: 50000 },
+  { key: "excepcional", label: "Excepcional", value: 50000 },
 ] as const;
 
 export const COLLECTIVE_GOALS = [
-  { key: "minima", label: "Meta mínima", value: 60000 },
-  { key: "principal", label: "Meta principal", value: 70000 },
+  { key: "minima", label: "Mínima", value: 60000 },
+  { key: "principal", label: "Principal", value: 70000 },
   { key: "supermeta", label: "Supermeta", value: 80000 },
-  { key: "excepcional", label: "Desempenho excepcional", value: 90000 },
+  { key: "excepcional", label: "Excepcional", value: 90000 },
 ] as const;
 
 export const BONUS = {

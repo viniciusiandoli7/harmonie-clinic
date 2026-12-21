@@ -6,6 +6,16 @@ type PrismaLike = {
   $queryRawUnsafe: (query: string, ...values: any[]) => Promise<any>;
 };
 
+/**
+ * Data da meta como texto "AAAA-MM-DD HH:MM:SS" (UTC), gravada com ::timestamp.
+ * Mandar o Date direto faz o Postgres converter pelo fuso da sessão e a meta
+ * ficava um dia antes quando o banco está em America/Sao_Paulo.
+ */
+function toTimestampText(value?: Date | null) {
+  if (!value || Number.isNaN(value.getTime())) return null;
+  return value.toISOString().replace("T", " ").replace("Z", "");
+}
+
 export type BusinessGoalPayload = {
   month: string;
   startDate?: Date | null;
@@ -99,14 +109,14 @@ export async function createBusinessGoalRaw(client: PrismaLike, payload: Busines
         "updatedAt"
       )
       VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW()
+        $1, $2, $3::timestamp, $4::timestamp, $5, $6, $7, $8, $9, $10, NOW(), NOW()
       )
       RETURNING *
     `,
     randomUUID(),
     payload.month,
-    payload.startDate ?? null,
-    payload.endDate ?? null,
+    toTimestampText(payload.startDate),
+    toTimestampText(payload.endDate),
     payload.revenueGoal,
     payload.patientGoal,
     payload.evaluationGoal,
@@ -122,13 +132,13 @@ export async function updateBusinessGoalRaw(client: PrismaLike, month: string, p
   const values: any[] = [];
   const sets: string[] = [];
 
-  const push = (column: string, value: any) => {
+  const push = (column: string, value: any, cast = "") => {
     values.push(value);
-    sets.push(`"${column}" = $${values.length}`);
+    sets.push(`"${column}" = $${values.length}${cast}`);
   };
 
-  if ("startDate" in payload) push("startDate", payload.startDate ?? null);
-  if ("endDate" in payload) push("endDate", payload.endDate ?? null);
+  if ("startDate" in payload) push("startDate", toTimestampText(payload.startDate), "::timestamp");
+  if ("endDate" in payload) push("endDate", toTimestampText(payload.endDate), "::timestamp");
   if ("revenueGoal" in payload) push("revenueGoal", Number(payload.revenueGoal || 0));
   if ("patientGoal" in payload) push("patientGoal", Number(payload.patientGoal || 0));
   if ("evaluationGoal" in payload) push("evaluationGoal", Number(payload.evaluationGoal || 0));

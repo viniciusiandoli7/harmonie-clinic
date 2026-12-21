@@ -86,6 +86,7 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
       </div>
 
       <div className="mt-5">
+        <p className="mb-2 text-[12px] text-brand-taupe">Faixas individuais do contrato</p>
         <GoalBar value={seller.eligible} goals={goals} />
         {seller.nextTier && (
           <p className="mt-2 text-[12px] text-brand-text/65">
@@ -102,7 +103,7 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
           ["Consultas pagantes", seller.paidConsultations],
           ["Feedbacks válidos", seller.feedbacks],
         ].map(([label, value]) => (
-          <div key={String(label)} className="rounded-sm bg-brand-surface p-3">
+          <div key={String(label)} className="rounded-md bg-brand-background p-3">
             <p className="micro-label text-brand-taupe">{label}</p>
             <p className="mt-1 text-base font-semibold tabular-nums">{value}</p>
           </div>
@@ -112,7 +113,7 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
       {seller.bonuses.length > 0 && (
         <ul className="mt-4 space-y-1.5">
           {seller.bonuses.map((b, i) => (
-            <li key={`${b.key}-${i}`} className="flex items-center justify-between gap-3 rounded-sm bg-brand-success/10/70 px-3 py-2 text-[12px] text-brand-success">
+            <li key={`${b.key}-${i}`} className="flex items-center justify-between gap-3 rounded-sm bg-brand-success/10 px-3 py-2 text-[12px] text-brand-success">
               <span className="flex items-center gap-2">
                 <Trophy size={13} /> {b.label}
                 {b.note ? <em className="text-brand-success/70">({b.note})</em> : null}
@@ -198,15 +199,15 @@ export default function CommissionPanel({ month }: { month: string }) {
   }
 
   if (loading) return <Empty>Calculando...</Empty>;
-  if (!data) return <Empty>Não foi possível carregar as metas.</Empty>;
+  if (!data) return <Empty>Não foi possível carregar as comissões.</Empty>;
 
   const closed = data.closings.length > 0;
 
   return (
     <div className="space-y-6">
       <Panel
-        title="Meta coletiva"
-        subtitle="Soma do faturamento elegível de todas as vendedoras (sem duplicidade)."
+        title="Bônus do time"
+        subtitle="Faixas do contrato de comissão, pela soma das vendas das comerciais. A meta da clínica fica no quadro acima."
       >
         {data.isAdmin ? (
           <GoalBar value={data.collective || 0} goals={data.goals.collective} />

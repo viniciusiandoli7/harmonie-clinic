@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { safeQuery } from "@/lib/safeSql";
 import { getAdminSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
@@ -15,8 +16,8 @@ const currentMonth = () => new Date().toISOString().slice(0, 7);
 
 function monthRange(month: string) {
   const [year, monthIndex] = month.split("-").map(Number);
-  const start = new Date(year, monthIndex - 1, 1, 0, 0, 0, 0);
-  const end = new Date(year, monthIndex, 0, 23, 59, 59, 999);
+  const start = new Date(Date.UTC(year, monthIndex - 1, 1, 0, 0, 0, 0));
+  const end = new Date(Date.UTC(year, monthIndex, 0, 23, 59, 59, 999));
   return { start, end };
 }
 
@@ -50,15 +51,17 @@ export async function GET(req: NextRequest) {
       return NextResponse.json(existing, { headers: { "Cache-Control": "no-store, max-age=0" } });
     }
 
+    // Mês sem meta: já vem preenchido com a última meta que a Dra. definiu (ela pode alterar).
+    const last = (await safeQuery<any>(prisma as any, `SELECT * FROM "BusinessGoal" ORDER BY "updatedAt" DESC LIMIT 1`))[0];
     const goal = await createBusinessGoalRaw(prisma as any, {
       month,
       startDate: start,
       endDate: end,
-      revenueGoal: n(process.env.MONTHLY_REVENUE_GOAL) || 30000,
-      patientGoal: 25,
-      evaluationGoal: 15,
-      conversionGoal: 60,
-      averageTicketGoal: 1200,
+      revenueGoal: n(last?.revenueGoal) || n(process.env.MONTHLY_REVENUE_GOAL) || 30000,
+      patientGoal: Number(last?.patientGoal) || 25,
+      evaluationGoal: Number(last?.evaluationGoal) || 15,
+      conversionGoal: n(last?.conversionGoal) || 60,
+      averageTicketGoal: n(last?.averageTicketGoal) || 1200,
       notes: null,
     });
 

@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { createBusinessGoalRaw, getBusinessGoalByMonthRaw, updateBusinessGoalRaw } from "@/lib/goalsSql";
 import { requireAdmin, requireUser } from "@/lib/session";
 import { createAuditLog } from "@/lib/audit";
 import { getActiveCycle, isValidDay, todaySaoPaulo } from "@/services/dailyReportService";
 
 const toDay = (value: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(value);
 
-/** Ciclo comercial e meta em vigor (toda a equipe vê). */
+/** Meta em vigor (a mesma do Executivo). Toda a equipe vê. */
 export async function GET() {
   const guard = await requireUser();
   if ("error" in guard) return guard.error;
@@ -14,7 +15,10 @@ export async function GET() {
   return NextResponse.json({ start: toDay(cycle.start), end: toDay(cycle.end), goal: cycle.goal, defined: cycle.defined });
 }
 
-/** Define o ciclo e a meta da equipe comercial (somente a Dra.). */
+/**
+ * Define o período e o valor da meta (somente a Dra.). Grava na meta do Executivo
+ * (BusinessGoal do mês em que o período começa), então só existe uma meta no sistema.
+ */
 export async function PUT(req: NextRequest) {
   const guard = await requireAdmin();
   if ("error" in guard) return guard.error;
@@ -22,27 +26,41 @@ export async function PUT(req: NextRequest) {
   const goal = Number(body?.goal);
 
   if (!isValidDay(body?.start) || !isValidDay(body?.end)) {
-    return NextResponse.json({ error: "Informe o início e o fim do ciclo." }, { status: 400 });
+    return NextResponse.json({ error: "Informe o início e o fim do período." }, { status: 400 });
   }
   if (body.end < body.start) {
-    return NextResponse.json({ error: "O fim do ciclo precisa ser depois do início." }, { status: 400 });
+    return NextResponse.json({ error: "O fim do período precisa ser depois do início." }, { status: 400 });
   }
   if (!Number.isFinite(goal) || goal <= 0) {
     return NextResponse.json({ error: "Informe uma meta maior que zero." }, { status: 400 });
   }
 
-  const start = new Date(`${body.start}T00:00:00-03:00`);
-  const end = new Date(`${body.end}T23:59:59.999-03:00`);
-  const cycle = await prisma.commercialCycle.create({
-    data: { start, end, goal, createdByName: guard.actor.name },
-  });
+  const month = String(body.start).slice(0, 7);
+  const startDate = new Date(`${body.start}T00:00:00.000Z`);
+  const endDate = new Date(`${body.end}T00:00:00.000Z`);
+  const existing = await getBusinessGoalByMonthRaw(prisma as any, month);
+  const before = existing ? { startDate: existing.startDate, endDate: existing.endDate, revenueGoal: existing.revenueGoal } : null;
+  const saved = existing
+    ? await updateBusinessGoalRaw(prisma as any, month, { startDate, endDate, revenueGoal: goal })
+    : await createBusinessGoalRaw(prisma as any, {
+        month,
+        startDate,
+        endDate,
+        revenueGoal: goal,
+        patientGoal: 25,
+        evaluationGoal: 15,
+        conversionGoal: 60,
+        averageTicketGoal: 1200,
+        notes: null,
+      });
 
   await createAuditLog({
-    action: "CREATE",
-    entity: "CommercialCycle",
-    entityId: cycle.id,
-    description: `Ciclo comercial ${body.start} a ${body.end}, meta ${goal}`,
-    afterJson: cycle,
+    action: existing ? "UPDATE" : "CREATE",
+    entity: "BusinessGoal",
+    entityId: saved?.id,
+    description: `Meta ${body.start} a ${body.end}: ${goal}`,
+    beforeJson: before,
+    afterJson: { startDate, endDate, revenueGoal: goal },
   }).catch(() => null);
 
   return NextResponse.json({ start: body.start, end: body.end, goal, defined: true });

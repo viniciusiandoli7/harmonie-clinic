@@ -4,6 +4,7 @@ import { getAdminSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import {
+  AUTO_GOAL_NOTE,
   createBusinessGoalRaw,
   getBusinessGoalByMonthRaw,
   getActiveBusinessGoalRaw,
@@ -62,7 +63,7 @@ export async function GET(req: NextRequest) {
       evaluationGoal: Number(last?.evaluationGoal) || 15,
       conversionGoal: n(last?.conversionGoal) || 60,
       averageTicketGoal: n(last?.averageTicketGoal) || 1200,
-      notes: null,
+      notes: AUTO_GOAL_NOTE,
     });
 
     return NextResponse.json(goal, { headers: { "Cache-Control": "no-store, max-age=0" } });
@@ -90,7 +91,8 @@ export async function POST(req: NextRequest) {
       evaluationGoal: Number(body.evaluationGoal || 0),
       conversionGoal: n(body.conversionGoal),
       averageTicketGoal: n(body.averageTicketGoal),
-      notes: body.notes || null,
+      // Salvar pelo Executivo confirma a meta: tira a marca de "sugerida".
+      notes: body.notes && body.notes !== AUTO_GOAL_NOTE ? body.notes : null,
     });
 
     try {

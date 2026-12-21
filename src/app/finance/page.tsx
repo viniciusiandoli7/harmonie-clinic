@@ -1,18 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Check,
-  Download,
-  Eye,
-  Filter,
-  Paperclip,
-  Plus,
-  RotateCcw,
-  Search,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Check, Download, Filter, Paperclip, Plus, RotateCcw, Search, Trash2, X } from "lucide-react";
 import {
   expenseCategories,
   financialStatusLabels,

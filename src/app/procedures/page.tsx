@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Calculator, CheckCircle2, Plus, RefreshCcw, Save, ShieldCheck, Trash2 } from "lucide-react";
+import { CheckCircle2, Plus, RefreshCcw, Save, Trash2 } from "lucide-react";
 
 const fmtCurrency = (v: number) => (v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

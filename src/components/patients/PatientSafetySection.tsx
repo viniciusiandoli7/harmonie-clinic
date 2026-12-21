@@ -16,7 +16,7 @@ export default function PatientSafetySection({ patientId }: Props) {
   const alerts = data?.alerts || [];
 
   return (
-    <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm animate-in fade-in duration-500">
+    <section className="card p-5 sm:p-8 lg:p-10 animate-in fade-in duration-500">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div>
           <p className="micro-label text-brand-primary/70">Segurança clínica</p>

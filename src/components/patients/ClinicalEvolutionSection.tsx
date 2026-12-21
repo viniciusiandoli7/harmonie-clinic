@@ -537,7 +537,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
   return (
     <div className="space-y-6 font-sans">
       {/* 1. O QUE A PACIENTE TEM E O DIA QUE FECHOU */}
-      <section className="rounded-sm border border-brand-champagne/70 bg-brand-surface shadow-sm">
+      <section className="card">
         <div className="flex items-start gap-4 border-b border-brand-background p-6">
           <div className="rounded-md bg-brand-primary/10 p-3 text-brand-primary">
             <FileText size={20} />
@@ -629,7 +629,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       </section>
 
       {/* 2. ADICIONAR EVOLUÇÃO — Foto • Dia • Descrição */}
-      <section className="rounded-sm border border-brand-champagne/70 bg-brand-surface p-6 shadow-sm">
+      <section className="card p-6">
         <div className="mb-5 flex items-center gap-2">
           <Sparkles size={16} className="text-brand-taupe" />
           <h4 className="font-serif text-lg text-brand-strong">Adicionar evolução</h4>
@@ -759,7 +759,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       </section>
 
       {/* 3. LINHA DO TEMPO — a mais nova em cima */}
-      <section className="rounded-sm border border-brand-champagne/70 bg-brand-surface p-6 shadow-sm">
+      <section className="card p-6">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h4 className="font-serif text-lg text-brand-strong">
             Histórico de evoluções <span className="text-sm text-brand-taupe">({timeline.length})</span>
@@ -881,7 +881,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       </section>
 
       {legacyStructuredEvolutions.length > 0 && (
-        <section className="rounded-sm border border-brand-champagne/70 bg-brand-surface p-6 shadow-sm">
+        <section className="card p-6">
           <div>
             <h4 className="font-serif text-lg text-brand-strong">Evoluções anteriores</h4>
             <p className="mt-1 text-[11px] leading-5 text-brand-taupe">
@@ -918,7 +918,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       )}
 
       {legacyPhotos.length > 0 && (
-        <section className="rounded-sm border border-brand-champagne/70 bg-brand-surface p-6 shadow-sm">
+        <section className="card p-6">
           <div className="flex items-start gap-3">
             <div className="rounded-xl bg-brand-background p-2.5 text-brand-primary">
               <ImageIcon size={18} />

@@ -123,10 +123,6 @@ function sanitizePayments(payments: RawPayment[] | undefined, receivedAmount: nu
   return [];
 }
 
-function dataAtual() {
-  const d = new Date();
-  return `${d.getDate().toString().padStart(2, "0")}/${(d.getMonth() + 1).toString().padStart(2, "0")}/${d.getFullYear()}`;
-}
 
 /** Vendedor(a) escolhido(a) no formulário; precisa ser uma conta ativa. Padrão: quem fechou. */
 async function resolveSeller(sellerId: unknown, actor: { id: string; name: string }) {

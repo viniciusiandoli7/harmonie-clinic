@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createBusinessGoalRaw, getBusinessGoalByMonthRaw, updateBusinessGoalRaw } from "@/lib/goalsSql";
+import { AUTO_GOAL_NOTE, createBusinessGoalRaw, getBusinessGoalByMonthRaw, updateBusinessGoalRaw } from "@/lib/goalsSql";
 import { requireAdmin, requireUser } from "@/lib/session";
 import { createAuditLog } from "@/lib/audit";
 import { getActiveCycle, isValidDay, todaySaoPaulo } from "@/services/dailyReportService";
@@ -39,9 +39,29 @@ export async function PUT(req: NextRequest) {
   const startDate = new Date(`${body.start}T00:00:00.000Z`);
   const endDate = new Date(`${body.end}T00:00:00.000Z`);
   const existing = await getBusinessGoalByMonthRaw(prisma as any, month);
+
+  // Uma meta por mês de início: não deixa o próximo período apagar o que está em vigor.
+  const today = todaySaoPaulo();
+  if (existing?.startDate && existing?.endDate) {
+    const currentStart = new Date(existing.startDate).toISOString().slice(0, 10);
+    const currentEnd = new Date(existing.endDate).toISOString().slice(0, 10);
+    const runningNow = currentStart <= today && today <= currentEnd;
+    if (runningNow && body.start > today && body.start !== currentStart) {
+      const br = (d: string) => d.split("-").reverse().join("/");
+      return NextResponse.json(
+        { error: `A meta de ${br(currentStart)} a ${br(currentEnd)} está em vigor. Para planejar a próxima, comece o período no mês seguinte ou ajuste o período atual.` },
+        { status: 409 },
+      );
+    }
+  }
   const before = existing ? { startDate: existing.startDate, endDate: existing.endDate, revenueGoal: existing.revenueGoal } : null;
   const saved = existing
-    ? await updateBusinessGoalRaw(prisma as any, month, { startDate, endDate, revenueGoal: goal })
+    ? await updateBusinessGoalRaw(prisma as any, month, {
+        startDate,
+        endDate,
+        revenueGoal: goal,
+        ...(existing.notes === AUTO_GOAL_NOTE ? { notes: null } : {}),
+      })
     : await createBusinessGoalRaw(prisma as any, {
         month,
         startDate,

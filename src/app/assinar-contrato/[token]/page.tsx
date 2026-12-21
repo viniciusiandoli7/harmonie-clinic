@@ -214,7 +214,7 @@ export default function SignContractPage() {
               type="button"
               onClick={handleSave}
               disabled={loading}
-              className="mt-6 w-full bg-brand-strong hover:bg-brand-primary text-white py-4 rounded-xl text-[12px] font-semibold transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-70"
+              className="btn-primary mt-6 h-12 w-full disabled:opacity-70"
             >
               {loading ? "Enviando de forma segura..." : <><CheckCircle size={18} /> Confirmar Assinatura</>}
             </button>

@@ -3,11 +3,7 @@
 import { ptLabel } from "@/lib/labels";
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { 
-  ChevronLeft, User, FileText, Layout, DollarSign, 
-  Calendar, ShieldCheck, MoreHorizontal, Trash2, Edit3,
-  PenTool, Clock3, MessageCircle, Camera, PlusCircle, Ban
-} from "lucide-react";
+import { ChevronLeft, User, FileText, DollarSign, Trash2, Edit3, PenTool, Clock3, MessageCircle, Camera, PlusCircle, Ban } from "lucide-react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { generateContractPdf } from "@/lib/contractPdf";
@@ -81,7 +77,6 @@ export default function PatientDetailPage() {
   const [imageAuthorizationBusy, setImageAuthorizationBusy] = useState(false);
   const [timeline, setTimeline] = useState<any[]>([]);
   const [insights, setInsights] = useState<any>(null);
-  const [plan, setPlan] = useState<any>(null);
   const [loadedTabs, setLoadedTabs] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -611,7 +606,7 @@ export default function PatientDetailPage() {
           {/* ABA CONTRATOS */}
           {activeTab === "CONTRATOS" && (
             <div className="space-y-6 animate-in fade-in duration-500 font-sans">
-              <section className="bg-brand-surface border border-brand-champagne/70 p-6 md:p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+              <section className="card p-5 sm:p-8 lg:p-10">
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-7">
                   <div>
                     <div className="flex items-center gap-2 text-brand-primary"><Camera size={16}/><span className="micro-label">Documento independente</span></div>
@@ -676,7 +671,7 @@ export default function PatientDetailPage() {
                 )}
               </section>
 
-              <section className="bg-brand-surface border border-brand-champagne/70 p-6 md:p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+              <section className="card p-5 sm:p-8 lg:p-10">
                 <h3 className="font-serif text-xl mb-8">Contratos de Prestação de Serviços</h3>
                 <div className="space-y-4">
                   {contracts.length > 0 ? contracts.map(c => (
@@ -714,7 +709,7 @@ export default function PatientDetailPage() {
 
           {/* ABA FINANCEIRO */}
           {activeTab === "FINANCEIRO" && currentUser.isAdmin && (
-            <div className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm animate-in fade-in duration-500 font-sans">
+            <div className="card p-5 sm:p-8 lg:p-10 animate-in fade-in duration-500">
                <h3 className="font-serif text-xl mb-8">Fluxo Financeiro do Paciente</h3>
                <div className="space-y-4">
                  {sales.length > 0 ? sales.map(s => (

@@ -192,7 +192,7 @@ export default function ImageAuthorizationPage() {
                 <div className="h-64 touch-none overflow-hidden rounded-xl border-2 border-dashed border-brand-primary/50 bg-brand-surface shadow-inner">
                   <SignatureCanvas ref={sigCanvas} penColor="#211C1A" canvasProps={{ className: "w-full h-full" }}/>
                 </div>
-                <button type="button" disabled={saving} onClick={sign} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-strong py-4 text-[12px] font-semibold text-white shadow-lg transition hover:bg-brand-primary disabled:opacity-60">
+                <button type="button" disabled={saving} onClick={sign} className="btn-primary mt-6 h-12 w-full disabled:opacity-60">
                   {saving ? "Registrando autorização..." : <><CheckCircle size={18}/> Confirmar autorização e assinatura</>}
                 </button>
               </div>

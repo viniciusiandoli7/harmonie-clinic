@@ -199,7 +199,6 @@ export default function ExecutiveDashboardPage() {
     });
 
     if (res.ok) {
-      const updated = await res.json();
       setEditingGoal(false);
       await load();
     } else {

@@ -1,11 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState, useEffect } from "react";
-import {
-  Download, LayoutTemplate, 
-  Trash2, Maximize2, Share2, MousePointer2, 
-  Upload, Type, ImageIcon, Palette, Focus
-} from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { Download, LayoutTemplate, Trash2, MousePointer2, Upload, Palette, Focus } from "lucide-react";
 import { toPng } from "html-to-image";
 
 // --- TIPOS ---

@@ -16,6 +16,9 @@ function toTimestampText(value?: Date | null) {
   return value.toISOString().replace("T", " ").replace("Z", "");
 }
 
+/** Nota das metas que o sistema cria sozinho (copiando a última): ainda não confirmadas pela Dra. */
+export const AUTO_GOAL_NOTE = "Sugerida automaticamente a partir da última meta.";
+
 export type BusinessGoalPayload = {
   month: string;
   startDate?: Date | null;

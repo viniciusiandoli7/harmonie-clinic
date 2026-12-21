@@ -70,7 +70,7 @@ export default function PatientTreatmentPlanSection({ patientId }: Props) {
 
   return (
     <div className="space-y-8">
-      <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+      <section className="card p-5 sm:p-8 lg:p-10">
         <div className="flex items-start justify-between gap-6">
           <div>
             <p className="micro-label text-brand-primary/70">Estratégia individual</p>
@@ -129,7 +129,7 @@ export default function PatientTreatmentPlanSection({ patientId }: Props) {
         </div>
       </section>
 
-      <form onSubmit={saveNote} className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+      <form onSubmit={saveNote} className="card p-5 sm:p-8 lg:p-10">
         <h3 className="font-serif text-xl mb-3">Observações do plano</h3>
         <p className="mb-6 max-w-2xl text-sm leading-7 text-brand-text/64">
           Use este campo para registrar o que foi apresentado para a paciente: prioridades, procedimentos sugeridos, valores conversados, etapas futuras, orientações e decisões tomadas.

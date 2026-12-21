@@ -90,7 +90,7 @@ function CycleSettings({ isAdmin }: { isAdmin: boolean }) {
           </div>
           <div>
             <label htmlFor="cycle-goal">Meta (R$)</label>
-            <input id="cycle-goal" type="number" required min={1} step={500} value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })} className="h-11 w-full border px-3" />
+            <input id="cycle-goal" type="number" required min={1} step="any" value={form.goal} onChange={(e) => setForm({ ...form, goal: e.target.value })} className="h-11 w-full border px-3" />
           </div>
           <button type="submit" disabled={saving} className="btn-primary h-11 disabled:opacity-60">
             {saving ? "Salvando…" : cycle.defined ? "Salvar meta" : "Confirmar meta"}

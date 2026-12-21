@@ -2,7 +2,7 @@
 
 import { ptLabel } from "@/lib/labels";
 import { useEffect, useState } from "react";
-import { CheckCircle2, MessageCircle, Plus, Send, Save } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send, Save } from "lucide-react";
 import { applyTemplate, buildWhatsAppLink } from "@/lib/clinic-intelligence";
 
 type Props = { patient: { id: string; name: string; phone?: string | null } };
@@ -36,7 +36,7 @@ export default function PatientPostCareSection({ patient }: Props) {
 
   return (
     <div className="space-y-8">
-      <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+      <section className="card p-5 sm:p-8 lg:p-10">
         <p className="micro-label text-brand-primary/70">Relacionamento</p>
         <h3 className="font-serif text-2xl mt-2">Pós-procedimento e WhatsApp</h3>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-brand-text/64">Acompanhamentos, retornos e mensagens prontas para manter a experiência da paciente mais cuidadosa.</p>
@@ -59,7 +59,7 @@ export default function PatientPostCareSection({ patient }: Props) {
         </div>
       </section>
 
-      <form onSubmit={save} className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+      <form onSubmit={save} className="card p-5 sm:p-8 lg:p-10">
         <h3 className="font-serif text-xl mb-6">Criar acompanhamento</h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_180px]">
           <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="input-premium" placeholder="Título" />
@@ -69,7 +69,7 @@ export default function PatientPostCareSection({ patient }: Props) {
         <button className="btn-primary mt-5"><Save size={14}/> Salvar acompanhamento</button>
       </form>
 
-      <section className="bg-brand-surface border border-brand-champagne/70 p-5 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+      <section className="card p-5 sm:p-8 lg:p-10">
         <h3 className="font-serif text-xl mb-6">Mensagens prontas</h3>
         <div className="grid gap-4 md:grid-cols-2">
           {templates.map((template) => (

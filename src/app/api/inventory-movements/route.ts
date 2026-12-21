@@ -4,7 +4,6 @@ import { getServerSession } from "next-auth/next";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { createAuditLog } from "@/lib/audit";
 import { roundMoney } from "@/lib/money";
 import { updateInventoryItemRaw } from "@/lib/inventorySql";
 

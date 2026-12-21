@@ -220,7 +220,7 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
               <h3 className="text-2xl font-serif text-brand-strong mt-1">{patient?.name}</h3>
             </div>
 
-            <div className="bg-brand-surface border border-brand-champagne/60 p-6 rounded-sm shadow-sm mb-8">
+            <div className="card mb-8 p-6">
               <h4 className="micro-label text-brand-primary mb-6">Adicionar serviço</h4>
               <div className="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-12">
                 <div className="col-span-2 sm:col-span-5">

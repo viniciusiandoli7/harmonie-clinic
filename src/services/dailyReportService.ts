@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { commissionRate, roundMoney } from "@/lib/commission";
-import { getActiveBusinessGoalRaw } from "@/lib/goalsSql";
+import { AUTO_GOAL_NOTE, getActiveBusinessGoalRaw } from "@/lib/goalsSql";
 import { safeQuery } from "@/lib/safeSql";
 
 /** Meta usada só enquanto a Dra. nunca definiu nenhuma (mesmo padrão do Executivo). */
@@ -8,7 +8,6 @@ export const DEFAULT_CYCLE_GOAL = 30000;
 
 /** Data (AAAA-MM-DD) guardada em UTC na meta do Executivo. */
 const utcDayString = (value: Date | string) => new Date(value).toISOString().slice(0, 10);
-const spDayString = (value: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(value);
 const PAID_STATUSES = ["PAID", "COMPLETED"];
 
 export type PendingItem = { text: string; done: boolean };
@@ -79,11 +78,9 @@ export async function buildDailySummary(seller: Seller, day: string, cycleStart:
   ]);
 
   const soldInCycle = roundMoney(cycleSales.reduce((sum, s) => sum + (s.finalPrice || 0), 0));
-  // Realizado da meta = todas as vendas da clínica no período, igual ao Executivo.
-  const clinicStart = new Date(`${spDayString(cycleStart)}T00:00:00.000Z`);
-  const clinicEnd = new Date(new Date(`${spDayString(cycleEndInclusive)}T00:00:00.000Z`).getTime() + 24 * 60 * 60 * 1000);
+  // Realizado da meta = todas as vendas da clínica no período (mesma janela das vendas da comercial).
   const clinicSales = await prisma.sale.findMany({
-    where: { createdAt: { gte: clinicStart, lt: clinicEnd } },
+    where: { createdAt: { gte: cycleStart, lte: cycleEndInclusive } },
     select: { finalPrice: true, price: true },
   });
   const clinicSold = roundMoney(clinicSales.reduce((sum, s) => sum + (Number(s.finalPrice) || Number(s.price) || 0), 0));
@@ -138,9 +135,15 @@ export async function getActiveCycle(day: string) {
       start: new Date(`${utcDayString(goal.startDate)}T00:00:00-03:00`),
       end: new Date(`${utcDayString(goal.endDate)}T23:59:59.999-03:00`),
       goal: Number(goal.revenueGoal),
-      defined: true,
+      defined: goal.notes !== AUTO_GOAL_NOTE,
     };
   }
+  // Ciclo salvo pela tela antiga do Comercial (antes da meta única), se ainda cobrir o dia.
+  const legacy = await prisma.commercialCycle
+    .findFirst({ where: { start: { lte: noon }, end: { gte: noon } }, orderBy: { updatedAt: "desc" } })
+    .catch(() => null);
+  if (legacy) return { id: legacy.id, start: legacy.start, end: legacy.end, goal: legacy.goal, defined: true };
+
   const fallback = defaultCycle(day);
   const last = await safeQuery<{ revenueGoal: number }>(
     prisma as any,

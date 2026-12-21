@@ -18,6 +18,22 @@ const HOURS = Array.from({ length: 25 }, (_, i) => {
 
 const DIAS_SEMANA_NOMES = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 
+// Altura (px) de cada linha de 30 minutos. Os cards ocupam a duração real da consulta.
+const ROW_DAY_PX = 60;
+const ROW_WEEK_PX = 56;
+const DURATIONS = [30, 60, 90, 120] as const;
+const QUICK_PROCEDURES = ["consulta", "retorno", "avaliacao", "avaliação"];
+
+function suggestedDuration(procedures: string[]) {
+  if (procedures.length === 0) return 30;
+  const allQuick = procedures.every((p) => QUICK_PROCEDURES.includes(p.trim().toLowerCase()));
+  return allQuick ? 30 : 60;
+}
+
+function timeLabel(date: Date) {
+  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+}
+
 type BlockedTime = {
   id: string;
   start: string;
@@ -46,8 +62,12 @@ export default function AgendaPage() {
     procedures: [] as string[], 
     date: formatDate(new Date()), 
     time: "08:00", 
-    room: "SALA A" as "SALA A" | "SALA B" 
+    room: "SALA A" as "SALA A" | "SALA B",
+    durationMinutes: 30,
   });
+  // Se a pessoa escolheu a duração manualmente, não sobrescrevemos pela sugestão do procedimento.
+  const [durationTouched, setDurationTouched] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   // --- CARREGAR DADOS DA API ---
   const visibleRange = useMemo(() => {
@@ -120,11 +140,19 @@ export default function AgendaPage() {
   const parsedAppointments = useMemo(() => {
     return dbAppointments.filter(app => app.status !== "CANCELED").map(app => {
       const d = new Date(app.date);
+      const duration = Number(app.durationMinutes) || 30;
+      const end = new Date(d.getTime() + duration * 60_000);
       return {
         ...app,
         patientName: app.patient?.name || "Paciente Removido",
         localDate: formatDate(d),
         localTime: `${String(d.getHours()).padStart(2, '0')}:${d.getMinutes() < 30 ? '00' : '30'}`,
+        // deslocamento dentro da linha de 30 min (ex.: 10:15 começa no meio da linha)
+        offsetRatio: (d.getMinutes() % 30) / 30,
+        slots: duration / 30,
+        startMs: d.getTime(),
+        endMs: end.getTime(),
+        timeRange: `${timeLabel(d)}–${timeLabel(end)}`,
         uiRoom: app.room === "B" ? "SALA B" : "SALA A"
       };
     });
@@ -144,6 +172,31 @@ export default function AgendaPage() {
         .some((value) => String(value).toLowerCase().includes(term))
     );
   }, [dbPatients, searchPatient]);
+
+  // --- DISPONIBILIDADE EM TEMPO REAL DO FORMULÁRIO ---
+  const availability = useMemo(() => {
+    if (!formData.date || !formData.time) return null;
+    const [y, m, d] = formData.date.split("-").map(Number);
+    const [h, min] = formData.time.split(":").map(Number);
+    const start = new Date(y, m - 1, d, h, min, 0).getTime();
+    const end = start + formData.durationMinutes * 60_000;
+    const roomCode = formData.room;
+    const overlapping = (room: string) =>
+      parsedAppointments.find((a) => a.uiRoom === room && a.startMs < end && start < a.endMs);
+    const blocked = dbBlockedTimes.find((b) => new Date(b.start).getTime() < end && start < new Date(b.end).getTime());
+    const otherRoom = roomCode === "SALA A" ? "SALA B" : "SALA A";
+    return {
+      end: timeLabel(new Date(end)),
+      conflict: overlapping(roomCode),
+      blocked,
+      otherRoom,
+      otherRoomFree: !overlapping(otherRoom),
+    };
+  }, [formData.date, formData.time, formData.durationMinutes, formData.room, parsedAppointments, dbBlockedTimes]);
+
+  const prefillSlot = (day: Date, hour: string, room?: "SALA A" | "SALA B") => {
+    setFormData((prev) => ({ ...prev, date: formatDate(day), time: hour, ...(room ? { room } : {}) }));
+  };
 
   // --- AUXILIARES DE DATA ---
   function formatDate(date: Date) {
@@ -236,10 +289,15 @@ export default function AgendaPage() {
       return alert("Preencha o paciente, a data, o horário e adicione pelo menos um procedimento.");
     }
 
+    if (availability?.conflict) {
+      return alert(`${formData.room} já está ocupada das ${availability.conflict.timeRange} (${availability.conflict.patientName}).${availability.otherRoomFree ? ` A ${availability.otherRoom} está livre nesse horário.` : ""}`);
+    }
+
     const [y, m, d] = formData.date.split('-');
     const [h, min] = formData.time.split(':');
     const dateObj = new Date(Number(y), Number(m)-1, Number(d), Number(h), Number(min), 0);
 
+    setSaving(true);
     try {
       const res = await fetch("/api/appointments", {
         method: "POST",
@@ -247,7 +305,7 @@ export default function AgendaPage() {
         body: JSON.stringify({
           patientId: formData.patientId,
           date: dateObj.toISOString(),
-          durationMinutes: 60,
+          durationMinutes: formData.durationMinutes,
           procedureName: formData.procedures.join(" + "),
           room: formData.room === "SALA B" ? "B" : "A",
           status: "SCHEDULED",
@@ -266,10 +324,13 @@ export default function AgendaPage() {
       
       setSearchPatient("");
       setShowPatientDropdown(false);
-      setFormData(prev => ({ ...prev, patientId: "", procedures: [] }));
+      setFormData(prev => ({ ...prev, patientId: "", procedures: [], durationMinutes: 30 }));
+      setDurationTouched(false);
       loadAppointments();
     } catch (err: any) {
       alert(`Ocorreu um erro ao agendar:\n${err.message}`);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -389,7 +450,8 @@ export default function AgendaPage() {
               onChange={e => {
                 const val = e.target.value;
                 if (val && !formData.procedures.includes(val)) {
-                  setFormData({...formData, procedures: [...formData.procedures, val]});
+                  const procedures = [...formData.procedures, val];
+                  setFormData({...formData, procedures, durationMinutes: durationTouched ? formData.durationMinutes : suggestedDuration(procedures)});
                 }
               }} 
               className="w-full py-1.5 border-b border-[#EEE] bg-transparent outline-none uppercase font-medium focus:border-[#5A1F2B] transition-colors"
@@ -457,11 +519,47 @@ export default function AgendaPage() {
             </div>
           </div>
 
+          <div className="space-y-1">
+            <label className="text-[9px] font-bold uppercase tracking-widest opacity-60">Duração</label>
+            <div className="grid grid-cols-4 gap-1">
+              {DURATIONS.map((minutes) => (
+                <button
+                  key={minutes}
+                  type="button"
+                  onClick={() => { setDurationTouched(true); setFormData(prev => ({ ...prev, durationMinutes: minutes })); }}
+                  className={`py-1.5 text-[10px] font-bold border rounded-sm transition-colors ${formData.durationMinutes === minutes ? "bg-[#5A1F2B] text-white border-[#5A1F2B]" : "border-[#EEE] text-[#5B3A2E] hover:border-[#5A1F2B]"}`}
+                >
+                  {minutes < 60 ? `${minutes}min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60) : ""}`}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {availability && (
+            <div className={`rounded-sm border px-3 py-2 text-[10px] leading-relaxed ${availability.conflict || availability.blocked ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
+              {availability.conflict ? (
+                <>
+                  <strong>{formData.room} ocupada</strong> das {availability.conflict.timeRange} por {availability.conflict.patientName}.
+                  {availability.otherRoomFree && (
+                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, room: availability.otherRoom as "SALA A" | "SALA B" }))} className="mt-1 block font-bold underline">
+                      Usar {availability.otherRoom} (livre)
+                    </button>
+                  )}
+                </>
+              ) : availability.blocked ? (
+                <><strong>Horário bloqueado:</strong> {availability.blocked.reason || "indisponível"}.</>
+              ) : (
+                <>✓ {formData.room} livre • {formData.time} às {availability.end}</>
+              )}
+            </div>
+          )}
+
           <button 
             onClick={handleCreateAppointment} 
-            className="w-full mt-6 bg-[#1E1A18] hover:bg-[#5A1F2B] text-white py-3.5 rounded-sm text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-95"
+            disabled={saving}
+            className="w-full mt-6 disabled:opacity-50 bg-[#1E1A18] hover:bg-[#5A1F2B] text-white py-3.5 rounded-sm text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-95"
           >
-            Confirmar Registro
+            {saving ? "Agendando…" : "Confirmar Registro"}
           </button>
 
           <button
@@ -520,9 +618,9 @@ export default function AgendaPage() {
                 </div>
                 <div className="divide-y divide-[#F9F9F9]">
                   {HOURS.map(hour => (
-                    <div key={hour} className="flex min-h-15 group/row">
+                    <div key={hour} className="flex group/row" style={{ height: ROW_DAY_PX }}>
                       <div className="w-16 py-4 border-r border-[#EEECE7] flex justify-center items-start bg-[#F7F2EA] font-sans text-[11px] text-[#94A3B8] font-medium">{hour}</div>
-                      <div className="flex-1 border-r border-[#F9F9F9] relative p-1 transition-colors hover:bg-gray-50/50" onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(currentDate), hour, "SALA A")}>
+                      <div className="flex-1 border-r border-[#F9F9F9] relative p-1 transition-colors hover:bg-gray-50/50 cursor-pointer" onClick={() => prefillSlot(currentDate, hour, "SALA A")} title={`Agendar ${hour} na Sala A`} onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(currentDate), hour, "SALA A")}>
                         {getBlockedTimeForSlot(currentDate, hour) && (
                           <BlockedSlotCard
                             block={getBlockedTimeForSlot(currentDate, hour)!}
@@ -530,10 +628,10 @@ export default function AgendaPage() {
                           />
                         )}
                         {parsedAppointments.filter(a => a.localTime === hour && a.uiRoom === "SALA A" && a.localDate === formatDate(currentDate)).map(app => (
-                          <AppointmentCard key={app.id} app={app} onDragStart={onDragStart} onClick={() => setEditingAppointment(app)} />
+                          <AppointmentCard key={app.id} app={app} rowPx={ROW_DAY_PX} onDragStart={onDragStart} onClick={() => setEditingAppointment(app)} />
                         ))}
                       </div>
-                      <div className="flex-1 relative p-1 transition-colors hover:bg-gray-50/50" onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(currentDate), hour, "SALA B")}>
+                      <div className="flex-1 relative p-1 transition-colors hover:bg-gray-50/50 cursor-pointer" onClick={() => prefillSlot(currentDate, hour, "SALA B")} title={`Agendar ${hour} na Sala B`} onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(currentDate), hour, "SALA B")}>
                         {getBlockedTimeForSlot(currentDate, hour) && (
                           <BlockedSlotCard
                             block={getBlockedTimeForSlot(currentDate, hour)!}
@@ -541,7 +639,7 @@ export default function AgendaPage() {
                           />
                         )}
                         {parsedAppointments.filter(a => a.localTime === hour && a.uiRoom === "SALA B" && a.localDate === formatDate(currentDate)).map(app => (
-                          <AppointmentCard key={app.id} app={app} onDragStart={onDragStart} onClick={() => setEditingAppointment(app)} />
+                          <AppointmentCard key={app.id} app={app} rowPx={ROW_DAY_PX} onDragStart={onDragStart} onClick={() => setEditingAppointment(app)} />
                         ))}
                       </div>
                     </div>
@@ -563,10 +661,10 @@ export default function AgendaPage() {
                 </div>
                 <div className="divide-y divide-[#F9F9F9]">
                   {HOURS.map(hour => (
-                    <div key={hour} className="flex min-h-13.75">
+                    <div key={hour} className="flex" style={{ height: ROW_WEEK_PX }}>
                       <div className="w-16 flex justify-center items-center border-r border-[#EEECE7] bg-[#F7F2EA] font-sans text-[10px] text-[#94A3B8] font-medium">{hour}</div>
                       {currentWeekDays.map(day => (
-                        <div key={day.toString()} className="flex-1 border-r border-[#F9F9F9] last:border-0 relative p-0.5 transition-colors hover:bg-gray-50/50" onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(day), hour)}>
+                        <div key={day.toString()} className="flex-1 border-r border-[#F9F9F9] last:border-0 relative p-0.5 transition-colors hover:bg-gray-50/50 cursor-pointer" onClick={() => prefillSlot(day, hour)} onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(day), hour)}>
                           {getBlockedTimeForSlot(day, hour) && (
                             <BlockedSlotCard
                               block={getBlockedTimeForSlot(day, hour)!}
@@ -575,7 +673,7 @@ export default function AgendaPage() {
                             />
                           )}
                           {parsedAppointments.filter(a => a.localTime === hour && a.localDate === formatDate(day)).map(app => (
-                            <AppointmentCard key={app.id} app={app} onDragStart={onDragStart} compact onClick={() => setEditingAppointment(app)} />
+                            <AppointmentCard key={app.id} app={app} rowPx={ROW_WEEK_PX} onDragStart={onDragStart} compact onClick={() => setEditingAppointment(app)} />
                           ))}
                         </div>
                       ))}
@@ -696,16 +794,34 @@ function BlockedSlotCard({ block, compact, onClick }: { block: BlockedTime; comp
 }
 
 // --- CARD REFINADO ---
-function AppointmentCard({ app, onDragStart, compact, onClick }: any) {
+const STATUS_STYLE: Record<string, string> = {
+  CONFIRMED: "border-l-emerald-600",
+  COMPLETED: "border-l-slate-400 opacity-80",
+  NO_SHOW: "border-l-red-500",
+  RETURN: "border-l-[#C8A35F]",
+  FIT_IN: "border-l-sky-600",
+};
+
+function AppointmentCard({ app, onDragStart, compact, onClick, rowPx }: any) {
+  // O card ocupa exatamente a duração da consulta (ex.: 60 min = 2 linhas),
+  // assim fica visível que o horário seguinte da sala está ocupado.
+  const top = 2 + (app.offsetRatio || 0) * rowPx;
+  const height = Math.max(rowPx * (app.slots || 1) - 4, 24);
   return (
     <div 
       draggable 
-      onDragStart={e => onDragStart(e, app.id)} 
-      onClick={onClick}
-      className="absolute inset-x-1 top-0.5 bottom-0.5 bg-white border border-[#EEECE7] p-2 flex flex-col justify-center shadow-sm cursor-move border-l-4 border-l-[#5A1F2B] z-20 transition-all hover:shadow-md hover:border-[#5A1F2B] group/card rounded-sm"
+      onDragStart={e => { e.stopPropagation(); onDragStart(e, app.id); }} 
+      onClick={e => { e.stopPropagation(); onClick(); }}
+      style={{ top, height }}
+      className={`absolute inset-x-1 bg-white border border-[#EEECE7] p-2 flex flex-col justify-start shadow-sm cursor-move border-l-4 border-l-[#5A1F2B] ${STATUS_STYLE[app.status] || ""} z-20 transition-all hover:shadow-md hover:border-[#5A1F2B] group/card rounded-sm overflow-hidden`}
+      title={`${app.patientName} • ${app.timeRange}${app.procedureName ? ` • ${app.procedureName}` : ""}${app.createdByName ? ` • agendado por ${app.createdByName}` : ""}`}
     >
       <p className="text-[#1E1A18] text-[9px] font-extrabold uppercase tracking-wide truncate">{app.patientName}</p>
+      <p className="text-[#5A1F2B] text-[8px] font-bold mt-0.5">{app.timeRange}</p>
       {!compact && <p className="text-[#94A3B8] text-[8px] font-semibold truncate uppercase mt-0.5 leading-tight">{app.procedureName}</p>}
+      {!compact && app.slots > 1 && app.createdByName && (
+        <p className="text-[#94A3B8] text-[7px] font-semibold truncate mt-auto">por {app.createdByName}</p>
+      )}
     </div>
   );
 }

@@ -90,6 +90,7 @@ async function assertNoConflictRange(
       date: true,
       durationMinutes: true,
       status: true,
+      patient: { select: { name: true } },
     },
     orderBy: { date: "asc" },
   });
@@ -103,8 +104,12 @@ async function assertNoConflictRange(
   });
 
   if (conflict) {
+    const fmt = (d: Date) =>
+      d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
+    const conflictEnd = addMinutes(conflict.date, normalizeDuration(conflict.durationMinutes));
     throw new AppointmentConflictError(
-      `Já existe uma consulta nesse horário na Sala ${room}. Escolha outro horário ou sala.`
+      `Sala ${room} ocupada das ${fmt(conflict.date)} às ${fmt(conflictEnd)} (${conflict.patient?.name ?? "outra paciente"}). ` +
+        `Escolha outro horário, outra sala ou reduza a duração.`
     );
   }
 }

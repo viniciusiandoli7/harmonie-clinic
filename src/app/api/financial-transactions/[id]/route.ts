@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { getAdminSession } from "@/lib/session";
 import {
   deleteFinancialTransaction,
   getFinancialTransactionById,
@@ -40,7 +39,7 @@ const updateSchema = z.object({
 type Context = { params: Promise<{ id: string }> };
 
 export async function GET(_: NextRequest, context: Context) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   try {
@@ -56,7 +55,7 @@ export async function GET(_: NextRequest, context: Context) {
 }
 
 export async function PATCH(req: NextRequest, context: Context) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   try {
@@ -90,7 +89,7 @@ export async function PATCH(req: NextRequest, context: Context) {
 }
 
 export async function DELETE(_: NextRequest, context: Context) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   try {

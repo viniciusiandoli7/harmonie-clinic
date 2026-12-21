@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { generateContractPdf } from "@/lib/contractPdf";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { CONTRACTOR_INFO } from "@/lib/contractLegalCore";
 import { generateImageAuthorizationPdf } from "@/lib/imageAuthorizationPdf";
 
@@ -63,6 +64,7 @@ function buildAnamneseRows(anamnesis: any) {
 }
 
 export default function PatientDetailPage() {
+  const currentUser = useCurrentUser();
   const { id } = useParams();
   const router = useRouter();
   
@@ -759,12 +761,12 @@ export default function PatientDetailPage() {
                           <p className="font-serif text-lg text-[#1E1A18]">R$ {s.finalPrice?.toLocaleString('pt-BR')}</p>
                           <p className="text-[8px] font-bold text-[#5A1F2B] uppercase">Venda Concluída</p>
                         </div>
-                        <button 
+                        {currentUser.isAdmin && <button 
                           onClick={() => handleDeleteSale(s.id)}
                           className="text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
                         >
                           <Trash2 size={16} />
-                        </button>
+                        </button>}
                      </div>
                    </div>
                  )) : (

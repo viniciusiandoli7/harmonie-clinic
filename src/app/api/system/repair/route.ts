@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { getAdminSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { ensureProductionSchema } from "@/lib/productionSchemaSql";
 import { ensurePatientSchema } from "@/lib/patientSchemaSql";
@@ -8,7 +7,7 @@ import { ensureBusinessGoalPeriodColumns } from "@/lib/goalsSql";
 import { ensureFinancialTransactionsForSales } from "@/lib/financeRepairSql";
 
 async function requireSession() {
-  return getServerSession(authOptions);
+  return getAdminSession();
 }
 
 export async function GET() {

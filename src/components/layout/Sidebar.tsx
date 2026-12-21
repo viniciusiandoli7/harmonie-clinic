@@ -15,24 +15,32 @@ import {
   LogOut,
   PackageSearch,
   Users,
+  History,
+  UserCog,
 } from "lucide-react";
 import { useState } from "react";
 import { brand } from "@/lib/brand";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
-const menu = [
+// adminOnly: visível somente para a conta ADMIN (Dra. Mariana)
+const fullMenu = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Agenda", href: "/appointments", icon: CalendarDays },
   { label: "CRM Pacientes", href: "/patients", icon: Users },
-  { label: "Financeiro", href: "/finance", icon: DollarSign },
+  { label: "Financeiro", href: "/finance", icon: DollarSign, adminOnly: true },
   { label: "Estoque", href: "/inventory", icon: PackageSearch },
   { label: "WhatsApp", href: "/whatsapp", icon: MessageCircle },
-  { label: "Relatórios", href: "/reports/monthly", icon: FileText },
-  { label: "Executivo", href: "/executive", icon: BarChart3 },
+  { label: "Relatórios", href: "/reports/monthly", icon: FileText, adminOnly: true },
+  { label: "Executivo", href: "/executive", icon: BarChart3, adminOnly: true },
+  { label: "Atividades", href: "/activity", icon: History },
+  { label: "Equipe", href: "/settings/users", icon: UserCog, adminOnly: true },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+  const currentUser = useCurrentUser();
+  const menu = fullMenu.filter((item) => !item.adminOnly || currentUser.isAdmin);
 
   if (pathname === "/login") return null;
 
@@ -116,15 +124,26 @@ export default function Sidebar() {
         <div className="border-t border-[rgba(90,31,43,.10)] px-5 py-7">
           <div className={`mb-5 overflow-hidden rounded-[28px] border border-[rgba(90,31,43,.12)] bg-brand-background/68 shadow-card ${collapsed ? "p-2" : "p-3"}`}>
             <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
-              <img
-                src={brand.profilePhoto}
-                alt="Foto da Dra. Mariana"
-                className={`${collapsed ? "h-12 w-12" : "h-14 w-14"} rounded-2xl object-cover shadow-[0_12px_28px_rgba(63,22,32,.16)]`}
-              />
+              {currentUser.isAdmin ? (
+                <img
+                  src={brand.profilePhoto}
+                  alt="Foto da Dra. Mariana"
+                  className={`${collapsed ? "h-12 w-12" : "h-14 w-14"} rounded-2xl object-cover shadow-[0_12px_28px_rgba(63,22,32,.16)]`}
+                />
+              ) : (
+                <div className={`${collapsed ? "h-12 w-12" : "h-14 w-14"} grid shrink-0 place-items-center rounded-2xl bg-brand-primary font-serif text-xl text-white shadow-[0_12px_28px_rgba(63,22,32,.16)]`}>
+                  {(currentUser.firstName || "?").charAt(0).toUpperCase()}
+                </div>
+              )}
               {!collapsed && (
                 <div className="min-w-0">
-                  <p className="truncate text-[13px] font-bold text-brand-strong">Dra. Mariana</p>
-                  <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-primary/70">Diretora Clínica</p>
+                  <p className="truncate text-[13px] font-bold text-brand-strong">{currentUser.name || "…"}</p>
+                  <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-primary/70">
+                    {currentUser.isAdmin ? "Diretora Clínica • Admin" : "Comercial de Vendas"}
+                  </p>
+                  <Link href="/activity?senha=1" className="mt-1 inline-block text-[9px] font-bold uppercase tracking-[0.14em] text-brand-text/45 hover:text-brand-primary">
+                    Trocar senha
+                  </Link>
                 </div>
               )}
             </div>

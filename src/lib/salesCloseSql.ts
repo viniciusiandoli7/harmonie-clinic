@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { safeExecute, safeQuery } from "@/lib/safeSql";
 import { contractMetadataColumnsAvailable } from "@/lib/contractStorage";
+import { normalizeTreatmentUnit } from "@/lib/treatmentUnits";
 
 export type RawSaleItem = {
   description: string;
@@ -8,6 +9,10 @@ export type RawSaleItem = {
   unitPrice: number;
   totalPrice: number;
   observation?: string;
+  /** Unidade do saldo (SESSAO, UI, ML...) */
+  unit?: string;
+  /** Quantidade contratada na unidade (ex.: 150 UI). Padrão: quantity. */
+  amount?: number;
 };
 
 export type NormalizedPayment = {
@@ -154,7 +159,10 @@ export async function closeSaleRaw(client: PrismaLike, input: {
   contractHtml: string;
   bodyNotes?: string | null;
   goals?: string | null;
+  actor?: { id: string | null; name: string } | null;
 }) {
+  const actorId = input.actor?.id ?? null;
+  const actorName = input.actor?.name ?? null;
 
   const professional = await getOrCreateProfessional(client, input.clinicCommissionPct);
   const treatment = await getOrCreateTreatment(client);
@@ -289,33 +297,50 @@ export async function closeSaleRaw(client: PrismaLike, input: {
   }
 
   for (const item of input.normalizedItems) {
+    const unit = normalizeTreatmentUnit(item.unit);
+    const totalAmount = Number(item.amount ?? item.quantity) || item.quantity || 1;
     await safeExecute(
       client,
-      `INSERT INTO "ClinicalEvolutionPlan" ("id", "patientId", "treatmentName", "packageName", "totalSessions", "completedSessions", "status", "goals", "notes", "createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, 0, 'ACTIVE', $6, $7, NOW(), NOW())`,
+      `INSERT INTO "ClinicalEvolutionPlan" ("id", "patientId", "treatmentName", "packageName", "totalSessions", "completedSessions", "status", "goals", "notes", "unit", "totalAmount", "usedAmount", "createdById", "createdByName", "createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, 0, 'ACTIVE', $6, $7, $8, $9, 0, $10, $11, NOW(), NOW())`,
       randomUUID(),
       input.patientId,
       item.description,
       item.observation || "Sessão avulsa",
-      item.quantity,
+      unit === "SESSAO" ? Math.max(1, Math.round(totalAmount)) : item.quantity,
       input.goals || "Definido no fechamento da venda.",
-      input.bodyNotes || null
+      input.bodyNotes || null,
+      unit,
+      totalAmount,
+      actorId,
+      actorName
     );
   }
 
   await safeExecute(
     client,
-    `INSERT INTO "ClinicalEvolution" ("id", "patientId", "content", "type", "important", "createdAt", "updatedAt") VALUES ($1, $2, $3, 'SALE_RECORD', true, NOW(), NOW())`,
+    `INSERT INTO "ClinicalEvolution" ("id", "patientId", "content", "type", "important", "createdById", "createdByName", "createdAt", "updatedAt") VALUES ($1, $2, $3, 'SALE_RECORD', true, $4, $5, NOW(), NOW())`,
     randomUUID(),
     input.patientId,
-    `VENDA FECHADA: ${input.generalTreatmentName}. Total: R$ ${input.finalTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}.`
+    `VENDA FECHADA: ${input.generalTreatmentName}. Total: R$ ${input.finalTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}.`,
+    actorId,
+    actorName
   );
+
+  // Autoria: vincula a venda, o contrato e o financeiro à conta que fechou a venda.
+  if (actorName) {
+    await safeExecute(client, `UPDATE "Sale" SET "createdById" = $2, "createdByName" = $3 WHERE "id" = $1`, saleId, actorId, actorName);
+    await safeExecute(client, `UPDATE "PatientContract" SET "createdById" = $2, "createdByName" = $3 WHERE "id" = $1`, contractId, actorId, actorName);
+    await safeExecute(client, `UPDATE "FinancialTransaction" SET "createdById" = $2, "createdByName" = $3 WHERE "saleId" = $1`, saleId, actorId, actorName);
+  }
 
   await safeExecute(
     client,
-    `INSERT INTO "AuditLog" ("id", "action", "entity", "entityId", "description", "userName", "afterJson", "createdAt") VALUES ($1, 'CREATE', 'Sale', $2, $3, 'Dra. Mariana', $4::jsonb, NOW())`,
+    `INSERT INTO "AuditLog" ("id", "action", "entity", "entityId", "description", "userName", "userId", "afterJson", "createdAt") VALUES ($1, 'CREATE', 'Sale', $2, $3, $4, $5, $6::jsonb, NOW())`,
     randomUUID(),
     saleId,
     `Venda fechada: ${input.generalTreatmentName}`,
+    actorName || "Sistema",
+    actorId,
     JSON.stringify({ saleId, patientId: input.patientId, finalTotal: input.finalTotal, payments: input.payments, items: input.normalizedItems })
   );
 

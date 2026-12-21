@@ -1,3 +1,4 @@
+import { getActor } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { addMonths, calculateNetAmount, roundMoney } from "@/lib/money";
@@ -156,7 +157,7 @@ export async function createFinancialTransaction(data: CreateFinancialTransactio
         entity: "FinancialTransaction",
         entityId: transaction.id,
         description: `Transação criada: ${transaction.description}`,
-        userName: "Dra. Mariana",
+        userName: (await getActor())?.name || "Sistema",
         afterJson: transaction as any,
         contextJson: { installmentsCreated: installments.length } as any,
       },

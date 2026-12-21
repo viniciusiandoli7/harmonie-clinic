@@ -14,6 +14,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import NotificationBell from "@/components/notifications/NotificationBell";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const fmtCurrency = (v: number) => (v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const fmtDate = (d: string) => new Date(d).toLocaleDateString("pt-BR");
@@ -25,6 +26,7 @@ function daysBetween(date: Date, reference = new Date()) {
 }
 
 export default function DashboardPage() {
+  const currentUser = useCurrentUser();
   const [appointments, setAppointments] = useState<any[]>([]);
   const [patients, setPatients] = useState<any[]>([]);
   const [financeStats, setFinanceStats] = useState<any>(null);
@@ -79,6 +81,19 @@ export default function DashboardPage() {
       returningPatients: returningPatientIds.size,
     };
   }, [appointments, patients, financeStats]);
+
+  const patientOrigins = useMemo<Record<string, number>>(() => {
+    if (financeStats?.patientOrigins) return financeStats.patientOrigins;
+    const now = new Date();
+    const origins: Record<string, number> = {};
+    for (const p of patients) {
+      const created = new Date(p.createdAt);
+      if (created.getMonth() !== now.getMonth() || created.getFullYear() !== now.getFullYear()) continue;
+      const source = p.crmSource || "Sem origem";
+      origins[source] = (origins[source] || 0) + 1;
+    }
+    return origins;
+  }, [financeStats, patients]);
 
   const upcoming = useMemo(() => {
     const startOfToday = new Date();
@@ -145,11 +160,11 @@ export default function DashboardPage() {
         <div>
           <div className="mb-2 flex items-center gap-3">
             <span className="h-px w-8 bg-brand-primary" />
-            <span className="micro-label mb-0 text-brand-primary/70">Bem-vinda, Dra. Mariana</span>
+            <span className="micro-label mb-0 text-brand-primary/70">{currentUser.isAdmin ? "Bem-vinda, Dra. Mariana" : currentUser.firstName ? `Olá, ${currentUser.firstName}` : "Bem-vinda"}</span>
           </div>
           <h1 className="page-title">Dashboard</h1>
           <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/64">
-            Visão executiva da clínica, pacientes, faturamento e oportunidades de reativação.
+            {currentUser.isAdmin ? "Visão executiva da clínica, pacientes, faturamento e oportunidades de reativação." : "Agenda, pacientes, aniversariantes e oportunidades de reativação."}
           </p>
         </div>
 
@@ -209,14 +224,16 @@ export default function DashboardPage() {
         </div>
       </header>
 
+      {currentUser.isAdmin && (
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Faturamento do mês" value={fmtCurrency(summary.income)} icon={<WalletCards size={18} />} />
         <MetricCard label="Lucro líquido" value={fmtCurrency(summary.balance)} icon={<TrendingUp size={18} />} accent={summary.balance >= 0 ? "success" : "danger"} />
         <MetricCard label="Gastos do mês" value={fmtCurrency(summary.expense)} icon={<TrendingUp size={18} />} accent="danger" />
         <MetricCard label="Ticket médio" value={fmtCurrency(summary.averageTicket)} icon={<UserRound size={18} />} />
       </div>
+      )}
 
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className={`${currentUser.isAdmin ? "mt-4" : "mt-8"} grid grid-cols-1 gap-4 md:grid-cols-3`}>
         <MiniCard label="Pacientes novos" value={summary.newPatients} />
         <MiniCard label="Pacientes retornando" value={summary.returningPatients} />
         <MiniCard label="Agendamentos hoje" value={summary.todayCount} />
@@ -313,9 +330,9 @@ export default function DashboardPage() {
             <p className="micro-label">Origem dos pacientes</p>
             <h3 className="mt-2 text-3xl">Mês atual</h3>
             <div className="mt-6 space-y-4">
-              {Object.entries(financeStats?.patientOrigins || {}).length === 0 ? (
+              {Object.entries(patientOrigins).length === 0 ? (
                 <p className="text-[13px] text-brand-text/55">Cadastre a origem no CRM para acompanhar o crescimento dos canais.</p>
-              ) : Object.entries(financeStats.patientOrigins).map(([source, count]: any) => (
+              ) : Object.entries(patientOrigins).map(([source, count]: any) => (
                 <div key={source}>
                   <div className="flex justify-between text-[12px] font-semibold text-brand-text/70"><span>{source}</span><span>{count}</span></div>
                   <div className="mt-1 h-2 rounded-full bg-brand-background-secondary/45"><div className="h-full rounded-full bg-brand-primary" style={{ width: `${Math.min(100, count * 16)}%` }} /></div>

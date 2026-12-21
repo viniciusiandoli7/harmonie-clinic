@@ -5,7 +5,7 @@ import { buildContractHtml } from "@/lib/contracts";
 import { CONTRACTOR_INFO, formatContractNumber, getContractUseByDate } from "@/lib/contractLegalCore";
 import { hydrateContractMetadata, persistContractMetadataIfSupported } from "@/lib/contractStorage";
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 
 function paymentMethodLabel(value: string) {
   if (value === "CREDIT_CARD") return "Cartão de Crédito";

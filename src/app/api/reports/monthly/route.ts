@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { getAdminSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getGoalForMonth, goalPeriodBounds, salesRevenueTotal } from "@/lib/goalPeriodMetrics";
 
@@ -14,7 +13,7 @@ function monthRange(month: string) {
 const n = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 export async function GET(req: NextRequest) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   const url = new URL(req.url);

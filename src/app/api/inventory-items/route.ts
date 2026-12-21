@@ -1,8 +1,9 @@
+import { getActor } from "@/lib/session";
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { z } from "zod";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createInventoryItemRaw, findInventoryItemsRaw } from "@/lib/inventorySql";
 
@@ -127,7 +128,7 @@ export async function POST(req: NextRequest) {
           entity: "InventoryItem",
           entityId: created.id,
           description: `Item cadastrado no estoque: ${created.product}`,
-          userName: "Dra. Mariana",
+          userName: (await getActor())?.name || "Sistema",
           afterJson: created as any,
         },
       });

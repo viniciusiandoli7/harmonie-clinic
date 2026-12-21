@@ -16,19 +16,19 @@ datasource db {
 // -----------------------------------------
 
 model Patient {
-  id                String    @id @default(uuid())
-  name              String
-  email             String?   @unique
-  phone             String?
-  createdAt         DateTime  @default(now())
-  birthDate         DateTime?
-  
+  id        String    @id @default(uuid())
+  name      String
+  email     String?   @unique
+  phone     String?
+  createdAt DateTime  @default(now())
+  birthDate DateTime?
+
   // 'notes' armazena a "Observação Crítica" que aparece no Insight Clínico
-  notes             String?   
-  
-  updatedAt         DateTime  @default(now()) @updatedAt
-  isActive          Boolean   @default(true)
-  
+  notes String?
+
+  updatedAt DateTime @default(now()) @updatedAt
+  isActive  Boolean  @default(true)
+
   // Endereço e Documentos
   address           String?
   addressComplement String?
@@ -37,42 +37,46 @@ model Patient {
   city              String?
   state             String?
   zipCode           String?
-  cpf               String?   @unique
+  cpf               String? @unique
   rg                String?
-  
+
   // Relacionamento e CRM
-  crmSource         String?   // Ex: Instagram, Indicação, Google
-  referralName      String?   // Nome de quem indicou
+  crmSource         String? // Ex: Instagram, Indicação, Google
+  referralName      String? // Nome de quem indicou
   crmStatus         String?   @default("Novo Lead") // Novo Lead, Avaliação, Procedimento, Retorno, VIP
   imageAuthorized   Boolean   @default(false)
-  interestProcedure String?   // Procedimento de maior interesse
-  patientProfile    String?   // Conservadora, VIP, foco pele, sensível a preço etc.
+  interestProcedure String? // Procedimento de maior interesse
+  patientProfile    String? // Conservadora, VIP, foco pele, sensível a preço etc.
   commercialNotes   String?   @db.Text
-  conversionStatus  String?   // Fechou no dia, vai pensar, achou caro etc.
+  conversionStatus  String? // Fechou no dia, vai pensar, achou caro etc.
   proposedValue     Float?
   closedValue       Float?
   lostReason        String?
   firstEvaluationAt DateTime?
   nextSuggestedAt   DateTime?
-  
+
   // Relacionamentos (Lado Inverso)
-  appointments      Appointment[]
-  evolutionPlans    ClinicalEvolutionPlan[]
-  evolutions        ClinicalEvolution[]
-  anamnesis         PatientAnamnesis?
-  consentDocuments  PatientConsentDocument[]
-  contracts         PatientContract[]
-  sales             Sale[]
-  medicalRecords    MedicalRecord[] 
-  transactions      FinancialTransaction[]
-  installments      FinancialInstallment[]
-  inventoryMovements InventoryMovement[]
-  photos            PatientPhoto[]
-  treatmentPlans    TreatmentPlan[]
-  structuredEvolutions StructuredClinicalEvolution[]
-  postProcedureTasks PostProcedureTask[]
+  appointments          Appointment[]
+  evolutionPlans        ClinicalEvolutionPlan[]
+  evolutions            ClinicalEvolution[]
+  anamnesis             PatientAnamnesis?
+  consentDocuments      PatientConsentDocument[]
+  contracts             PatientContract[]
+  sales                 Sale[]
+  medicalRecords        MedicalRecord[]
+  transactions          FinancialTransaction[]
+  installments          FinancialInstallment[]
+  inventoryMovements    InventoryMovement[]
+  photos                PatientPhoto[]
+  treatmentPlans        TreatmentPlan[]
+  structuredEvolutions  StructuredClinicalEvolution[]
+  postProcedureTasks    PostProcedureTask[]
   evaluationConversions EvaluationConversion[]
-  imageAuthorizations PatientImageAuthorization[]
+  imageAuthorizations   PatientImageAuthorization[]
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   // ÍNDICES: Para buscas instantâneas por nome, CPF ou Telefone
   @@index([name])
@@ -83,22 +87,26 @@ model Patient {
 }
 
 model Appointment {
-  id              String            @id @default(uuid())
-  date            DateTime
-  patientId       String
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @default(now()) @updatedAt
-  
+  id        String   @id @default(uuid())
+  date      DateTime
+  patientId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
   status          AppointmentStatus @default(SCHEDULED)
   durationMinutes Int               @default(30)
-  procedureName   String?           // Nome do serviço (Ex: Lavieen)
+  procedureName   String? // Nome do serviço (Ex: Lavieen)
   price           Float?
   paymentStatus   PaymentStatus     @default(PENDING)
-  
-  room            Room              @default(A)
-  notes           String?           // Notas específicas desta sessão
-  
-  patient         Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  room  Room    @default(A)
+  notes String? // Notas específicas desta sessão
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   // ÍNDICES: Para carregar a agenda e o histórico do paciente rapidamente
   @@index([date])
@@ -121,7 +129,11 @@ model ClinicalEvolution {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([patientId, createdAt])
@@ -130,74 +142,74 @@ model ClinicalEvolution {
 model MedicalRecord {
   id        String   @id @default(uuid())
   patientId String
-  type      String   // Ex: "TERMO ULTRASSOM", "AVALIAÇÃO FACIAL"
-  content   Json     // Salva o texto editado ou estrutura do termo
+  type      String // Ex: "TERMO ULTRASSOM", "AVALIAÇÃO FACIAL"
+  content   Json // Salva o texto editado ou estrutura do termo
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
-  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   @@index([patientId])
 }
 
 model PatientAnamnesis {
-  id                       String   @id @default(uuid())
-  patientId                String   @unique
-  
-  profession               String?
-  sunExposure              Boolean  @default(false)
-  mainComplaint            String?
+  id        String @id @default(uuid())
+  patientId String @unique
+
+  profession                  String?
+  sunExposure                 Boolean @default(false)
+  mainComplaint               String?
   previousAestheticProcedures String?
-  roacutanDetails          String?
-  waterIntake              String?
-  cancerHistory            Boolean  @default(false)
-  circulationProblems      String?
-  
+  roacutanDetails             String?
+  waterIntake                 String?
+  cancerHistory               Boolean @default(false)
+  circulationProblems         String?
+
   // Campos da Anamnese
   previousFillers          String?
   previousBotox            String?
-  takingRoacutan           Boolean  @default(false)
+  takingRoacutan           Boolean @default(false)
   medications              String?
-  allergicToEgg            Boolean  @default(false)
+  allergicToEgg            Boolean @default(false)
   allergicToSeafood        String?
-  dentalAnesthesia         Boolean  @default(false)
-  dentalAnesthesiaReaction Boolean  @default(false)
+  dentalAnesthesia         Boolean @default(false)
+  dentalAnesthesiaReaction Boolean @default(false)
   procedureReaction        String?
-  keloidTendency           Boolean  @default(false)
+  keloidTendency           Boolean @default(false)
   degenerativeDisease      String?
   diseases                 String?
   allergies                String?
-  hasHerpes                Boolean  @default(false)
-  bloodPressure            String?  // ALTA, NORMAL, BAIXA
-  pregnantOrNursing        Boolean  @default(false)
-  previousPregnancies      Boolean  @default(false)
-  exercises                Boolean  @default(false)
+  hasHerpes                Boolean @default(false)
+  bloodPressure            String? // ALTA, NORMAL, BAIXA
+  pregnantOrNursing        Boolean @default(false)
+  previousPregnancies      Boolean @default(false)
+  exercises                Boolean @default(false)
   skinCareRoutine          String?
-  weightLoss               String?  // +5kg, +10kg, +20kg, +40kg, nao
+  weightLoss               String? // +5kg, +10kg, +20kg, +40kg, nao
   intendsToLoseWeight      String?
   intendsSurgery           String?
   surgeries                String?
   recentTreatmentOrVaccine String?
   permanentImplants        String?
-  consentSigned            Boolean  @default(false)
-  
+  consentSigned            Boolean @default(false)
+
   // 👇 NOVOS CAMPOS ADICIONADOS AQUI 👇
-  usesAspirin              Boolean  @default(false)
-  usesCorticosteroids      Boolean  @default(false)
-  smoker                   Boolean  @default(false)
-  drinksAlcohol            Boolean  @default(false)
-  usesAnticoagulant        Boolean  @default(false)
-  hasAutoimmuneDisease     Boolean  @default(false)
-  hasDiabetes              Boolean  @default(false)
-  hasEpilepsy              Boolean  @default(false)
-  activeInfection          Boolean  @default(false)
-  recentDentalProcedure    Boolean  @default(false)
+  usesAspirin               Boolean @default(false)
+  usesCorticosteroids       Boolean @default(false)
+  smoker                    Boolean @default(false)
+  drinksAlcohol             Boolean @default(false)
+  usesAnticoagulant         Boolean @default(false)
+  hasAutoimmuneDisease      Boolean @default(false)
+  hasDiabetes               Boolean @default(false)
+  hasEpilepsy               Boolean @default(false)
+  activeInfection           Boolean @default(false)
+  recentDentalProcedure     Boolean @default(false)
   fillerComplicationHistory String?
-  clinicalRiskNotes        String?  @db.Text
-  
-  createdAt                DateTime @default(now())
-  updatedAt                DateTime @updatedAt
-  patient                  Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  clinicalRiskNotes         String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   @@index([patientId])
 }
@@ -209,40 +221,54 @@ model ClinicalEvolutionPlan {
   packageName       String?
   totalSessions     Int                         @default(1)
   completedSessions Int                         @default(0)
+  // Saldo do tratamento: unidade (SESSAO, UI, ML, SERINGA, AMPOLA, AREA), total contratado e quanto já foi usado
+  unit              String                      @default("SESSAO")
+  totalAmount       Float?
+  usedAmount        Float                       @default(0)
   status            ClinicalEvolutionPlanStatus @default(ACTIVE)
   startDate         DateTime?
   endDate           DateTime?
   goals             String?
   notes             String?
-  
-  createdAt         DateTime                    @default(now())
-  updatedAt         DateTime                    @default(now()) @updatedAt
-  patient           Patient                     @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  sessions          ClinicalEvolutionSession[]
+
+  createdAt DateTime                   @default(now())
+  updatedAt DateTime                   @default(now()) @updatedAt
+  patient   Patient                    @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  sessions  ClinicalEvolutionSession[]
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
 }
 
 model ClinicalEvolutionSession {
-  id                   String                @id @default(uuid())
-  planId               String
-  sessionNumber        Int
-  sessionDate          DateTime              @default(now())
-  performedProcedure   String?
-  
-  bodyMeasurements     String?               @db.Text 
-  
+  id                 String   @id @default(uuid())
+  planId             String
+  sessionNumber      Int
+  sessionDate        DateTime @default(now())
+  performedProcedure String?
+  // Quanto do saldo do tratamento este registro consumiu (null = registro antigo)
+  amountUsed         Float?
+
+  bodyMeasurements String? @db.Text
+
   clinicalNotes        String?
-  imagesJson           Json?                 // Fotos de antes e depois
+  imagesJson           Json? // Fotos de antes e depois
   patientSignatureName String?
   signedAt             DateTime?
-  
+
   // Desenho da assinatura na evolução
-  signatureImage       String?               @db.Text 
-  
-  createdAt            DateTime              @default(now())
-  updatedAt            DateTime              @default(now()) @updatedAt
-  plan                 ClinicalEvolutionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  signatureImage String? @db.Text
+
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @default(now()) @updatedAt
+  plan      ClinicalEvolutionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([planId])
 }
@@ -252,26 +278,30 @@ model ClinicalEvolutionSession {
 // -----------------------------------------
 
 model Sale {
-  id             String                @id @default(uuid())
+  id             String @id @default(uuid())
   patientId      String
   professionalId String
   serviceId      String
-  
-  price          Float
-  discount       Float                 @default(0)
-  finalPrice     Float                 @default(0)
-  
-  payments       SalePayment[] 
-  transactions   FinancialTransaction[]
-  installments   FinancialInstallment[]
-  
-  createdAt      DateTime              @default(now())
-  updatedAt      DateTime              @default(now()) @updatedAt
-  
-  patient        Patient               @relation(fields: [patientId], references: [id])
-  professional   Professional          @relation(fields: [professionalId], references: [id])
-  service        Treatment             @relation(fields: [serviceId], references: [id])
-  saleItems      SaleItem[]
+
+  price      Float
+  discount   Float @default(0)
+  finalPrice Float @default(0)
+
+  payments     SalePayment[]
+  transactions FinancialTransaction[]
+  installments FinancialInstallment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  patient      Patient      @relation(fields: [patientId], references: [id])
+  professional Professional @relation(fields: [professionalId], references: [id])
+  service      Treatment    @relation(fields: [serviceId], references: [id])
+  saleItems    SaleItem[]
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   // ÍNDICES: Para gerar relatórios financeiros por paciente ou data
   @@index([patientId])
@@ -281,67 +311,71 @@ model Sale {
 }
 
 model SalePayment {
-  id        String                @id @default(uuid())
-  saleId    String
-  amount    Float                 // O valor pago
-  method    ContractPaymentMethod // Forma de pagamento
-  
-  createdAt DateTime              @default(now())
-  
-  sale      Sale                  @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  id     String                @id @default(uuid())
+  saleId String
+  amount Float // O valor pago
+  method ContractPaymentMethod // Forma de pagamento
+
+  createdAt DateTime @default(now())
+
+  sale Sale @relation(fields: [saleId], references: [id], onDelete: Cascade)
 
   @@index([saleId])
 }
 
 model SaleItem {
-  id             String        @id @default(uuid())
+  id             String  @id @default(uuid())
   saleId         String
   professionalId String?
   productName    String
-  quantity       Int           @default(1)
+  quantity       Int     @default(1)
   unitPrice      Float
   totalPrice     Float
-  commission     Float         @default(0)
-  
-  sale           Sale          @relation(fields: [saleId], references: [id], onDelete: Cascade)
-  professional   Professional? @relation(fields: [professionalId], references: [id])
+  commission     Float   @default(0)
+
+  sale         Sale          @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  professional Professional? @relation(fields: [professionalId], references: [id])
 
   @@index([saleId])
 }
 
 model FinancialTransaction {
-  id                String          @id @default(uuid())
-  date              DateTime        @default(now())
-  description       String
-  category          String
-  amount            Float
-  grossAmount       Float?
-  feeAmount         Float?
-  netAmount         Float?
-  cardFeePercent    Float?
-  commissionAmount  Float?
-  type              TransactionType
-  status            String          @default("PENDING") // PENDING, PAID, CANCELED. Dados antigos podem conter COMPLETED.
-  paymentMethod     String?
-  notes             String?         @db.Text
-  attachmentsJson   Json?
-  paidAt            DateTime?
-  canceledAt        DateTime?
-  
-  profit            Float?          // Lucro Real
-  clinicProfit      Float?          // Alias
+  id               String          @id @default(uuid())
+  date             DateTime        @default(now())
+  description      String
+  category         String
+  amount           Float
+  grossAmount      Float?
+  feeAmount        Float?
+  netAmount        Float?
+  cardFeePercent   Float?
+  commissionAmount Float?
+  type             TransactionType
+  status           String          @default("PENDING") // PENDING, PAID, CANCELED. Dados antigos podem conter COMPLETED.
+  paymentMethod    String?
+  notes            String?         @db.Text
+  attachmentsJson  Json?
+  paidAt           DateTime?
+  canceledAt       DateTime?
+
+  profit            Float? // Lucro Real
+  clinicProfit      Float? // Alias
   operationalCost   Float?
   professionalValue Float?
-  
-  patientId         String?         // Relaciona ao paciente
-  patient           Patient?        @relation(fields: [patientId], references: [id])
 
-  saleId            String?
-  sale              Sale?           @relation(fields: [saleId], references: [id], onDelete: Cascade)
-  installments      FinancialInstallment[]
+  patientId String? // Relaciona ao paciente
+  patient   Patient? @relation(fields: [patientId], references: [id])
 
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @default(now()) @updatedAt
+  saleId       String?
+  sale         Sale?                  @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  installments FinancialInstallment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([date])
   @@index([patientId])
@@ -349,7 +383,6 @@ model FinancialTransaction {
   @@index([status, type, date])
   @@index([patientId, date])
 }
-
 
 model TreatmentCostItem {
   id          String   @id @default(uuid())
@@ -363,45 +396,49 @@ model TreatmentCostItem {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @default(now()) @updatedAt
 
-  treatment   Treatment @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
+  treatment Treatment @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
 
   @@index([treatmentId])
 }
 
 model TreatmentPlan {
-  id              String   @id @default(uuid())
-  patientId       String
-  title           String
-  objective       String?  @db.Text
-  totalEstimated  Float    @default(0)
-  status          String   @default("ACTIVE") // ACTIVE, FINISHED, CANCELED
-  notes           String?  @db.Text
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @default(now()) @updatedAt
+  id             String   @id @default(uuid())
+  patientId      String
+  title          String
+  objective      String?  @db.Text
+  totalEstimated Float    @default(0)
+  status         String   @default("ACTIVE") // ACTIVE, FINISHED, CANCELED
+  notes          String?  @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now()) @updatedAt
 
-  patient         Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  steps           TreatmentPlanStep[]
+  patient Patient             @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  steps   TreatmentPlanStep[]
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([status])
 }
 
 model TreatmentPlanStep {
-  id              String   @id @default(uuid())
-  planId          String
-  treatmentId     String?
-  title           String
-  priority        Int      @default(1)
-  estimatedValue  Float    @default(0)
-  status          String   @default("SUGGESTED") // SUGGESTED, ACCEPTED, REFUSED, POSTPONED, DONE
-  plannedDate     DateTime?
-  performedDate   DateTime?
-  notes           String?  @db.Text
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @default(now()) @updatedAt
+  id             String    @id @default(uuid())
+  planId         String
+  treatmentId    String?
+  title          String
+  priority       Int       @default(1)
+  estimatedValue Float     @default(0)
+  status         String    @default("SUGGESTED") // SUGGESTED, ACCEPTED, REFUSED, POSTPONED, DONE
+  plannedDate    DateTime?
+  performedDate  DateTime?
+  notes          String?   @db.Text
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
 
-  plan            TreatmentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
-  treatment       Treatment?    @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+  plan      TreatmentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  treatment Treatment?    @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
 
   @@index([planId])
   @@index([treatmentId])
@@ -409,27 +446,31 @@ model TreatmentPlanStep {
 }
 
 model StructuredClinicalEvolution {
-  id                 String   @id @default(uuid())
+  id                 String    @id @default(uuid())
   patientId          String
   treatmentId        String?
-  complaint          String?  @db.Text
-  clinicalAssessment String?  @db.Text
+  complaint          String?   @db.Text
+  clinicalAssessment String?   @db.Text
   procedurePerformed String
   productUsed        String?
   batch              String?
   expiresAt          DateTime?
   bodyArea           String?
   quantity           String?
-  intercurrences     String?  @db.Text
-  guidance           String?  @db.Text
+  intercurrences     String?   @db.Text
+  guidance           String?   @db.Text
   recommendedReturn  DateTime?
-  termSigned         Boolean  @default(false)
-  photosTaken        Boolean  @default(false)
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @default(now()) @updatedAt
+  termSigned         Boolean   @default(false)
+  photosTaken        Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @default(now()) @updatedAt
 
-  patient            Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  treatment          Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+  patient   Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  treatment Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([treatmentId])
@@ -437,20 +478,24 @@ model StructuredClinicalEvolution {
 }
 
 model PostProcedureTask {
-  id             String   @id @default(uuid())
-  patientId      String
-  treatmentId    String?
-  title          String
-  message        String?  @db.Text
-  dueDate        DateTime
-  completedAt    DateTime?
-  status         String   @default("PENDING") // PENDING, DONE, CANCELED
-  channel        String   @default("WhatsApp")
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @default(now()) @updatedAt
+  id          String    @id @default(uuid())
+  patientId   String
+  treatmentId String?
+  title       String
+  message     String?   @db.Text
+  dueDate     DateTime
+  completedAt DateTime?
+  status      String    @default("PENDING") // PENDING, DONE, CANCELED
+  channel     String    @default("WhatsApp")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
 
-  patient        Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  treatment      Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+  patient   Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  treatment Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([dueDate])
@@ -473,20 +518,24 @@ model WhatsAppTemplate {
 }
 
 model EvaluationConversion {
-  id             String   @id @default(uuid())
+  id             String    @id @default(uuid())
   patientId      String
-  evaluationDate DateTime @default(now())
-  proposedPlan   String?  @db.Text
-  proposedValue  Float    @default(0)
-  closedValue    Float    @default(0)
-  status         String   @default("FOLLOW_UP") // CLOSED_SAME_DAY, CLOSED_LATER, FOLLOW_UP, LOST_EXPENSIVE, LOST_NO_INDICATION, LOST_OTHER
-  lostReason     String?  @db.Text
+  evaluationDate DateTime  @default(now())
+  proposedPlan   String?   @db.Text
+  proposedValue  Float     @default(0)
+  closedValue    Float     @default(0)
+  status         String    @default("FOLLOW_UP") // CLOSED_SAME_DAY, CLOSED_LATER, FOLLOW_UP, LOST_EXPENSIVE, LOST_NO_INDICATION, LOST_OTHER
+  lostReason     String?   @db.Text
   followUpDate   DateTime?
-  notes          String?  @db.Text
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @default(now()) @updatedAt
+  notes          String?   @db.Text
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
 
-  patient        Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([evaluationDate])
@@ -494,18 +543,18 @@ model EvaluationConversion {
 }
 
 model BusinessGoal {
-  id                String   @id @default(uuid())
-  month             String   @unique
+  id                String    @id @default(uuid())
+  month             String    @unique
   startDate         DateTime?
   endDate           DateTime?
-  revenueGoal       Float    @default(0)
-  patientGoal       Int      @default(0)
-  evaluationGoal    Int      @default(0)
-  conversionGoal    Float    @default(0)
-  averageTicketGoal Float    @default(0)
-  notes             String?  @db.Text
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @default(now()) @updatedAt
+  revenueGoal       Float     @default(0)
+  patientGoal       Int       @default(0)
+  evaluationGoal    Int       @default(0)
+  conversionGoal    Float     @default(0)
+  averageTicketGoal Float     @default(0)
+  notes             String?   @db.Text
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @default(now()) @updatedAt
 
   @@index([month])
   @@index([startDate])
@@ -527,12 +576,16 @@ model PatientConsentDocument {
   signedAt      DateTime?
   signatureName String?
   signatureIp   String?
-  
-  createdAt     DateTime              @default(now())
-  updatedAt     DateTime              @default(now()) @updatedAt
-  
-  patient       Patient               @relation(fields: [patientId], references: [id])
-  treatment     Treatment             @relation(fields: [treatmentId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  patient   Patient   @relation(fields: [patientId], references: [id])
+  treatment Treatment @relation(fields: [treatmentId], references: [id])
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([treatmentId])
@@ -549,15 +602,19 @@ model PatientContract {
   total          Float          @default(0)
   status         ContractStatus @default(PENDING)
   itemsJson      Json
-  
-  signatureName  String?        // Nome de quem assinou
-  signatureImage String?        @db.Text 
+
+  signatureName  String? // Nome de quem assinou
+  signatureImage String?   @db.Text
   signatureIp    String?
   signedAt       DateTime?
-  
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @default(now()) @updatedAt
-  patient        Patient        @relation(fields: [patientId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  patient   Patient  @relation(fields: [patientId], references: [id])
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
 }
@@ -579,7 +636,11 @@ model PatientImageAuthorization {
   createdAt        DateTime                 @default(now())
   updatedAt        DateTime                 @default(now()) @updatedAt
 
-  patient          Patient                  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([patientId, status])
@@ -587,28 +648,28 @@ model PatientImageAuthorization {
 }
 
 model Treatment {
-  id                     String                   @id @default(uuid())
-  name                   String                   @unique
-  template               String                   // Template base do termo de consentimento
-  standardPrice          Float                    @default(0)
-  averageCost            Float                    @default(0)
-  averageDurationMinutes Int                      @default(60)
+  id                     String   @id @default(uuid())
+  name                   String   @unique
+  template               String // Template base do termo de consentimento
+  standardPrice          Float    @default(0)
+  averageCost            Float    @default(0)
+  averageDurationMinutes Int      @default(60)
   defaultReturnDays      Int?
-  requiresTerm           Boolean                  @default(true)
-  requiresPhotos         Boolean                  @default(false)
-  requiresBatch          Boolean                  @default(false)
-  postCareInstructions   String?                  @db.Text
-  defaultWhatsAppMessage String?                  @db.Text
-  isActive               Boolean                  @default(true)
-  createdAt              DateTime                 @default(now())
-  updatedAt              DateTime                 @default(now()) @updatedAt
-  
-  documents              PatientConsentDocument[]
-  sales                  Sale[]
-  costItems              TreatmentCostItem[]
-  planSteps              TreatmentPlanStep[]
-  structuredEvolutions   StructuredClinicalEvolution[]
-  postProcedureTasks     PostProcedureTask[]
+  requiresTerm           Boolean  @default(true)
+  requiresPhotos         Boolean  @default(false)
+  requiresBatch          Boolean  @default(false)
+  postCareInstructions   String?  @db.Text
+  defaultWhatsAppMessage String?  @db.Text
+  isActive               Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @default(now()) @updatedAt
+
+  documents            PatientConsentDocument[]
+  sales                Sale[]
+  costItems            TreatmentCostItem[]
+  planSteps            TreatmentPlanStep[]
+  structuredEvolutions StructuredClinicalEvolution[]
+  postProcedureTasks   PostProcedureTask[]
 }
 
 model Professional {
@@ -627,32 +688,35 @@ model BlockedTime {
   reason    String?
   createdAt DateTime @default(now())
 
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
+
   @@index([start, end])
 }
 
-
 model InventoryItem {
-  id                   String   @id @default(uuid())
-  product              String
-  category             String?
-  linkedProcedure      String?
-  supplier             String?
-  entryQuantity        Int      @default(0)
-  quantity             Int      @default(0)
-  entryDate            DateTime?
-  batch                String?
-  expiresAt            DateTime?
-  minimumQuantity      Int      @default(1)
-  unitValue            Float    @default(0)
-  applicationMaterials      String?  @db.Text
-  applicationMaterialsValue Float    @default(0)
-  status               String   @default("DISPONIVEL")
-  patientName          String?
-  exitDate             DateTime?
-  notes                String?  @db.Text
-  createdAt            DateTime @default(now())
-  updatedAt            DateTime @default(now()) @updatedAt
-  movements            InventoryMovement[]
+  id                        String              @id @default(uuid())
+  product                   String
+  category                  String?
+  linkedProcedure           String?
+  supplier                  String?
+  entryQuantity             Int                 @default(0)
+  quantity                  Int                 @default(0)
+  entryDate                 DateTime?
+  batch                     String?
+  expiresAt                 DateTime?
+  minimumQuantity           Int                 @default(1)
+  unitValue                 Float               @default(0)
+  applicationMaterials      String?             @db.Text
+  applicationMaterialsValue Float               @default(0)
+  status                    String              @default("DISPONIVEL")
+  patientName               String?
+  exitDate                  DateTime?
+  notes                     String?             @db.Text
+  createdAt                 DateTime            @default(now())
+  updatedAt                 DateTime            @default(now()) @updatedAt
+  movements                 InventoryMovement[]
 
   @@index([product])
   @@index([category])
@@ -663,28 +727,28 @@ model InventoryItem {
 }
 
 model FinancialInstallment {
-  id                String   @id @default(uuid())
+  id                String    @id @default(uuid())
   transactionId     String?
   saleId            String?
   patientId         String?
   description       String
-  installmentNumber Int      @default(1)
-  totalInstallments Int      @default(1)
+  installmentNumber Int       @default(1)
+  totalInstallments Int       @default(1)
   amount            Float
-  feeAmount         Float    @default(0)
+  feeAmount         Float     @default(0)
   netAmount         Float?
   dueDate           DateTime
   paidAt            DateTime?
   canceledAt        DateTime?
-  status            String   @default("PENDING")
+  status            String    @default("PENDING")
   paymentMethod     String?
-  notes             String?  @db.Text
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @default(now()) @updatedAt
+  notes             String?   @db.Text
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @default(now()) @updatedAt
 
-  transaction       FinancialTransaction? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
-  sale              Sale?                 @relation(fields: [saleId], references: [id], onDelete: Cascade)
-  patient           Patient?              @relation(fields: [patientId], references: [id])
+  transaction FinancialTransaction? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  sale        Sale?                 @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  patient     Patient?              @relation(fields: [patientId], references: [id])
 
   @@index([transactionId])
   @@index([saleId])
@@ -694,23 +758,23 @@ model FinancialInstallment {
 }
 
 model MonthlyClosing {
-  id               String   @id @default(uuid())
-  month            String   @unique
+  id               String    @id @default(uuid())
+  month            String    @unique
   startDate        DateTime
   endDate          DateTime
-  grossIncome      Float    @default(0)
-  expenses         Float    @default(0)
-  fees             Float    @default(0)
-  commissions      Float    @default(0)
-  netProfit        Float    @default(0)
-  availableBalance Float    @default(0)
-  averageTicket    Float    @default(0)
+  grossIncome      Float     @default(0)
+  expenses         Float     @default(0)
+  fees             Float     @default(0)
+  commissions      Float     @default(0)
+  netProfit        Float     @default(0)
+  availableBalance Float     @default(0)
+  averageTicket    Float     @default(0)
   topProcedure     String?
-  status           String   @default("OPEN")
+  status           String    @default("OPEN")
   closedAt         DateTime?
-  notes            String?  @db.Text
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @default(now()) @updatedAt
+  notes            String?   @db.Text
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now()) @updatedAt
 
   @@index([startDate, endDate])
   @@index([status])
@@ -729,8 +793,12 @@ model InventoryMovement {
   date            DateTime @default(now())
   createdAt       DateTime @default(now())
 
-  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
-  patient         Patient?      @relation(fields: [patientId], references: [id])
+  inventoryItem InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+  patient       Patient?      @relation(fields: [patientId], references: [id])
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([inventoryItemId])
   @@index([patientId])
@@ -752,7 +820,11 @@ model PatientPhoto {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @default(now()) @updatedAt
 
-  patient         Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Autoria: conta do sistema que criou o registro
+  createdById   String?
+  createdByName String?
 
   @@index([patientId])
   @@index([takenAt])
@@ -767,6 +839,7 @@ model AuditLog {
   entityId    String?
   description String?  @db.Text
   userName    String?
+  userId      String?
   beforeJson  Json?
   afterJson   Json?
   contextJson Json?
@@ -774,6 +847,7 @@ model AuditLog {
 
   @@index([entity])
   @@index([createdAt])
+  @@index([userName, createdAt])
 }
 
 model BackupHistory {
@@ -785,6 +859,30 @@ model BackupHistory {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// -----------------------------------------
+// USUÁRIOS E PERMISSÕES
+// -----------------------------------------
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  username     String    @unique
+  passwordHash String
+  role         UserRole  @default(COMERCIAL)
+  jobTitle     String?
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now()) @updatedAt
+
+  @@index([isActive])
+}
+
+enum UserRole {
+  ADMIN
+  COMERCIAL
 }
 
 // -----------------------------------------

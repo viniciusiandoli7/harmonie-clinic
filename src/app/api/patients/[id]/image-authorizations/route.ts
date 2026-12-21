@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { getServerSession } from "next-auth/next";
 import { NextResponse } from "next/server";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { IMAGE_AUTHORIZATION_TITLE } from "@/lib/imageAuthorizationLegal";
 import { createAuditLog } from "@/lib/audit";

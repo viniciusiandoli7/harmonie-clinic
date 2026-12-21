@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth/next";
+import { getAdminSession } from "@/lib/session";
 import { z } from "zod";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { roundMoney } from "@/lib/money";
@@ -20,7 +19,7 @@ const updateSchema = z.object({
 type Context = { params: Promise<{ id: string }> };
 
 export async function PATCH(req: NextRequest, context: Context) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   const { id } = await context.params;
@@ -64,7 +63,7 @@ export async function PATCH(req: NextRequest, context: Context) {
 }
 
 export async function DELETE(_: NextRequest, context: Context) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   const { id } = await context.params;

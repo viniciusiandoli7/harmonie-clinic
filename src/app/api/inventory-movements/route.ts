@@ -1,7 +1,8 @@
+import { getActor } from "@/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { z } from "zod";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { roundMoney } from "@/lib/money";
@@ -102,7 +103,7 @@ export async function POST(req: NextRequest) {
         entity: "InventoryMovement",
         entityId: movement.id,
         description: `Movimentação de estoque: ${data.type} • ${item.product}`,
-        userName: "Dra. Mariana",
+        userName: (await getActor())?.name || "Sistema",
         beforeJson: item as any,
         afterJson: updatedItem as any,
         contextJson: movement as any,

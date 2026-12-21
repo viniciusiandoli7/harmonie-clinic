@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { getAdminSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { safeQuery } from "@/lib/safeSql";
 
@@ -17,7 +16,7 @@ function normalizePatient(patient: any, fallbackId?: string | null) {
 }
 
 export async function GET() {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
 
   try {

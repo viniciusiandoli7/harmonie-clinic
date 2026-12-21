@@ -1,6 +1,7 @@
+import { getActor } from "@/lib/session";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import {
   createAppointment,
   getAppointments,
@@ -61,7 +62,7 @@ async function linkInventoryToAppointment(params: {
             entity: "InventoryItem",
             entityId: updated.id,
             description: `Estoque reservado pela agenda: ${updated.product} • ${patient.name}`,
-            userName: "Dra. Mariana",
+            userName: (await getActor())?.name || "Sistema",
             afterJson: updated,
           },
         });

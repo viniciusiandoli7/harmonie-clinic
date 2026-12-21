@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { isAdmin, requireUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 
 type NotificationItem = {
@@ -54,8 +53,9 @@ function actionTitle(action?: string | null, entity?: string | null) {
 }
 
 export async function GET(req: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  const guard = await requireUser();
+  if (guard.error) return guard.error;
+  const admin = isAdmin(guard.actor);
 
   const url = new URL(req.url);
   const inactiveDays = Number(url.searchParams.get("inactiveDays") || 90);
@@ -79,7 +79,8 @@ export async function GET(req: NextRequest) {
       orderBy: { name: "asc" },
       take: 300,
     }),
-    (prisma as any).financialInstallment.findMany({
+    // Parcelas vencidas são informação financeira: somente ADMIN.
+    !admin ? Promise.resolve([]) : (prisma as any).financialInstallment.findMany({
       where: { status: "PENDING", dueDate: { lt: now } },
       include: { patient: { select: { id: true, name: true, phone: true } } },
       orderBy: { dueDate: "asc" },
@@ -109,6 +110,7 @@ export async function GET(req: NextRequest) {
       take: 20,
     }),
     (prisma as any).auditLog.findMany({
+      where: admin ? undefined : { NOT: { entity: { in: ["FinancialTransaction", "FinancialInstallment", "MonthlyClosing", "BusinessGoal", "BackupHistory", "Sale"] } } },
       orderBy: { createdAt: "desc" },
       take: 20,
     }),

@@ -1,10 +1,47 @@
+import { NextResponse } from "next/server";
 import { withAuth } from "next-auth/middleware";
 
-export default withAuth({
-  pages: {
-    signIn: "/login",
+/** Áreas exclusivas da administração (Dra. Mariana): financeiro e gestão. */
+const ADMIN_ONLY_PAGES = ["/finance", "/reports", "/executive", "/settings/users"];
+const ADMIN_ONLY_APIS = [
+  "/api/finance",
+  "/api/financial-transactions",
+  "/api/financial-installments",
+  "/api/reports",
+  "/api/dashboard",
+  "/api/goals",
+  "/api/backups",
+  "/api/system",
+  "/api/users",
+];
+
+function matches(pathname: string, prefixes: string[]) {
+  return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+export default withAuth(
+  function proxy(req) {
+    const { pathname } = req.nextUrl;
+    const role = req.nextauth.token?.role;
+    if (role === "ADMIN") return NextResponse.next();
+
+    if (matches(pathname, ADMIN_ONLY_APIS)) {
+      return NextResponse.json({ error: "Acesso restrito à administração (financeiro)." }, { status: 403 });
+    }
+    if (matches(pathname, ADMIN_ONLY_PAGES)) {
+      const url = req.nextUrl.clone();
+      url.pathname = "/dashboard";
+      url.searchParams.set("restrito", "1");
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
   },
-});
+  {
+    pages: {
+      signIn: "/login",
+    },
+  },
+);
 
 export const config = {
   matcher: [

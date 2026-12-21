@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { getAdminSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { hydrateContractMetadata } from "@/lib/contractStorage";
@@ -29,7 +28,7 @@ async function exportData() {
 }
 
 export async function GET(req: NextRequest) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   const url = new URL(req.url);
   if (url.searchParams.get("export") === "json") {
@@ -41,7 +40,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(_: NextRequest) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   const data = await exportData();
   const json = JSON.stringify(data);

@@ -1,7 +1,7 @@
+import { guessUnitFromName, normalizeTreatmentUnit } from "@/lib/treatmentUnits";
+import { requireUser } from "@/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { buildContractHtml } from "@/lib/contracts";
 import { CONTRACTOR_INFO, formatContractNumber, getContractUseByDate } from "@/lib/contractLegalCore";
 import { closeSaleRaw } from "@/lib/salesCloseSql";
@@ -16,6 +16,8 @@ type RawSaleItem = {
   price?: number | string;
   unitPrice?: number | string;
   totalPrice?: number | string;
+  unit?: string;
+  amount?: number | string;
 };
 
 type RawPayment = {
@@ -90,7 +92,10 @@ function sanitizeItems(items: RawSaleItem[]) {
       const unitPrice = round2(toNumber(item.price ?? item.unitPrice, 0));
       const totalPrice = round2(unitPrice * quantity);
       const observation = item.observation ? String(item.observation).trim() : "";
-      return { description, quantity, unitPrice, totalPrice, observation };
+      const unit = normalizeTreatmentUnit(item.unit || guessUnitFromName(description));
+      const rawAmount = toNumber(item.amount, 0);
+      const amount = unit === "SESSAO" ? quantity : rawAmount > 0 ? rawAmount : quantity;
+      return { description, quantity, unitPrice, totalPrice, observation, unit, amount };
     })
     .filter((item) => item.description && item.quantity > 0 && item.unitPrice >= 0 && item.totalPrice > 0);
 }
@@ -123,8 +128,8 @@ function dataAtual() {
 }
 
 export async function POST(request: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  const guard = await requireUser();
+  if (guard.error) return guard.error;
 
   try {
     const body = await request.json();
@@ -253,6 +258,7 @@ export async function POST(request: NextRequest) {
       contractHtml,
       bodyNotes: body.notes ? String(body.notes) : null,
       goals: body.goals ? String(body.goals) : null,
+      actor: guard.actor,
     });
 
     const contractLink = `${origin}/assinar-contrato/${result.contract.token}`;

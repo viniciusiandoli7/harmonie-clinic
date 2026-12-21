@@ -92,8 +92,9 @@ function sanitizeItems(items: RawSaleItem[]) {
       const unitPrice = round2(toNumber(item.price ?? item.unitPrice, 0));
       const totalPrice = round2(unitPrice * quantity);
       const observation = item.observation ? String(item.observation).trim() : "";
-      const unit = normalizeTreatmentUnit(item.unit || guessUnitFromName(description));
       const rawAmount = toNumber(item.amount, 0);
+      // Sem unidade explícita: só sugere pelo nome (ex.: Botox => UI) quando a quantidade foi informada.
+      const unit = item.unit ? normalizeTreatmentUnit(item.unit) : rawAmount > 0 ? guessUnitFromName(description) : "SESSAO";
       const amount = unit === "SESSAO" ? quantity : rawAmount > 0 ? rawAmount : quantity;
       return { description, quantity, unitPrice, totalPrice, observation, unit, amount };
     })

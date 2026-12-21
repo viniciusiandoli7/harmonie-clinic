@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import SignatureCanvas from "react-signature-canvas";
 import {
   Activity,
+  Pencil,
+  Sparkles,
   CalendarDays,
   Camera,
   CheckCircle2,
@@ -19,6 +21,8 @@ import {
   X,
 } from "lucide-react";
 import { downloadEvolutionPdf } from "@/lib/evolutionPdf";
+import { planBalance, sessionConsumption } from "@/lib/evolutionBalance";
+import { TREATMENT_UNITS, formatAmount, unitShort } from "@/lib/treatmentUnits";
 
 type Patient = { id: string; name: string; phone?: string | null };
 type EntryType = "SESSION" | "FOLLOW_UP" | "RETURN";
@@ -36,6 +40,9 @@ type EvolutionSession = {
   patientSignatureName?: string | null;
   signedAt?: string | null;
   signatureImage?: string | null;
+  amountUsed?: number | null;
+  createdByName?: string | null;
+  createdAt?: string;
 };
 
 type EvolutionPlan = {
@@ -45,6 +52,11 @@ type EvolutionPlan = {
   totalSessions: number;
   completedSessions: number;
   status: "ACTIVE" | "FINISHED" | "CANCELED";
+  unit?: string | null;
+  totalAmount?: number | null;
+  usedAmount?: number | null;
+  createdAt?: string;
+  createdByName?: string | null;
   sessions: EvolutionSession[];
 };
 
@@ -242,20 +254,31 @@ async function uploadClinicalImage(file: File) {
   return data.secure_url as string;
 }
 
+type TimelineItem = { session: EvolutionSession; plan: EvolutionPlan };
+
+const NO_PLAN = "";
+
 export default function ClinicalEvolutionSection({ patient, contractSignature }: Props) {
   const [plans, setPlans] = useState<EvolutionPlan[]>([]);
   const [legacyPhotos, setLegacyPhotos] = useState<LegacyPhoto[]>([]);
   const [legacyStructuredEvolutions, setLegacyStructuredEvolutions] = useState<LegacyStructuredEvolution[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expandedPlanId, setExpandedPlanId] = useState<string | null>(null);
 
+  // Formulário único: Foto • Dia • Descrição (+ o que foi utilizado do tratamento)
   const [sessionDate, setSessionDate] = useState(localDateInputValue());
   const [description, setDescription] = useState("");
-  const [entryType, setEntryType] = useState<EntryType>("SESSION");
+  const [selectedPlanId, setSelectedPlanId] = useState<string>(NO_PLAN);
+  const [amountUsed, setAmountUsed] = useState<string>("");
+  const [isReturn, setIsReturn] = useState(false);
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const [uploadingImages, setUploadingImages] = useState(false);
   const [saving, setSaving] = useState(false);
   const [exportingPlanId, setExportingPlanId] = useState<string | null>(null);
+  const [filterPlanId, setFilterPlanId] = useState<string>("ALL");
+
+  const [editingPlanId, setEditingPlanId] = useState<string | null>(null);
+  const [editUnit, setEditUnit] = useState("SESSAO");
+  const [editTotal, setEditTotal] = useState("");
 
   const [signingSession, setSigningSession] = useState<EvolutionSession | null>(null);
   const [signatureSaving, setSignatureSaving] = useState(false);
@@ -287,19 +310,45 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
     loadData();
   }, [patient.id]);
 
-  function resetForm(plan?: EvolutionPlan) {
+  // Tratamentos que a paciente "tem" (o acompanhamento geral não aparece como saldo)
+  const treatments = useMemo(
+    () =>
+      plans
+        .map((plan) => ({ plan, balance: planBalance(plan) }))
+        .filter(({ balance }) => !balance.isGeneral)
+        .sort((a, b) => Number(a.balance.finished) - Number(b.balance.finished)),
+    [plans],
+  );
+
+  const availableTreatments = treatments.filter(({ plan, balance }) => plan.status !== "CANCELED" && balance.remaining > 0);
+  const selected = treatments.find(({ plan }) => plan.id === selectedPlanId) || null;
+
+  // Linha do tempo única: a mais nova fica em cima, as antigas vão descendo
+  const timeline = useMemo<TimelineItem[]>(() => {
+    const items = plans.flatMap((plan) => (plan.sessions || []).map((session) => ({ session, plan })));
+    return items
+      .filter((item) => filterPlanId === "ALL" || item.plan.id === filterPlanId)
+      .sort((a, b) => {
+        const byDate = new Date(b.session.sessionDate).getTime() - new Date(a.session.sessionDate).getTime();
+        if (byDate !== 0) return byDate;
+        return new Date(b.session.createdAt || 0).getTime() - new Date(a.session.createdAt || 0).getTime();
+      });
+  }, [plans, filterPlanId]);
+
+  function resetForm() {
     setSessionDate(localDateInputValue());
     setDescription("");
     setUploadedImages([]);
-    setEntryType(plan && plan.completedSessions < plan.totalSessions ? "SESSION" : "FOLLOW_UP");
+    setAmountUsed("");
+    setIsReturn(false);
+    setSelectedPlanId(NO_PLAN);
   }
 
-  function togglePlan(plan: EvolutionPlan) {
-    setExpandedPlanId((current) => {
-      const next = current === plan.id ? null : plan.id;
-      if (next) resetForm(plan);
-      return next;
-    });
+  function choosePlan(planId: string) {
+    setSelectedPlanId(planId);
+    const chosen = treatments.find(({ plan }) => plan.id === planId);
+    // Sessões: padrão 1. UI/ml: a pessoa informa quanto usou.
+    setAmountUsed(chosen && chosen.balance.unit === "SESSAO" ? "1" : "");
   }
 
   async function handleImagesUpload(files: FileList | null) {
@@ -327,52 +376,66 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
     }
   }
 
-  async function saveEvolution(plan: EvolutionPlan) {
+  async function saveEvolution() {
     const cleanDescription = description.trim();
-    if (!sessionDate) {
-      alert("Informe a data do atendimento/acompanhamento.");
-      return;
-    }
-    if (!cleanDescription) {
-      alert("Descreva o registro desta evolução.");
-      return;
-    }
-    if (uploadingImages) {
-      alert("Aguarde o envio das fotos terminar antes de salvar.");
-      return;
-    }
-    if (entryType === "SESSION" && plan.completedSessions >= plan.totalSessions) {
-      alert("Todas as sessões contratadas já foram registradas. Use Acompanhamento / fotos ou Retorno presencial.");
-      return;
+    if (!sessionDate) return alert("Informe o dia do registro.");
+    if (!cleanDescription) return alert("Descreva a evolução.");
+    if (uploadingImages) return alert("Aguarde o envio das fotos terminar antes de salvar.");
+
+    let amount = 0;
+    if (selected) {
+      amount = Number(String(amountUsed).replace(",", "."));
+      if (!Number.isFinite(amount) || amount <= 0) {
+        return alert(`Informe quanto foi utilizado de ${selected.plan.treatmentName} (em ${unitShort(selected.balance.unit)}).`);
+      }
+      if (amount > selected.balance.remaining) {
+        return alert(`Saldo insuficiente: restam ${formatAmount(selected.balance.remaining)} ${unitShort(selected.balance.unit)}.`);
+      }
     }
 
     setSaving(true);
     try {
-      const res = await fetch(`/api/evolution-plans/${plan.id}/sessions`, {
+      const res = await fetch(`/api/patients/${patient.id}/evolution/entries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          planId: selected?.plan.id || null,
           sessionDate: `${sessionDate}T12:00:00.000Z`,
-          performedProcedure: plan.treatmentName,
-          clinicalNotes: cleanDescription,
+          description: cleanDescription,
           images: uploadedImages,
-          entryType,
+          amountUsed: amount,
+          entryType: selected ? "SESSION" : isReturn ? "RETURN" : "FOLLOW_UP",
         }),
       });
-
       const data = await res.json().catch(() => null);
-      if (!res.ok) {
-        throw new Error(data?.error || "Não foi possível salvar a evolução.");
-      }
+      if (!res.ok) throw new Error(data?.error || "Não foi possível salvar a evolução.");
 
-      resetForm(plan);
+      resetForm();
       await loadData();
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Não foi possível salvar a evolução.";
-      alert(message);
+      alert(error instanceof Error ? error.message : "Não foi possível salvar a evolução.");
     } finally {
       setSaving(false);
     }
+  }
+
+  function startEditPlan(plan: EvolutionPlan) {
+    const balance = planBalance(plan);
+    setEditingPlanId(plan.id);
+    setEditUnit(balance.unit);
+    setEditTotal(String(balance.total));
+  }
+
+  async function savePlanBalance(plan: EvolutionPlan) {
+    const res = await fetch(`/api/evolution-plans/${plan.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ unit: editUnit, totalAmount: Number(editTotal.replace(",", ".")) }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) return alert(data?.error || "Não foi possível ajustar o saldo.");
+    setEditingPlanId(null);
+    await loadData();
   }
 
   async function handleExportPDF(plan: EvolutionPlan) {
@@ -448,336 +511,344 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
 
   return (
     <div className="space-y-6 font-sans">
-      <section className="rounded-sm border border-[#ECE7DD] bg-white p-6 shadow-sm">
-        <div className="flex items-start gap-4">
+      {/* 1. O QUE A PACIENTE TEM E O DIA QUE FECHOU */}
+      <section className="rounded-sm border border-[#ECE7DD] bg-white shadow-sm">
+        <div className="flex items-start gap-4 border-b border-[#F2EEE7] p-6">
           <div className="rounded-2xl bg-[#5A1F2B]/10 p-3 text-[#5A1F2B]">
             <FileText size={20} />
           </div>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#5A1F2B]/70">Prontuário clínico</p>
-            <h3 className="mt-1 font-serif text-2xl uppercase tracking-widest text-[#111]">Evolução & Fotos</h3>
+            <h3 className="mt-1 font-serif text-2xl uppercase tracking-widest text-[#111]">Evolução</h3>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5B3A2E]/60">
-              Registre a sessão, os acompanhamentos fotográficos e os retornos dentro do mesmo tratamento. Acompanhamentos e retornos não consomem novas sessões do pacote.
+              O que a paciente tem contratado e quanto já utilizou. Cada evolução nova entra no topo da linha do tempo.
             </p>
           </div>
         </div>
-      </section>
 
-      {loading && (
-        <div className="rounded-sm border border-[#ECE7DD] bg-white p-10 text-center text-sm text-gray-400">
-          Carregando histórico clínico…
-        </div>
-      )}
-
-      {!loading && plans.length === 0 && (
-        <div className="rounded-sm border border-[#ECE7DD] bg-white p-10 text-center shadow-sm">
-          <h3 className="mb-2 font-serif text-lg text-[#111]">Nenhum procedimento vinculado</h3>
-          <p className="text-[11px] uppercase tracking-widest text-gray-400">
-            O prontuário de evolução é liberado quando existe um procedimento ou pacote vinculado à paciente.
+        {loading ? (
+          <p className="p-8 text-center text-sm text-gray-400">Carregando histórico clínico…</p>
+        ) : treatments.length === 0 ? (
+          <p className="p-8 text-center text-[11px] uppercase tracking-widest text-gray-400">
+            Nenhum tratamento fechado ainda. Você já pode registrar evoluções de acompanhamento abaixo.
           </p>
-        </div>
-      )}
-
-      <div className="space-y-4">
-        {plans.map((plan) => {
-          const followUpCount = (plan.sessions || []).filter((session) => sessionEntryType(session) !== "SESSION").length;
-          return (
-            <section
-              key={plan.id}
-              id={`evolution-plan-${plan.id}`}
-              className="overflow-hidden rounded-sm border border-[#ECE7DD] bg-white shadow-sm"
-            >
-              <div className="flex flex-col gap-4 border-b border-gray-50 bg-[#FCFAF6]/60 px-6 py-5 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="font-serif text-xl uppercase text-[#111]">{plan.treatmentName}</h4>
-                    {!plan.packageName && (
-                      <span className="rounded bg-gray-100 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-gray-500">
-                        Avulso
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-[9px] font-bold uppercase tracking-wide text-gray-400">
-                    Sessões: {plan.completedSessions}/{plan.totalSessions}
-                    {followUpCount > 0 ? ` • ${followUpCount} acompanhamento${followUpCount > 1 ? "s" : ""}` : ""}
-                    {plan.packageName ? ` • ${plan.packageName}` : ""}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={() => handleExportPDF(plan)}
-                    disabled={exportingPlanId === plan.id}
-                    className="flex h-9 items-center gap-2 border border-[#C8A35F] px-4 text-[10px] font-bold uppercase text-[#C8A35F] transition-colors hover:bg-[#FAF8F3] disabled:opacity-50"
-                  >
-                    {exportingPlanId === plan.id ? <Activity size={14} className="animate-spin" /> : <Download size={14} />}
-                    {exportingPlanId === plan.id ? "Gerando…" : "Baixar PDF"}
-                  </button>
-                  <button
-                    onClick={() => togglePlan(plan)}
-                    className={`h-9 px-5 text-[10px] font-bold uppercase tracking-wider shadow-sm transition-all ${
-                      expandedPlanId === plan.id
-                        ? "bg-gray-100 text-gray-600"
-                        : "bg-[#111] text-white hover:bg-[#5A1F2B]"
-                    }`}
-                  >
-                    {expandedPlanId === plan.id ? "Fechar" : "Nova evolução"}
-                  </button>
-                </div>
-              </div>
-
-              {expandedPlanId === plan.id && (
-                <div className="animate-in fade-in duration-300">
-                  <div className="border-b border-[#ECE7DD] bg-[#FAF8F3] p-6">
-                    <div className="mb-6">
-                      <FieldLabel>Tipo do registro</FieldLabel>
-                      <div className="grid gap-2 sm:grid-cols-3">
-                        {([
-                          ["SESSION", "Sessão realizada", "Conta no pacote"],
-                          ["FOLLOW_UP", "Acompanhamento / fotos", "Não consome sessão"],
-                          ["RETURN", "Retorno presencial", "Não consome sessão"],
-                        ] as const).map(([value, title, helper]) => {
-                          const disabled = value === "SESSION" && plan.completedSessions >= plan.totalSessions;
-                          return (
-                            <button
-                              key={value}
-                              type="button"
-                              disabled={disabled}
-                              onClick={() => setEntryType(value)}
-                              className={`rounded-sm border px-4 py-3 text-left transition-all ${
-                                entryType === value
-                                  ? "border-[#5A1F2B] bg-white shadow-sm"
-                                  : "border-[#E6DED2] bg-[#FCFAF6]"
-                              } ${disabled ? "cursor-not-allowed opacity-40" : "hover:border-[#C8A35F]"}`}
-                            >
-                              <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#2C2724]">{title}</span>
-                              <span className="mt-1 block text-[10px] text-gray-400">{helper}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
-                      <div>
-                        <FieldLabel>Data do registro</FieldLabel>
-                        <div className="relative">
-                          <CalendarDays size={16} className="pointer-events-none absolute left-3 top-3.5 text-[#5A1F2B]/50" />
-                          <input
-                            type="date"
-                            value={sessionDate}
-                            onChange={(event) => setSessionDate(event.target.value)}
-                            className="h-11 w-full border border-[#ECE7DD] bg-white pl-10 pr-3 text-sm outline-none transition-colors focus:border-[#C8A35F]"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <FieldLabel>Descrição da evolução</FieldLabel>
-                        <textarea
-                          value={description}
-                          onChange={(event) => setDescription(event.target.value)}
-                          placeholder={
-                            entryType === "FOLLOW_UP"
-                              ? "Ex.: D+2 de CO₂ — paciente enviou fotos, edema em regressão, sem sinais de intercorrência…"
-                              : entryType === "RETURN"
-                                ? "Ex.: retorno de 15 dias — pele íntegra, evolução satisfatória, orientações reforçadas…"
-                                : "Ex.: realizada sessão de CO₂ full face, sem intercorrências imediatas…"
-                          }
-                          className="min-h-28 w-full resize-y border border-[#ECE7DD] bg-white p-3 text-sm leading-6 outline-none transition-colors focus:border-[#C8A35F]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="mt-6">
-                      <FieldLabel>Fotos deste registro</FieldLabel>
-                      <label className={`flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed px-5 py-5 text-center transition-all ${
-                        uploadingImages
-                          ? "cursor-wait border-gray-200 bg-gray-50"
-                          : "border-[#C8A35F]/35 bg-white hover:border-[#C8A35F] hover:bg-[#FCFAF6]"
-                      }`}>
-                        {uploadingImages ? (
-                          <Activity size={22} className="animate-spin text-gray-400" />
-                        ) : (
-                          <Camera size={22} className="text-[#C8A35F]" />
+        ) : (
+          <ul className="divide-y divide-[#F2EEE7]">
+            {treatments.map(({ plan, balance }) => {
+              const pct = balance.total > 0 ? Math.min(100, (balance.used / balance.total) * 100) : 0;
+              const unitText = unitShort(balance.unit);
+              return (
+                <li key={plan.id} className="px-6 py-4">
+                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="font-serif text-lg uppercase text-[#111]">{plan.treatmentName}</h4>
+                        {balance.finished && (
+                          <span className="rounded bg-emerald-50 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-emerald-700">Concluído</span>
                         )}
-                        <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5A1F2B]">
-                          {uploadingImages ? "Enviando fotos…" : "Adicionar fotos"}
-                        </span>
-                        <span className="text-[11px] text-gray-400">Pode selecionar várias imagens de uma vez.</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          className="hidden"
-                          disabled={uploadingImages}
-                          onChange={(event) => {
-                            handleImagesUpload(event.target.files);
-                            event.currentTarget.value = "";
-                          }}
-                        />
-                      </label>
-
-                      {uploadedImages.length > 0 && (
-                        <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-                          {uploadedImages.map((imageUrl, index) => (
-                            <div key={`${imageUrl}-${index}`} className="group relative aspect-square overflow-hidden rounded-sm border border-[#ECE7DD] bg-white shadow-sm">
-                              <img src={imageUrl} alt={`Foto ${index + 1}`} className="h-full w-full object-cover" />
-                              <button
-                                type="button"
-                                onClick={() => setUploadedImages((current) => current.filter((_, itemIndex) => itemIndex !== index))}
-                                aria-label="Remover foto"
-                                className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white"
-                              >
-                                <X size={13} />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mt-6 flex flex-col gap-3 border-t border-[#ECE7DD] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-[11px] leading-5 text-gray-400">
-                        {entryType === "SESSION"
-                          ? `Este registro contará como uma sessão realizada (${Math.min(plan.completedSessions + 1, plan.totalSessions)}/${plan.totalSessions}).`
-                          : `Este registro será salvo como ${entryLabel(entryType).toLowerCase()} e manterá o contador em ${plan.completedSessions}/${plan.totalSessions}.`}
+                        {plan.status === "CANCELED" && (
+                          <span className="rounded bg-gray-100 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-gray-500">Cancelado</span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                        Fechado em {formatDate(plan.createdAt)}
+                        {plan.createdByName ? ` • por ${plan.createdByName}` : ""}
+                        {plan.packageName && plan.packageName !== "Sessão avulsa" ? ` • ${plan.packageName}` : ""}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => saveEvolution(plan)}
-                        disabled={saving || uploadingImages}
-                        className="flex h-12 items-center justify-center gap-3 bg-[#111] px-8 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-lg transition-all hover:bg-[#5A1F2B] disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {saving ? <Activity size={17} className="animate-spin" /> : <Plus size={17} />}
-                        {saving ? "Salvando…" : "Salvar evolução"}
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <div className="text-right">
+                        <p className="font-serif text-xl text-[#5A1F2B]">
+                          {formatAmount(balance.used)}/{formatAmount(balance.total)} <span className="text-xs uppercase">{unitText}</span>
+                        </p>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          {balance.remaining > 0 ? `Restam ${formatAmount(balance.remaining)} ${unitText}` : "Saldo utilizado"}
+                        </p>
+                      </div>
+                      <button type="button" onClick={() => startEditPlan(plan)} title="Ajustar saldo (ex.: 150 UI)" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECE7DD] text-[#5A1F2B] hover:bg-[#F7F2EA]">
+                        <Pencil size={13} />
+                      </button>
+                      <button type="button" onClick={() => handleExportPDF(plan)} disabled={exportingPlanId === plan.id} title="Baixar PDF da evolução" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C8A35F]/50 text-[#C8A35F] hover:bg-[#FAF8F3] disabled:opacity-50">
+                        {exportingPlanId === plan.id ? <Activity size={13} className="animate-spin" /> : <Download size={13} />}
                       </button>
                     </div>
                   </div>
-
-                  <div className="space-y-4 p-6">
-                    {(plan.sessions || []).length === 0 ? (
-                      <div className="rounded-sm border border-dashed border-[#5A1F2B]/15 bg-[#FCFAF6] p-8 text-center text-sm text-gray-400">
-                        Nenhuma evolução registrada para este procedimento ainda.
-                      </div>
-                    ) : (
-                      (plan.sessions || []).map((session) => {
-                        const sessionImages = parseImages(session.imagesJson);
-                        const storedMeta = storedEntryMeta(session.bodyMeasurements);
-                        const currentEntryType = sessionEntryType(session);
-                        const cleanBodyMeasurements = storedMeta.bodyMeasurements;
-                        const mainDescription = session.clinicalNotes || cleanBodyMeasurements || session.performedProcedure || "Registro clínico";
-                        const hasLegacyExtra = Boolean(
-                          cleanBodyMeasurements &&
-                            session.clinicalNotes &&
-                            !session.clinicalNotes.includes(cleanBodyMeasurements)
-                        );
-
-                        return (
-                          <article key={session.id} className="group relative rounded-sm border border-[#ECE7DD] bg-white p-5">
-
-                            <div className="pr-8">
-                              <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="rounded bg-[#F7F2EA] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-[#5A1F2B]">
-                                  Evolução {session.sessionNumber}
-                                </span>
-                                <span className={`rounded px-2 py-1 text-[8px] font-bold uppercase tracking-wider ${entryBadgeClass(currentEntryType)}`}>
-                                  {entryLabel(currentEntryType)}
-                                </span>
-                                <span className="text-[11px] font-medium text-gray-400">{formatDate(session.sessionDate)}</span>
-                              </div>
-
-                              <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#2C2724]">{mainDescription}</p>
-                              {hasLegacyExtra && (
-                                <p className="mt-3 whitespace-pre-line rounded-sm bg-[#FCFAF6] p-3 text-[12px] leading-6 text-gray-500">
-                                  {cleanBodyMeasurements}
-                                </p>
-                              )}
-                            </div>
-
-                            {sessionImages.length > 0 && (
-                              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                                {sessionImages.map((imageUrl, index) => (
-                                  <div
-                                    key={`${session.id}-${index}`}
-                                    className="group/image relative aspect-[4/3] overflow-hidden rounded-sm border border-[#ECE7DD] bg-[#F7F2EA]"
-                                  >
-                                    <img
-                                      src={imageUrl}
-                                      alt={`Foto da evolução ${session.sessionNumber}`}
-                                      loading="lazy"
-                                      decoding="async"
-                                      className="h-full w-full object-cover transition-transform duration-300 group-hover/image:scale-[1.03]"
-                                    />
-                                    <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-gradient-to-t from-black/65 to-transparent p-2 pt-8">
-                                      <a
-                                        href={imageUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        aria-label="Abrir foto em tamanho original"
-                                        className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#2C2724] shadow-sm"
-                                      >
-                                        <ExternalLink size={14} />
-                                      </a>
-                                      <a
-                                        href={downloadImageHref(imageUrl, plan, session, index)}
-                                        download={isLegacyDataImage(imageUrl) ? `${safeFilePart(patient.name)}-${safeFilePart(plan.treatmentName)}-${index + 1}.jpg` : undefined}
-                                        aria-label="Baixar foto"
-                                        className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#5A1F2B] shadow-sm"
-                                      >
-                                        <Download size={14} />
-                                      </a>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-
-                            <div className="mt-5 flex flex-col gap-3 border-t border-[#F2EEE7] pt-4 sm:flex-row sm:items-center sm:justify-between">
-                              <div className="flex flex-wrap items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
-                                {session.signedAt ? (
-                                  <span className="flex items-center gap-1.5 text-emerald-600">
-                                    <CheckCircle2 size={13} /> Paciente ciente • {formatDateTime(session.signedAt)}
-                                  </span>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={() => openAcknowledgement(session)}
-                                    className="flex items-center gap-1.5 rounded-sm border border-[#5A1F2B]/20 px-3 py-2 text-[#5A1F2B] transition-colors hover:bg-[#F7F2EA]"
-                                  >
-                                    <PenLine size={13} /> Paciente dar ciência / visto
-                                  </button>
-                                )}
-
-                                {contractSignature ? (
-                                  <span className="flex items-center gap-1.5 text-emerald-600/75">
-                                    <ShieldCheck size={12} /> Contrato assinado
-                                  </span>
-                                ) : (
-                                  <span className="flex items-center gap-1.5 text-amber-500/80">
-                                    <ShieldCheck size={12} /> Contrato sem assinatura
-                                  </span>
-                                )}
-                              </div>
-
-                              {session.signedAt && session.signatureImage && (
-                                <div className="flex items-center gap-2 rounded-sm border border-emerald-100 bg-emerald-50/50 px-3 py-1.5">
-                                  <img src={session.signatureImage} alt="Visto da paciente" className="h-7 w-20 object-contain" />
-                                  <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-700">Visto registrado</span>
-                                </div>
-                              )}
-                            </div>
-                          </article>
-                        );
-                      })
-                    )}
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#F2EEE7]">
+                    <div className="h-full rounded-full bg-[#5A1F2B] transition-all" style={{ width: `${pct}%` }} />
                   </div>
+
+                  {editingPlanId === plan.id && (
+                    <div className="mt-4 flex flex-col gap-3 rounded-sm border border-[#ECE7DD] bg-[#FCFAF6] p-4 sm:flex-row sm:items-end">
+                      <div>
+                        <FieldLabel>Unidade</FieldLabel>
+                        <select value={editUnit} onChange={(e) => setEditUnit(e.target.value)} className="h-10 border border-[#ECE7DD] bg-white px-3 text-sm">
+                          {TREATMENT_UNITS.map((unit) => <option key={unit.value} value={unit.value}>{unit.label}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <FieldLabel>Total contratado</FieldLabel>
+                        <input value={editTotal} onChange={(e) => setEditTotal(e.target.value)} inputMode="decimal" className="h-10 w-32 border border-[#ECE7DD] bg-white px-3 text-sm" />
+                      </div>
+                      <div className="flex gap-2">
+                        <button type="button" onClick={() => savePlanBalance(plan)} className="h-10 bg-[#111] px-5 text-[10px] font-bold uppercase tracking-wider text-white">Salvar</button>
+                        <button type="button" onClick={() => setEditingPlanId(null)} className="h-10 border border-[#D8D0C5] px-4 text-[10px] font-bold uppercase tracking-wider text-gray-500">Cancelar</button>
+                      </div>
+                      <p className="text-[11px] text-gray-400 sm:ml-auto sm:max-w-56">Já utilizado: {formatAmount(balance.used)}. Evoluções registradas não são alteradas.</p>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      {/* 2. ADICIONAR EVOLUÇÃO — Foto • Dia • Descrição */}
+      <section className="rounded-sm border border-[#ECE7DD] bg-[#FAF8F3] p-6 shadow-sm">
+        <div className="mb-5 flex items-center gap-2">
+          <Sparkles size={16} className="text-[#C8A35F]" />
+          <h4 className="font-serif text-lg uppercase tracking-wider text-[#111]">Adicionar evolução</h4>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-[200px_minmax(0,1fr)]">
+          <div className="space-y-5">
+            <div>
+              <FieldLabel>Dia</FieldLabel>
+              <div className="relative">
+                <CalendarDays size={16} className="pointer-events-none absolute left-3 top-3.5 text-[#5A1F2B]/50" />
+                <input
+                  type="date"
+                  value={sessionDate}
+                  onChange={(event) => setSessionDate(event.target.value)}
+                  className="h-11 w-full border border-[#ECE7DD] bg-white pl-10 pr-3 text-sm outline-none focus:border-[#C8A35F]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <FieldLabel>Foto</FieldLabel>
+              <label style={{ display: "flex", marginBottom: 0 }} className={`flex h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border-2 border-dashed text-center transition-all ${
+                uploadingImages ? "cursor-wait border-gray-200 bg-gray-50" : "border-[#C8A35F]/35 bg-white hover:border-[#C8A35F]"
+              }`}>
+                {uploadingImages ? <Activity size={20} className="animate-spin text-gray-400" /> : <Camera size={20} className="text-[#C8A35F]" />}
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A1F2B]">
+                  {uploadingImages ? "Enviando…" : "Adicionar fotos"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="hidden"
+                  disabled={uploadingImages}
+                  onChange={(event) => {
+                    handleImagesUpload(event.target.files);
+                    event.currentTarget.value = "";
+                  }}
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="space-y-5">
+            <div>
+              <FieldLabel>Descrição</FieldLabel>
+              <textarea
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="Ex.: aplicados 15 UI de toxina em glabela; pele íntegra, sem intercorrências…"
+                className="min-h-28 w-full resize-y border border-[#ECE7DD] bg-white p-3 text-sm leading-6 outline-none focus:border-[#C8A35F]"
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_180px]">
+              <div>
+                <FieldLabel>Utilizou algum tratamento?</FieldLabel>
+                <select
+                  value={selectedPlanId}
+                  onChange={(e) => choosePlan(e.target.value)}
+                  className="h-11 w-full border border-[#ECE7DD] bg-white px-3 text-sm outline-none focus:border-[#C8A35F]"
+                >
+                  <option value={NO_PLAN}>Não — só acompanhamento / fotos</option>
+                  {availableTreatments.map(({ plan, balance }) => (
+                    <option key={plan.id} value={plan.id}>
+                      {plan.treatmentName} — restam {formatAmount(balance.remaining)} {unitShort(balance.unit)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {selected ? (
+                <div>
+                  <FieldLabel>Quantidade ({unitShort(selected.balance.unit)})</FieldLabel>
+                  <input
+                    value={amountUsed}
+                    onChange={(e) => setAmountUsed(e.target.value)}
+                    inputMode="decimal"
+                    placeholder={selected.balance.unit === "UI" ? "Ex.: 15" : "Ex.: 1"}
+                    className="h-11 w-full border border-[#ECE7DD] bg-white px-3 text-sm outline-none focus:border-[#C8A35F]"
+                  />
                 </div>
+              ) : (
+                <label style={{ display: "flex", letterSpacing: "0.08em" }} className="items-end gap-2 pb-3 text-[11px] font-semibold text-[#5B3A2E]/70">
+                  <input type="checkbox" checked={isReturn} onChange={(e) => setIsReturn(e.target.checked)} />
+                  Retorno presencial
+                </label>
               )}
-            </section>
-          );
-        })}
-      </div>
+            </div>
+          </div>
+        </div>
+
+        {uploadedImages.length > 0 && (
+          <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-8">
+            {uploadedImages.map((imageUrl, index) => (
+              <div key={`${imageUrl}-${index}`} className="relative aspect-square overflow-hidden rounded-sm border border-[#ECE7DD] bg-white shadow-sm">
+                <img src={imageUrl} alt={`Foto ${index + 1}`} className="h-full w-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setUploadedImages((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+                  aria-label="Remover foto"
+                  className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-col gap-3 border-t border-[#ECE7DD] pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] leading-5 text-gray-400">
+            {selected
+              ? `Vai descontar ${amountUsed || "?"} ${unitShort(selected.balance.unit)} de ${selected.plan.treatmentName} (restam ${formatAmount(selected.balance.remaining)}).`
+              : "Registro de acompanhamento: não desconta nenhum tratamento."}
+          </p>
+          <button
+            type="button"
+            onClick={saveEvolution}
+            disabled={saving || uploadingImages}
+            className="flex h-12 items-center justify-center gap-3 bg-[#111] px-8 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-lg transition-all hover:bg-[#5A1F2B] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {saving ? <Activity size={17} className="animate-spin" /> : <Plus size={17} />}
+            {saving ? "Salvando…" : "Salvar evolução"}
+          </button>
+        </div>
+      </section>
+
+      {/* 3. LINHA DO TEMPO — a mais nova em cima */}
+      <section className="rounded-sm border border-[#ECE7DD] bg-white p-6 shadow-sm">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h4 className="font-serif text-lg uppercase tracking-wider text-[#111]">
+            Histórico de evoluções <span className="text-sm text-gray-400">({timeline.length})</span>
+          </h4>
+          {plans.length > 1 && (
+            <select value={filterPlanId} onChange={(e) => setFilterPlanId(e.target.value)} className="h-9 border border-[#ECE7DD] bg-white px-3 text-[12px]">
+              <option value="ALL">Todos os tratamentos</option>
+              {plans.map((plan) => <option key={plan.id} value={plan.id}>{plan.treatmentName}</option>)}
+            </select>
+          )}
+        </div>
+
+        {!loading && timeline.length === 0 ? (
+          <div className="rounded-sm border border-dashed border-[#5A1F2B]/15 bg-[#FCFAF6] p-8 text-center text-sm text-gray-400">
+            Nenhuma evolução registrada ainda.
+          </div>
+        ) : (
+          <ol className="relative space-y-4 border-l border-[#ECE7DD] pl-6">
+            {timeline.map(({ session, plan }) => {
+              const sessionImages = parseImages(session.imagesJson);
+              const storedMeta = storedEntryMeta(session.bodyMeasurements);
+              const currentEntryType = sessionEntryType(session);
+              const cleanBodyMeasurements = storedMeta.bodyMeasurements;
+              const mainDescription = session.clinicalNotes || cleanBodyMeasurements || session.performedProcedure || "Registro clínico";
+              const hasLegacyExtra = Boolean(
+                cleanBodyMeasurements && session.clinicalNotes && !session.clinicalNotes.includes(cleanBodyMeasurements),
+              );
+              const consumed = sessionConsumption(session);
+              const balance = planBalance(plan);
+
+              return (
+                <li key={session.id} className="relative">
+                  <span className="absolute -left-[31px] top-5 h-3 w-3 rounded-full border-2 border-white bg-[#5A1F2B] shadow" />
+                  <article className="rounded-sm border border-[#ECE7DD] bg-white p-5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="text-[12px] font-bold text-[#2C2724]">{formatDate(session.sessionDate)}</span>
+                      {!balance.isGeneral && (
+                        <span className="rounded bg-[#F7F2EA] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-[#5A1F2B]">
+                          {plan.treatmentName}
+                        </span>
+                      )}
+                      {consumed > 0 ? (
+                        <span className="rounded bg-[#5A1F2B] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-white">
+                          Utilizou {formatAmount(consumed)} {consumed === 1 && balance.unit === "SESSAO" ? "sessão" : unitShort(balance.unit)}
+                        </span>
+                      ) : (
+                        <span className={`rounded px-2 py-1 text-[8px] font-bold uppercase tracking-wider ${entryBadgeClass(currentEntryType)}`}>
+                          {entryLabel(currentEntryType)}
+                        </span>
+                      )}
+                      {session.createdByName && (
+                        <span className="text-[10px] text-gray-400">• registrado por {session.createdByName}</span>
+                      )}
+                    </div>
+
+                    <p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#2C2724]">{mainDescription}</p>
+                    {hasLegacyExtra && (
+                      <p className="mt-3 whitespace-pre-line rounded-sm bg-[#FCFAF6] p-3 text-[12px] leading-6 text-gray-500">{cleanBodyMeasurements}</p>
+                    )}
+
+                    {sessionImages.length > 0 && (
+                      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                        {sessionImages.map((imageUrl, index) => (
+                          <div key={`${session.id}-${index}`} className="group/image relative aspect-[4/3] overflow-hidden rounded-sm border border-[#ECE7DD] bg-[#F7F2EA]">
+                            <img src={imageUrl} alt={`Foto da evolução de ${formatDate(session.sessionDate)}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover/image:scale-[1.03]" />
+                            <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-gradient-to-t from-black/65 to-transparent p-2 pt-8">
+                              <a href={imageUrl} target="_blank" rel="noreferrer" aria-label="Abrir foto em tamanho original" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#2C2724] shadow-sm">
+                                <ExternalLink size={14} />
+                              </a>
+                              <a
+                                href={downloadImageHref(imageUrl, plan, session, index)}
+                                download={isLegacyDataImage(imageUrl) ? `${safeFilePart(patient.name)}-${safeFilePart(plan.treatmentName)}-${index + 1}.jpg` : undefined}
+                                aria-label="Baixar foto"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#5A1F2B] shadow-sm"
+                              >
+                                <Download size={14} />
+                              </a>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-4 flex flex-col gap-3 border-t border-[#F2EEE7] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex flex-wrap items-center gap-3 text-[9px] font-bold uppercase tracking-wider">
+                        {session.signedAt ? (
+                          <span className="flex items-center gap-1.5 text-emerald-600">
+                            <CheckCircle2 size={13} /> Paciente ciente • {formatDateTime(session.signedAt)}
+                          </span>
+                        ) : (
+                          <button type="button" onClick={() => openAcknowledgement(session)} className="flex items-center gap-1.5 rounded-sm border border-[#5A1F2B]/20 px-3 py-2 text-[#5A1F2B] transition-colors hover:bg-[#F7F2EA]">
+                            <PenLine size={13} /> Paciente dar ciência / visto
+                          </button>
+                        )}
+                        {contractSignature ? (
+                          <span className="flex items-center gap-1.5 text-emerald-600/75"><ShieldCheck size={12} /> Contrato assinado</span>
+                        ) : (
+                          <span className="flex items-center gap-1.5 text-amber-500/80"><ShieldCheck size={12} /> Contrato sem assinatura</span>
+                        )}
+                      </div>
+                      {session.signedAt && session.signatureImage && (
+                        <div className="flex items-center gap-2 rounded-sm border border-emerald-100 bg-emerald-50/50 px-3 py-1.5">
+                          <img src={session.signatureImage} alt="Visto da paciente" className="h-7 w-20 object-contain" />
+                          <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-700">Visto registrado</span>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
 
       {legacyStructuredEvolutions.length > 0 && (
         <section className="rounded-sm border border-[#ECE7DD] bg-white p-6 shadow-sm">

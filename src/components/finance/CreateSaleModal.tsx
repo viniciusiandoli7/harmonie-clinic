@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { buildContractHtml } from "@/lib/contracts";
 import { generateContractPdf } from "@/lib/contractPdf";
 import { CONTRACTOR_INFO } from "@/lib/contractLegalCore";
+import { TREATMENT_UNITS, guessUnitFromName, unitShort } from "@/lib/treatmentUnits";
 import { CLINIC_PROCEDURES } from "@/constants/procedures";
 
 interface Props { open: boolean; onClose: () => void; patient: any; }
@@ -23,6 +24,9 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
   const [price, setPrice] = useState<number | "">("");
   const [qty, setQty] = useState<number | "">(1);
   const [observation, setObservation] = useState("");
+  // Saldo que a paciente terá para usar (ex.: Botox 150 UI). Sessões = quantidade.
+  const [unit, setUnit] = useState("SESSAO");
+  const [amount, setAmount] = useState<number | "">("");
 
   const [discount, setDiscount] = useState<number | "">("");
   
@@ -44,14 +48,17 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
 
   const handleAddItem = () => {
     if (!treatment || !price) return alert("Selecione o procedimento e insira o preço.");
+    if (unit !== "SESSAO" && !(Number(amount) > 0)) return alert(`Informe a quantidade contratada em ${unitShort(unit)} (ex.: 150).`);
     setCart([...cart, { 
       description: treatment, 
       professional, 
       price: Number(price), 
       quantity: Number(qty) || 1, 
-      observation 
+      observation,
+      unit,
+      amount: unit === "SESSAO" ? Number(qty) || 1 : Number(amount) || undefined,
     }]);
-    setTreatment(""); setPrice(""); setQty(1); setObservation("");
+    setTreatment(""); setPrice(""); setQty(1); setObservation(""); setUnit("SESSAO"); setAmount("");
   };
 
   const handleRemoveItem = (index: number) => setCart(cart.filter((_, i) => i !== index));
@@ -214,7 +221,7 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
               <div className="grid grid-cols-12 gap-4 mb-4">
                 <div className="col-span-5">
                   <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Tratamento</label>
-                  <select value={treatment} onChange={(e) => setTreatment(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
+                  <select value={treatment} onChange={(e) => { setTreatment(e.target.value); setUnit(guessUnitFromName(e.target.value)); }} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
                     <option value="">Selecione o procedimento...</option>
                     {TREATMENTS.map(t => <option key={t} value={t} className="text-[#1E1A18]">{t}</option>)}
                   </select>
@@ -235,6 +242,18 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
                 </div>
               </div>
               <div className="flex gap-4 items-end">
+                <div className="w-40">
+                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Saldo em</label>
+                  <select value={unit} onChange={(e) => setUnit(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
+                    {TREATMENT_UNITS.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
+                  </select>
+                </div>
+                {unit !== "SESSAO" && (
+                  <div className="w-28">
+                    <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Total ({unitShort(unit)})</label>
+                    <input type="number" min="0" step="any" value={amount} onChange={(e) => setAmount(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-gray-300 py-2 text-sm outline-none text-center text-[#1E1A18] font-sans font-semibold tabular-nums" placeholder="150" />
+                  </div>
+                )}
                 <div className="flex-1">
                   <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Observação (ex: Glabela, 40 unidades)</label>
                   <input type="text" value={observation} onChange={(e) => setObservation(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] placeholder:text-gray-400 text-[#1E1A18]" placeholder="Detalhes opcionais..." />
@@ -265,6 +284,9 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
                         <td className="p-4">
                           <p className="font-bold text-[#1E1A18]">{item.description}</p>
                           <p className="text-[10px] text-[#5A1F2B] font-bold uppercase tracking-tighter">{item.observation}</p>
+                          {item.unit && item.unit !== "SESSAO" && item.amount ? (
+                            <p className="text-[10px] text-gray-500">Saldo: {item.amount} {unitShort(item.unit)}</p>
+                          ) : null}
                         </td>
                         <td className="p-4 text-center text-[#1E1A18] font-sans tabular-nums">{item.quantity}</td>
                         <td className="p-4 text-right font-sans font-semibold text-[#1E1A18] tabular-nums">R$ {(item.price * item.quantity).toFixed(2)}</td>

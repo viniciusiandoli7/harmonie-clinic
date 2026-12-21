@@ -452,7 +452,7 @@ export default function PatientDetailPage() {
             { id: "PLANO", label: "Plano de Tratamento", icon: <Layout size={14}/> },
             { id: "WHATSAPP", label: "Pós & WhatsApp", icon: <MessageCircle size={14}/> },
             { id: "CONTRATOS", label: "Contratos", icon: <PenTool size={14}/> },
-            { id: "FINANCEIRO", label: "Financeiro", icon: <DollarSign size={14}/> },
+            ...(currentUser.isAdmin ? [{ id: "FINANCEIRO", label: "Financeiro", icon: <DollarSign size={14}/> }] : []),
           ].map(tab => (
             <button
               key={tab.id}
@@ -746,7 +746,7 @@ export default function PatientDetailPage() {
           )}
 
           {/* ABA FINANCEIRO */}
-          {activeTab === "FINANCEIRO" && (
+          {activeTab === "FINANCEIRO" && currentUser.isAdmin && (
             <div className="bg-white border border-[rgba(90,31,43,.10)] p-10 rounded-sm shadow-sm animate-in fade-in duration-500 font-sans">
                <h3 className="font-serif text-xl uppercase tracking-widest mb-8">Fluxo Financeiro do Paciente</h3>
                <div className="space-y-4">

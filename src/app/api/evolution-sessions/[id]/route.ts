@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
+import { isAdmin, requireUser } from "@/lib/session";
+import { nextPlanCounters, sessionConsumption } from "@/lib/evolutionBalance";
 
 type Ctx = {
   params: Promise<{ id: string }>;
@@ -20,14 +20,19 @@ function validateImageUrls(value: unknown) {
 // 1. EDITA A SESSÃO (PATCH)
 // ==========================================
 export async function PATCH(req: NextRequest, ctx: Ctx) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
-  }
+  const guard = await requireUser();
+  if (guard.error) return guard.error;
 
   try {
     const { id } = await ctx.params;
     const body = await req.json();
+
+    // Evolução com visto/assinatura da paciente é documento fechado: não pode ser alterada.
+    const current = await prisma.clinicalEvolutionSession.findUnique({ where: { id }, select: { signedAt: true } });
+    if (!current) return NextResponse.json({ error: "Evolução não encontrada." }, { status: 404 });
+    if (current.signedAt) {
+      return NextResponse.json({ error: "Esta evolução já tem o visto da paciente e não pode ser alterada." }, { status: 409 });
+    }
 
     // Refinamento: Construção dinâmica do objeto de update para não sobrescrever com null por erro
     const updatedSession = await prisma.clinicalEvolutionSession.update({
@@ -71,10 +76,8 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
 // 2. DELETA A SESSÃO (DELETE)
 // ==========================================
 export async function DELETE(req: NextRequest, ctx: Ctx) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
-    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
-  }
+  const guard = await requireUser();
+  if (guard.error) return guard.error;
 
   try {
     const { id } = await ctx.params;
@@ -86,6 +89,9 @@ export async function DELETE(req: NextRequest, ctx: Ctx) {
 
     if (!evolutionSession) {
       return NextResponse.json({ error: "Sessão não encontrada." }, { status: 404 });
+    }
+    if (evolutionSession.signedAt && !isAdmin(guard.actor)) {
+      return NextResponse.json({ error: "Evolução com visto da paciente: somente a administração pode excluir." }, { status: 403 });
     }
 
     /**
@@ -106,23 +112,14 @@ export async function DELETE(req: NextRequest, ctx: Ctx) {
         where: { id: id },
       });
 
-      // C. Busca o plano para ver quantas sessões RESTARAM
-      const plan = await tx.clinicalEvolutionPlan.findUnique({
-        where: { id: evolutionSession.planId },
-        include: { sessions: true }
-      });
-
-      if (plan) {
-        // O contador real é o número de sessões que restaram no banco para esse plano
-        const completedSessionsCount = plan.sessions.length;
-        
+      // C. Devolve ao saldo do tratamento somente o que este registro consumiu
+      // (acompanhamentos não consomem; antes o contador era recalculado errado).
+      const plan = await tx.clinicalEvolutionPlan.findUnique({ where: { id: evolutionSession.planId } });
+      const consumed = sessionConsumption(evolutionSession);
+      if (plan && consumed > 0) {
         await tx.clinicalEvolutionPlan.update({
           where: { id: plan.id },
-          data: {
-            completedSessions: completedSessionsCount,
-            // Se o plano estava FINALIZADO mas deletamos uma sessão, ele volta para ATIVO
-            status: completedSessionsCount < plan.totalSessions ? "ACTIVE" : plan.status
-          }
+          data: nextPlanCounters(plan, -consumed),
         });
       }
     });

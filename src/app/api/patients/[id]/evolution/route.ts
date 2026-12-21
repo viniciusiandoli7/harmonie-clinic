@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { normalizeTreatmentUnit } from "@/lib/treatmentUnits";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 
@@ -75,6 +76,9 @@ export async function POST(req: NextRequest, ctx: Ctx) {
         treatmentName,
         packageName,
         totalSessions,
+        unit: normalizeTreatmentUnit(body.unit),
+        totalAmount: Number(body.totalAmount) > 0 ? Number(body.totalAmount) : totalSessions,
+        usedAmount: 0,
         startDate,
         endDate,
         goals,

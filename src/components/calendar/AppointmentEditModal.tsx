@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { CLINIC_PROCEDURES } from "@/constants/procedures";
+import ScheduledBySelect from "@/components/calendar/ScheduledBySelect";
 
 type Patient = {
   id: string;
@@ -25,6 +26,8 @@ type Appointment = {
   paymentStatus?: PaymentStatus;
   notes?: string | null;
   room?: Room;
+  createdById?: string | null;
+  createdByName?: string | null;
 };
 
 type Props = {
@@ -71,6 +74,7 @@ export default function AppointmentEditModal({
   const [room, setRoom] = useState<Room>("A");
   const [status, setStatus] = useState<AppointmentStatus>("SCHEDULED");
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>("PENDING");
+  const [scheduledBy, setScheduledBy] = useState("");
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
@@ -107,6 +111,7 @@ export default function AppointmentEditModal({
     setRoom(appointment.room ?? "A");
     setStatus(appointment.status ?? "SCHEDULED");
     setPaymentStatus(appointment.paymentStatus ?? "PENDING");
+    setScheduledBy(appointment.createdById ?? "");
     setError("");
   }, [open, appointment]);
 
@@ -142,6 +147,8 @@ export default function AppointmentEditModal({
           room,
           status,
           paymentStatus,
+          // Só troca quem agendou se o campo foi alterado.
+          ...(scheduledBy !== (appointment.createdById ?? "") ? { sellerId: scheduledBy } : {}),
         }),
       });
 
@@ -331,6 +338,16 @@ export default function AppointmentEditModal({
                 <option value="CANCELED">Cancelado</option>
               </select>
             </div>
+          </div>
+
+          <div>
+            <FieldLabel>Agendado por</FieldLabel>
+            <ScheduledBySelect
+              value={scheduledBy}
+              onChange={setScheduledBy}
+              currentName={appointment?.createdByName}
+              className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
+            />
           </div>
 
           <div>

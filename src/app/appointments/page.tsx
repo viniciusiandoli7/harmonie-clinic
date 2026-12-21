@@ -3,6 +3,7 @@
 import { useCallback, useState, useMemo, useEffect } from "react";
 import { ChevronLeft, ChevronRight, X, CalendarOff, Plus } from "lucide-react";
 import AppointmentEditModal from "@/components/calendar/AppointmentEditModal";
+import ScheduledBySelect, { useScheduledByDefault } from "@/components/calendar/ScheduledBySelect";
 import BlockedTimeQuickModal from "@/components/calendar/BlockedTimeQuickModal";
 import BlockedTimeEditModal from "@/components/calendar/BlockedTimeEditModal";
 import { CLINIC_PROCEDURES } from "@/constants/procedures";
@@ -70,6 +71,10 @@ export default function AgendaPage() {
   // Se a pessoa escolheu a duração manualmente, não sobrescrevemos pela sugestão do procedimento.
   const [durationTouched, setDurationTouched] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Quem agendou: a comercial vem com o próprio nome; a Dra. escolhe (vazio = ela mesma).
+  const scheduledByDefault = useScheduledByDefault();
+  const [scheduledBy, setScheduledBy] = useState<string | null>(null);
+  const scheduledByValue = scheduledBy ?? scheduledByDefault;
 
   // --- CARREGAR DADOS DA API ---
   const visibleRange = useMemo(() => {
@@ -315,7 +320,8 @@ export default function AgendaPage() {
           status: "SCHEDULED",
           paymentStatus: "PENDING",
           price: null,
-          notes: null
+          notes: null,
+          sellerId: scheduledByValue,
         })
       });
 
@@ -538,6 +544,16 @@ export default function AgendaPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="scheduled-by">Agendado por</label>
+            <ScheduledBySelect
+              id="scheduled-by"
+              value={scheduledByValue}
+              onChange={setScheduledBy}
+              className="w-full py-1.5 border-b border-brand-champagne/70 bg-transparent outline-none focus:border-brand-primary transition-colors cursor-pointer"
+            />
           </div>
 
           {availability && (

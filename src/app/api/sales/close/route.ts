@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { buildContractHtml } from "@/lib/contracts";
 import { CONTRACTOR_INFO, formatContractNumber, getContractUseByDate } from "@/lib/contractLegalCore";
 import { closeSaleRaw } from "@/lib/salesCloseSql";
+import { resolveSeller } from "@/lib/seller";
 
 type RawSaleItem = {
   description?: string;
@@ -123,13 +124,6 @@ function sanitizePayments(payments: RawPayment[] | undefined, receivedAmount: nu
   return [];
 }
 
-
-/** Vendedor(a) escolhido(a) no formulário; precisa ser uma conta ativa. Padrão: quem fechou. */
-async function resolveSeller(sellerId: unknown, actor: { id: string; name: string }) {
-  if (typeof sellerId !== "string" || !sellerId || sellerId === actor.id) return { id: actor.id, name: actor.name };
-  const user = await prisma.user.findFirst({ where: { id: sellerId, isActive: true }, select: { id: true, name: true } });
-  return user ? { id: user.id, name: user.name } : { id: actor.id, name: actor.name };
-}
 
 export async function POST(request: NextRequest) {
   const guard = await requireUser();

@@ -10,6 +10,7 @@ import {
 import { createAppointmentSchema } from "@/validators/appointmentValidator";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { resolveSeller } from "@/lib/seller";
 import { reserveInventoryForAppointmentRaw } from "@/lib/inventorySql";
 import { BlockedTimeConflictError } from "@/services/blockedTimeService";
 import { isAppointmentStatusSchemaError, repairAppointmentStatusSchema } from "@/lib/appointmentStatusSchema";
@@ -71,6 +72,13 @@ async function linkInventoryToAppointment(params: {
       console.warn("Não foi possível vincular estoque ao agendamento:", procedure, error);
     }
   }
+}
+
+/** Comercial escolhida em "Agendado por"; sem escolha, o registro automático usa quem está logado. */
+async function scheduledByFrom(sellerId: string | undefined) {
+  const actor = await getActor();
+  if (sellerId === undefined || !actor?.id) return undefined;
+  return resolveSeller(sellerId, { id: actor.id, name: actor.name });
 }
 
 const statusSchema = z.enum(["SCHEDULED", "CONFIRMED", "COMPLETED", "NO_SHOW", "RESCHEDULED", "CANCELED", "RETURN", "FIT_IN"]);
@@ -142,6 +150,7 @@ export async function POST(req: Request) {
       price: parsed.price ?? null,
       paymentStatus: parsed.paymentStatus,
       room: parsed.room ?? "A" as const,
+      scheduledBy: await scheduledByFrom(parsed.sellerId),
     };
 
     let appointment;

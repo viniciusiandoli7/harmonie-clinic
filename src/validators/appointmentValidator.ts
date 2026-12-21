@@ -36,6 +36,8 @@ export const createAppointmentSchema = z.object({
   price: z.number().min(0, "Preço inválido").nullable().optional(),
   paymentStatus: paymentStatusSchema.optional(),
   room: roomSchema.optional(),
+  /** Conta comercial que agendou; vazio = quem está logado. */
+  sellerId: z.string().max(64).optional(),
 });
 
 export const updateAppointmentSchema = z
@@ -49,6 +51,7 @@ export const updateAppointmentSchema = z
     price: z.number().min(0, "Preço inválido").nullable().optional(),
     paymentStatus: paymentStatusSchema.optional(),
     room: roomSchema.optional(),
+    sellerId: z.string().max(64).optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "Envie ao menos um campo para atualizar",

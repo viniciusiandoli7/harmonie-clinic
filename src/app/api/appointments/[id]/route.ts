@@ -3,6 +3,8 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
+import { getActor } from "@/lib/session";
+import { resolveSeller } from "@/lib/seller";
 import {
   getAppointmentById,
   updateAppointment,
@@ -18,6 +20,13 @@ const paramsSchema = z.object({
 });
 
 type Ctx = { params: Promise<{ id: string }> };
+
+/** Troca de quem agendou, quando o campo "Agendado por" foi alterado. */
+async function scheduledByFrom(sellerId: string | undefined) {
+  const actor = await getActor();
+  if (sellerId === undefined || !actor?.id) return {};
+  return { scheduledBy: await resolveSeller(sellerId, { id: actor.id, name: actor.name }) };
+}
 
 export async function GET(_: Request, { params }: Ctx) {
   // BLOQUEIO DE SEGURANÇA
@@ -95,6 +104,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
         ? { paymentStatus: parsed.paymentStatus }
         : {}),
       ...(parsed.room !== undefined ? { room: parsed.room } : {}),
+      ...(await scheduledByFrom(parsed.sellerId)),
     };
 
     try {

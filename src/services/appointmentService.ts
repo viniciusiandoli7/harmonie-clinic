@@ -16,6 +16,8 @@ type CreateAppointmentInput = {
   price?: number | null;
   paymentStatus?: PaymentStatus;
   room?: Room;
+  /** Quem agendou (comercial). Sem isso, fica quem está logado. */
+  scheduledBy?: { id: string; name: string };
 };
 
 type GetAppointmentsFilters = {
@@ -37,6 +39,7 @@ type UpdateAppointmentInput = {
   price?: number | null;
   paymentStatus?: PaymentStatus;
   room?: Room;
+  scheduledBy?: { id: string; name: string };
 };
 
 export class AppointmentConflictError extends Error {
@@ -136,6 +139,7 @@ export async function createAppointment(data: CreateAppointmentInput) {
       price: data.price ?? null,
       paymentStatus: data.paymentStatus ?? "PENDING",
       room: room,
+      ...(data.scheduledBy ? { createdById: data.scheduledBy.id, createdByName: data.scheduledBy.name } : {}),
     },
     include: { patient: { select: { id: true, name: true, phone: true, email: true } } },
   });
@@ -242,6 +246,7 @@ export async function updateAppointment(id: string, data: UpdateAppointmentInput
         ? { paymentStatus: data.paymentStatus }
         : {}),
       ...(data.room !== undefined ? { room: data.room } : {}),
+      ...(data.scheduledBy ? { createdById: data.scheduledBy.id, createdByName: data.scheduledBy.name } : {}),
     },
     include: { patient: { select: { id: true, name: true, phone: true, email: true } } },
   });

@@ -255,7 +255,6 @@ export default function WhatsAppPage() {
     <div className="text-brand-text">
       <PageHeader
         title="WhatsApp"
-        description="Mensagens prontas do atendimento: da recepção à retomada. Preencha os dados da paciente e envie direto pelo WhatsApp."
         actions={
           <>
             <button type="button" onClick={() => setShowRules((v) => !v)} className="btn-secondary h-11" aria-expanded={showRules}>

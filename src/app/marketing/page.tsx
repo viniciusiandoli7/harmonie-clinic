@@ -108,7 +108,6 @@ export default function MarketingStudioPage() {
       <aside className="z-20 flex w-full flex-col rounded-[10px] border border-brand-champagne bg-brand-surface lg:w-[360px] lg:shrink-0">
         <div className="border-b border-brand-champagne/70 p-5 sm:p-6">
           <h1 className="page-title">Marketing</h1>
-          <p className="mt-2 text-[13px] text-brand-text/80">Monte artes para as redes com a identidade da clínica.</p>
         </div>
 
         <div className="flex-1 space-y-8 overflow-y-auto p-5 sm:p-6">

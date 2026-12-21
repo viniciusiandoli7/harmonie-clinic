@@ -56,12 +56,11 @@ export default function MonthlyReportPage() {
       <header className="flex flex-col gap-6 mb-8 border-b border-brand-champagne/70 pb-6 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <h1 className="page-title">Relatório do período</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">Usa o mesmo período configurado no Executivo para conectar faturamento, meta, agenda e conversão. O mês selecionado identifica o ciclo que começa naquele mês.</p>
         </div>
         <div className="flex gap-3">
-          <input aria-label="Ciclo da meta" type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="h-12 rounded-full border border-brand-champagne/70 px-4" />
-          <button onClick={load} className="btn-secondary h-12"><RefreshCcw size={15} /> Gerar</button>
-          <button onClick={exportPdf} disabled={!report} className="btn-primary h-12"><Download size={15} /> PDF</button>
+          <input aria-label="Ciclo da meta" type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="h-11 rounded border border-brand-champagne px-3" />
+          <button onClick={load} className="btn-secondary h-11"><RefreshCcw size={15} /> Gerar</button>
+          <button onClick={exportPdf} disabled={!report} className="btn-primary h-11"><Download size={15} /> PDF</button>
         </div>
       </header>
 

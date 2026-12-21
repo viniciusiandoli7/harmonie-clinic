@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { History, KeyRound } from "lucide-react";
+import { History } from "lucide-react";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 type Log = {
@@ -68,7 +68,7 @@ function ActivityContent() {
   const [userFilter, setUserFilter] = useState(params.get("user") || "");
   const [team, setTeam] = useState<{ name: string }[]>([]);
   const [days, setDays] = useState(7);
-  const [showPassword, setShowPassword] = useState(params.get("senha") === "1");
+  const showPassword = params.get("senha") === "1";
   const [passwords, setPasswords] = useState({ currentPassword: "", newPassword: "" });
   const [passwordMsg, setPasswordMsg] = useState<string | null>(null);
 
@@ -129,28 +129,20 @@ function ActivityContent() {
       <header className="flex flex-col gap-4 mb-8 border-b border-brand-champagne/70 pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="page-title">Atividades</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
-            {currentUser.isAdmin
-              ? "Tudo o que cada pessoa criou, alterou ou excluiu no sistema."
-              : "Tudo o que você registrou no sistema com a sua conta."}
-          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           {currentUser.isAdmin && (
-            <select value={userFilter} onChange={(e) => setUserFilter(e.target.value)} className="h-11 rounded-full border px-4 text-[12px] font-semibold">
+            <select value={userFilter} onChange={(e) => setUserFilter(e.target.value)} className="h-11 rounded border px-3 text-[13px]">
               <option value="">Todas as pessoas</option>
               {team.map((member) => <option key={member.name} value={member.name}>{member.name}</option>)}
             </select>
           )}
-          <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-11 rounded-full border px-4 text-[12px] font-semibold">
+          <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-11 rounded border px-3 text-[13px]">
             <option value={1}>Hoje</option>
             <option value={7}>Últimos 7 dias</option>
             <option value={30}>Últimos 30 dias</option>
             <option value={90}>Últimos 90 dias</option>
           </select>
-          <button type="button" onClick={() => setShowPassword((v) => !v)} className="flex h-11 items-center gap-2 rounded-full border border-brand-champagne/70 px-4 text-[11px] font-semibold text-brand-primary">
-            <KeyRound size={14} /> Trocar minha senha
-          </button>
         </div>
       </header>
 

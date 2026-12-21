@@ -191,7 +191,8 @@ export default function DashboardPage() {
       : []),
     { label: "Pacientes novas no mês", value: String(summary.newPatients) },
     { label: "Retornaram no mês", value: String(summary.returningPatients) },
-    { label: "Consultas hoje", value: String(summary.todayCount) },
+    // Para a Dra. fica em 6 números (3x2); a agenda de hoje logo abaixo já mostra as consultas.
+    ...(currentUser.isAdmin ? [] : [{ label: "Consultas hoje", value: String(summary.todayCount) }]),
   ];
 
   return (

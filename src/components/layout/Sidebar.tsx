@@ -191,7 +191,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Celular e tablet: barra superior + navegação inferior. */}
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-brand-champagne/70 bg-brand-surface/95 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-brand-champagne/70 bg-brand-surface px-4 py-3 lg:hidden">
         <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
           <img src={brand.symbol} alt="Mariana Carmona" className="h-9 w-9 shrink-0 object-contain" />
           <span className="truncate font-serif text-[20px] leading-none text-brand-primary">Mariana Carmona</span>
@@ -238,7 +238,7 @@ export default function Sidebar() {
       )}
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-brand-champagne/70 bg-brand-surface/95 px-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-brand-champagne/70 bg-brand-surface px-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 lg:hidden"
         aria-label="Menu principal"
       >
         {primaryMenu.map((item) => {

@@ -454,7 +454,7 @@ function MyDailyReport() {
       )}
 
       {form && (
-        <div className="sticky bottom-16 z-20 mt-8 flex flex-col gap-3 border-t border-brand-champagne/70 bg-brand-background/95 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between lg:bottom-0">
+        <div className="sticky bottom-16 z-20 mt-8 flex flex-col gap-3 border-t border-brand-champagne/70 bg-brand-background py-4 shadow-[0_-8px_16px_-12px_rgba(57,21,29,0.25)] sm:flex-row sm:items-center sm:justify-between lg:bottom-0">
           {error ? <p role="alert" className="text-[13px] text-brand-ruby">{error}</p> : <p className="hidden text-[12px] text-brand-taupe sm:block">O rascunho salva sozinho. Envie quando terminar o dia.</p>}
           <div className="flex gap-2">
             <button type="button" onClick={copyText} className="btn-secondary h-11 flex-1 sm:flex-none" title="Copiar no formato da mensagem antiga">

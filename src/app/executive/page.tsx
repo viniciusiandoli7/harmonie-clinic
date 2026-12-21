@@ -220,9 +220,6 @@ export default function ExecutiveDashboardPage() {
       <header className="flex flex-col gap-6 mb-8 border-b border-brand-champagne/70 pb-6 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <h1 className="page-title">Visão executiva</h1>
-          <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/80">
-            Metas editáveis por período, acompanhamento do que falta para bater a meta e visão executiva de receita, lucro, pacientes e conversão.
-          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button onClick={() => setEditingGoal((v) => !v)} className="btn-secondary h-12">

@@ -273,8 +273,7 @@ export default function InventoryPage() {
 
         <section className="premium-card overflow-hidden">
           <div className="border-b border-brand-champagne/70 px-6 py-5">
-            <p className="micro-label mb-1">Lista de estoque</p>
-            <h2 className="text-3xl">{filtered.length} item(ns)</h2>
+            <h2 className="text-[24px]">Produtos <span className="font-sans text-[14px] font-normal text-brand-taupe">{filtered.length} {filtered.length === 1 ? "item" : "itens"}</span></h2>
           </div>
 
           <div className="overflow-x-auto">

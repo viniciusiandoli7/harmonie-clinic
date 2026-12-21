@@ -59,7 +59,6 @@ function PatientsContent() {
     <div className="text-brand-text">
       <PageHeader
         title="Pacientes"
-        description="Fichas, contatos e histórico de cada paciente. Clique em uma ficha para abrir evolução, contratos e vendas."
         actions={
           <>
             <NotificationBell />

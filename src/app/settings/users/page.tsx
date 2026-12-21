@@ -85,10 +85,6 @@ export default function TeamUsersPage() {
     <div className="text-brand-text">
       <header className="mb-8 border-b border-brand-champagne/70 pb-6">
         <h1 className="page-title">Equipe e acessos</h1>
-        <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
-          Cada pessoa entra com a própria conta. Tudo o que for criado no sistema fica registrado com o nome de quem fez.
-          O <strong>Financeiro, Relatórios e Executivo</strong> ficam visíveis somente para contas <strong>Admin</strong>.
-        </p>
       </header>
 
       <div className="mt-8 grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">

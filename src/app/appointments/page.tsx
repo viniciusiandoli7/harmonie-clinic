@@ -388,9 +388,9 @@ export default function AgendaPage() {
       {/* SIDEBAR AGENDAMENTO */}
       <aside className="z-30 flex flex-col border-b border-brand-champagne bg-brand-surface px-4 py-4 sm:px-6 xl:w-80 xl:shrink-0 xl:overflow-y-auto xl:border-b-0 xl:border-r xl:p-6">
         <div className="flex items-center justify-between xl:mb-6">
-          <h2 className="text-[24px] leading-tight">Novo agendamento</h2>
+          <h2 className="text-[24px] leading-tight"><span className="xl:hidden">{formOpen ? "Novo agendamento" : "Agenda"}</span><span className="hidden xl:inline">Novo agendamento</span></h2>
           <button type="button" onClick={() => setFormOpen((v) => !v)} className="btn-secondary h-9 px-3 xl:hidden" aria-expanded={formOpen}>
-            {formOpen ? <><X size={14} /> Fechar</> : <><Plus size={14} /> Agendar</>}
+            {formOpen ? <><X size={14} /> Fechar</> : <><Plus size={14} /> Agendar consulta</>}
           </button>
         </div>
 

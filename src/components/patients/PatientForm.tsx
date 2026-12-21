@@ -382,8 +382,7 @@ export default function PatientForm({ mode, patient }: Props) {
         )}
       </div>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-brand-champagne/70 bg-brand-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <p className="hidden text-[12px] text-brand-taupe sm:block">Confira as abas antes de salvar.</p>
+      <div className="flex flex-col-reverse gap-3 border-t border-brand-champagne/70 bg-brand-surface p-4 sm:flex-row sm:items-center sm:justify-end sm:p-6">
         <div className="flex gap-2">
           <button type="button" onClick={() => router.back()} className="btn-secondary h-11 flex-1 sm:flex-none">Cancelar</button>
           <button type="submit" disabled={saving || !formData.name} className="btn-primary h-11 flex-1 disabled:opacity-60 sm:flex-none">

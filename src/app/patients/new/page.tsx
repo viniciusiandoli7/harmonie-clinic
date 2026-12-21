@@ -10,7 +10,6 @@ export default function NewPatientPage() {
           <ChevronLeft size={16} /> Pacientes
         </Link>
         <h1 className="page-title">Nova paciente</h1>
-        <p className="mt-3 text-[14px] text-brand-text/85">Dados pessoais, endereço, origem e anamnese.</p>
       </header>
       <PatientForm mode="create" />
     </div>

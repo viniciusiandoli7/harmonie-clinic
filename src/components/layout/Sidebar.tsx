@@ -99,12 +99,14 @@ export default function Sidebar() {
         }`}
         aria-label="Navegação principal"
       >
-        <div className={`flex items-center pt-7 ${collapsed ? "flex-col gap-4 px-3" : "justify-between px-6"}`}>
-          <Link href="/dashboard" aria-label="Ir para o início" className="block">
-            {collapsed ? (
-              <img src={brand.symbol} alt="Mariana Carmona" className="h-11 w-11 object-contain" />
-            ) : (
-              <img src={brand.logo} alt="Mariana Carmona" className="h-[76px] w-auto object-contain" />
+        <div className={`flex items-center pt-6 ${collapsed ? "flex-col gap-4 px-3" : "justify-between gap-1 pl-4 pr-2"}`}>
+          <Link href="/dashboard" aria-label="Ir para o início" className="flex min-w-0 items-center gap-3">
+            <img src={brand.symbol} alt="" className="h-11 w-auto shrink-0 object-contain" />
+            {!collapsed && (
+              <span className="min-w-0">
+                <span className="block whitespace-nowrap font-serif text-[18px] leading-none text-brand-primary">Mariana Carmona</span>
+                <span className="mt-1.5 block whitespace-nowrap font-serif text-[12px] italic text-brand-taupe">Naturalidade como essência</span>
+              </span>
             )}
           </Link>
           <button

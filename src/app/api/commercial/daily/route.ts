@@ -112,6 +112,7 @@ export async function PUT(req: NextRequest) {
     cycleGoal: Number.isFinite(goal) && goal > 0 ? goal : DEFAULT_CYCLE_GOAL,
     videoPosted: Boolean(body?.videoPosted),
     newContacts: Math.max(0, Math.min(9999, Math.round(Number(body?.newContacts) || 0))),
+    answeredCalls: Math.max(0, Math.min(9999, Math.round(Number(body?.answeredCalls) || 0))),
     recoveryCalls: cleanText(body?.recoveryCalls),
     broadcastDone: Boolean(body?.broadcastDone),
     broadcastNotes: cleanText(body?.broadcastNotes),

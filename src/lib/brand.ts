@@ -4,7 +4,8 @@ export const brand = {
   systemName: "Mariana Thomaz Carmona Clinic",
   logo: "/mariana-logo-full.png",
   symbol: "/mariana-brand-symbol.png",
-  logoOffWhite: "/mariana-carmona-logo-offwhite.png",
+  logoOffWhite: "/mariana-logo-full-champagne.png",
+  symbolOffWhite: "/mariana-brand-symbol-champagne.png",
   profilePhoto: "/mariana-profile.png",
   colors: {
     primary: "#641C2C",

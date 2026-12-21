@@ -8,7 +8,6 @@ import DailyReportPanel from "@/components/commercial/DailyReportPanel";
 import CommissionPanel from "@/components/commercial/CommissionPanel";
 import RemindersPanel from "@/components/commercial/RemindersPanel";
 import IdleBalancesPanel from "@/components/commercial/IdleBalancesPanel";
-import CallsPanel from "@/components/commercial/CallsPanel";
 import OpportunitiesPanel from "@/components/commercial/OpportunitiesPanel";
 import FeedbacksPanel from "@/components/commercial/FeedbacksPanel";
 
@@ -17,7 +16,6 @@ const TABS = [
   { id: "metas", label: "Metas e comissão" },
   { id: "lembretes", label: "Lembretes" },
   { id: "saldo", label: "Saldo parado" },
-  { id: "ligacoes", label: "Ligações" },
   { id: "oportunidades", label: "Oportunidades" },
   { id: "feedbacks", label: "Feedbacks" },
 ] as const;
@@ -35,7 +33,7 @@ function CommercialContent() {
 
   const tab: TabId = TABS.some((t) => t.id === params.get("tab")) ? (params.get("tab") as TabId) : "dia";
   const month = /^\d{4}-\d{2}$/.test(params.get("mes") || "") ? (params.get("mes") as string) : currentMonth();
-  const usesMonth = ["metas", "ligacoes", "oportunidades", "feedbacks"].includes(tab);
+  const usesMonth = ["metas", "oportunidades", "feedbacks"].includes(tab);
 
   const monthLabel = useMemo(() => {
     const [y, m] = month.split("-").map(Number);
@@ -75,8 +73,6 @@ function CommercialContent() {
         <RemindersPanel />
       ) : tab === "saldo" ? (
         <IdleBalancesPanel />
-      ) : tab === "ligacoes" ? (
-        <CallsPanel month={month} isAdmin={user.isAdmin} />
       ) : tab === "oportunidades" ? (
         <OpportunitiesPanel month={month} isAdmin={user.isAdmin} />
       ) : (

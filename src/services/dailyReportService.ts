@@ -136,6 +136,7 @@ export async function getDailyDraft(seller: Seller, day: string) {
     cycleGoal,
     videoPosted: false,
     newContacts: 0,
+    answeredCalls: 0,
     recoveryCalls: "",
     broadcastDone: false,
     broadcastNotes: "",
@@ -164,6 +165,7 @@ export function reportAsText(report: {
   date: string;
   videoPosted: boolean;
   newContacts: number;
+  answeredCalls?: number | null;
   recoveryCalls?: string | null;
   broadcastDone: boolean;
   broadcastNotes?: string | null;
@@ -178,7 +180,7 @@ export function reportAsText(report: {
     "",
     `🎥 Vídeo no status: ${report.videoPosted ? "✅" : "—"}`,
     `🚀 Novos contatos: ${report.newContacts}`,
-    `📞 Ligações atendidas: ${summary.answeredCallsToday}`,
+    `📞 Ligações atendidas: ${(report.answeredCalls || 0) + summary.answeredCallsToday}`,
     `📲 Ligações de repescagem: ${report.recoveryCalls?.trim() || "—"}`,
     `📢 Disparo do plano anual: ${report.broadcastDone ? "✅" : "—"}`,
     ...(report.broadcastNotes?.trim() ? report.broadcastNotes.trim().split("\n").map((l) => `* ${l.trim()}`) : []),

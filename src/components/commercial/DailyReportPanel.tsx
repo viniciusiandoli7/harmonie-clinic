@@ -24,6 +24,7 @@ type Report = {
   cycleGoal: number | null;
   videoPosted: boolean;
   newContacts: number;
+  answeredCalls?: number | null;
   recoveryCalls: string | null;
   broadcastDone: boolean;
   broadcastNotes: string | null;
@@ -36,6 +37,7 @@ type Report = {
 type Form = {
   videoPosted: boolean;
   newContacts: number;
+  answeredCalls: number;
   recoveryCalls: string;
   broadcastDone: boolean;
   broadcastNotes: string;
@@ -69,6 +71,7 @@ function toForm(report: Report): Form {
   return {
     videoPosted: report.videoPosted,
     newContacts: report.newContacts || 0,
+    answeredCalls: report.answeredCalls || 0,
     recoveryCalls: report.recoveryCalls || "",
     broadcastDone: report.broadcastDone,
     broadcastNotes: report.broadcastNotes || "",
@@ -129,7 +132,7 @@ function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange
   );
 }
 
-function Stepper({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+function Stepper({ value, onChange, label }: { value: number; onChange: (v: number) => void; label: string }) {
   return (
     <div className="flex items-center rounded border border-brand-champagne bg-brand-surface">
       <button type="button" onClick={() => onChange(Math.max(0, value - 1))} className="grid h-12 w-12 place-items-center text-brand-taupe hover:text-brand-primary" aria-label="Diminuir">
@@ -141,7 +144,7 @@ function Stepper({ value, onChange }: { value: number; onChange: (v: number) => 
         value={value}
         onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
         className="h-12 w-full min-w-0 border-0 bg-transparent text-center font-serif text-[26px] text-brand-strong focus:shadow-none"
-        aria-label="Novos contatos"
+        aria-label={label}
       />
       <button type="button" onClick={() => onChange(value + 1)} className="grid h-12 w-12 place-items-center text-brand-taupe hover:text-brand-primary" aria-label="Aumentar">
         <Plus size={16} />
@@ -267,7 +270,6 @@ function SystemColumn({ summary }: { summary: Summary }) {
             ))}
           </ul>
         )}
-        <p className="mt-2 text-[12px] text-brand-taupe">Ligações atendidas registradas: {summary.answeredCallsToday}</p>
       </section>
 
       <section>
@@ -400,14 +402,18 @@ function MyDailyReport() {
               </div>
             </section>
 
-            <section className="grid gap-6 sm:grid-cols-[180px_minmax(0,1fr)]">
+            <section className="grid gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor="new-contacts">Novos contatos</label>
-                <Stepper value={form.newContacts} onChange={(v) => update({ newContacts: v })} />
+                <label>Novos contatos</label>
+                <Stepper label="Novos contatos" value={form.newContacts} onChange={(v) => update({ newContacts: v })} />
               </div>
               <div>
+                <label>Ligações atendidas</label>
+                <Stepper label="Ligações atendidas" value={form.answeredCalls} onChange={(v) => update({ answeredCalls: v })} />
+              </div>
+              <div className="sm:col-span-2">
                 <label htmlFor="recovery">Ligações de repescagem</label>
-                <textarea id="recovery" rows={3} value={form.recoveryCalls} onChange={(e) => update({ recoveryCalls: e.target.value })} placeholder="Quem você ligou e o que ficou combinado" className="w-full border px-3 py-2.5 text-[14px] leading-6" />
+                <textarea id="recovery" rows={3} value={form.recoveryCalls} onChange={(e) => update({ recoveryCalls: e.target.value })} placeholder="Com quem você falou e o que ficou combinado" className="w-full border px-3 py-2.5 text-[14px] leading-6" />
               </div>
             </section>
 
@@ -533,9 +539,10 @@ function TeamDailyReports() {
                     <p className="font-serif text-[24px] leading-tight text-brand-strong">{entry.seller.name}</p>
                     <p className={`text-[12px] ${status.cls}`}>{status.label}</p>
                   </div>
-                  <dl className="grid grid-cols-2 gap-4 text-center min-[420px]:grid-cols-4 sm:gap-8">
+                  <dl className="grid grid-cols-3 gap-4 text-center sm:grid-cols-5 sm:gap-6">
                     {[
                       ["Contatos", entry.report.newContacts || 0],
+                      ["Ligações", (entry.report.answeredCalls || 0) + entry.summary.answeredCallsToday],
                       ["Agendou", entry.summary.appointments.length],
                       ["Vendeu", brl(entry.summary.salesTodayTotal)],
                       ["Pendências", pending],

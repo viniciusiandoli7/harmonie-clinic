@@ -67,7 +67,7 @@ export default function LoginPage() {
           <circle cx="310" cy="310" r="300" stroke="#D8C4AD" strokeOpacity="0.55" strokeWidth="1" />
         </svg>
 
-        <img src={brand.logoOffWhite} alt="Mariana Carmona" className="relative h-14 w-auto self-start object-contain opacity-90" />
+        <img src={brand.logoOffWhite} alt="Mariana Carmona" className="relative h-24 w-auto self-start object-contain" />
 
         <div className="relative max-w-md">
           <p className="micro-label font-light text-brand-champagne">Por que eu escolhi</p>

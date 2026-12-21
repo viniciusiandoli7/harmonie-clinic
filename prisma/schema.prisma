@@ -966,6 +966,7 @@ model DailyReport {
   cycleGoal      Float?
   videoPosted    Boolean   @default(false)
   newContacts    Int       @default(0)
+  answeredCalls  Int       @default(0) // ligações atendidas no dia (conta para o bônus de ligações)
   recoveryCalls  String?   @db.Text // ligações de repescagem
   broadcastDone  Boolean   @default(false) // disparo de mensagens do plano anual
   broadcastNotes String?   @db.Text // quem respondeu ao disparo

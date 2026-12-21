@@ -67,7 +67,10 @@ export async function getMonthStats(month: string): Promise<SellerStats[]> {
   const sellerIds = sellers.map((s) => s.id).filter(Boolean) as string[];
   const sellerNames = [...names];
 
-  const [installments, calls, appointments, conversions, feedbacks] = await Promise.all([
+  const dayFrom = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(start);
+  const dayTo = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(end.getTime() - 1));
+
+  const [installments, calls, appointments, conversions, feedbacks, dailyReports] = await Promise.all([
     // A.1: valor efetivamente recebido no mês (parcelas pagas), antes de taxas.
     prisma.financialInstallment.findMany({
       where: {
@@ -97,6 +100,11 @@ export async function getMonthStats(month: string): Promise<SellerStats[]> {
       where: { approved: true, createdAt: { gte: start, lt: end } },
       select: { sellerId: true, sellerName: true, patientId: true },
     }),
+    // Ligações atendidas informadas no fechamento do dia.
+    prisma.dailyReport.findMany({
+      where: { date: { gte: dayFrom, lte: dayTo }, answeredCalls: { gt: 0 } },
+      select: { sellerId: true, sellerName: true, answeredCalls: true },
+    }),
   ]);
 
   const stats = new Map<string, SellerStats>(
@@ -110,9 +118,14 @@ export async function getMonthStats(month: string): Promise<SellerStats[]> {
     const key = keyOf(row.sale?.sellerId, row.sale?.sellerName);
     if (key) stats.get(key)!.eligible += row.amount || 0;
   }
+  // Ligações: registros antigos da aba Ligações + o número informado em cada fechamento do dia.
   for (const row of calls) {
     const key = keyOf(row.sellerId, row.sellerName);
     if (key) stats.get(key)!.answeredCalls += 1;
+  }
+  for (const row of dailyReports) {
+    const key = keyOf(row.sellerId, row.sellerName);
+    if (key) stats.get(key)!.answeredCalls += row.answeredCalls || 0;
   }
 
   // E.1: comparecimento conta por paciente distinto.

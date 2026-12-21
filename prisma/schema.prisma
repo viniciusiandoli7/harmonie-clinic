@@ -102,6 +102,9 @@ model Appointment {
   room  Room    @default(A)
   notes String? // Notas específicas desta sessão
 
+  // Lembrete de WhatsApp enviado para a paciente (véspera)
+  reminderSentAt DateTime?
+
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   // Autoria: conta do sistema que criou o registro
@@ -261,6 +264,8 @@ model ClinicalEvolutionSession {
 
   // Desenho da assinatura na evolução
   signatureImage String? @db.Text
+  // Link público para a paciente dar o visto pelo celular
+  signToken      String? @unique
 
   createdAt DateTime              @default(now())
   updatedAt DateTime              @default(now()) @updatedAt
@@ -284,8 +289,11 @@ model Sale {
   serviceId      String
 
   price      Float
-  discount   Float @default(0)
-  finalPrice Float @default(0)
+  discount   Float   @default(0)
+  finalPrice Float   @default(0)
+  // Vendedor(a) responsável pela venda (comissão). Padrão: quem fechou a venda.
+  sellerId   String?
+  sellerName String?
 
   payments     SalePayment[]
   transactions FinancialTransaction[]
@@ -307,6 +315,7 @@ model Sale {
   @@index([patientId])
   @@index([createdAt])
   @@index([professionalId])
+  @@index([sellerId])
   @@index([patientId, createdAt])
 }
 
@@ -528,6 +537,9 @@ model EvaluationConversion {
   lostReason     String?   @db.Text
   followUpDate   DateTime?
   notes          String?   @db.Text
+  // Ligação/oportunidade qualificada trabalhada pela comercial
+  sellerId       String?
+  sellerName     String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @default(now()) @updatedAt
 
@@ -883,6 +895,64 @@ model User {
 enum UserRole {
   ADMIN
   COMERCIAL
+}
+
+// -----------------------------------------
+// COMERCIAL: LIGAÇÕES, FEEDBACKS E COMISSÕES
+// -----------------------------------------
+
+/// Ligação comercial registrada (conta para o bônus "Ligações produtivas" quando atendida).
+model CommercialCall {
+  id          String   @id @default(uuid())
+  sellerId    String?
+  sellerName  String
+  patientId   String?
+  contactName String?
+  phone       String?
+  answered    Boolean  @default(true)
+  outcome     String? // AGENDOU, INTERESSE, SEM_INTERESSE, RETORNAR, NAO_ATENDEU
+  notes       String?  @db.Text
+  calledAt    DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([sellerName, calledAt])
+  @@index([patientId])
+}
+
+/// Feedback interno voluntário de paciente (6 = R$ 50; 12 = R$ 100; 18 = R$ 150).
+model InternalFeedback {
+  id         String   @id @default(uuid())
+  sellerId   String?
+  sellerName String
+  patientId  String
+  content    String   @db.Text
+  rating     Int?
+  approved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([sellerName, createdAt])
+  @@index([patientId])
+}
+
+/// Fechamento mensal de comissões validado pela administração.
+model CommissionClosing {
+  id          String   @id @default(uuid())
+  month       String // YYYY-MM
+  sellerName  String
+  sellerId    String?
+  eligible    Float    @default(0)
+  rate        Float    @default(0)
+  commission  Float    @default(0)
+  bonus       Float    @default(0)
+  total       Float    @default(0)
+  detailsJson Json?
+  status      String   @default("APPROVED")
+  approvedBy  String?
+  approvedAt  DateTime @default(now())
+  notes       String?  @db.Text
+
+  @@unique([month, sellerName])
+  @@index([month])
 }
 
 // -----------------------------------------

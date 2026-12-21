@@ -7,6 +7,8 @@ import { buildContractHtml } from "@/lib/contracts";
 import { generateContractPdf } from "@/lib/contractPdf";
 import { CONTRACTOR_INFO } from "@/lib/contractLegalCore";
 import { TREATMENT_UNITS, guessUnitFromName, unitShort } from "@/lib/treatmentUnits";
+import { useSellers } from "@/hooks/useSellers";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { CLINIC_PROCEDURES } from "@/constants/procedures";
 
 interface Props { open: boolean; onClose: () => void; patient: any; }
@@ -29,6 +31,9 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
   const [amount, setAmount] = useState<number | "">("");
 
   const [discount, setDiscount] = useState<number | "">("");
+  const sellers = useSellers();
+  const currentUser = useCurrentUser();
+  const [sellerId, setSellerId] = useState("");
   
   const [paymentsList, setPaymentsList] = useState<Array<{method: string, amount: number, installments: number}>>([]);
   const [currentMethod, setCurrentMethod] = useState("PIX");
@@ -88,6 +93,7 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
           patientId: patient.id,
           patientName: patient.name,
           items: cart,
+          sellerId: sellerId || currentUser.id || undefined,
           subtotal,
           discount: numDiscount,
           total: finalTotal,
@@ -304,6 +310,12 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
           <div className="w-1/3 bg-white p-8 flex flex-col justify-between border-l border-gray-100 overflow-y-auto">
             <div>
               <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5A1F2B] mb-8 border-b border-gray-100 pb-3">Resumo</h4>
+              <div className="mb-6">
+                <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Vendedor(a)</label>
+                <select value={sellerId || currentUser.id || ""} onChange={(e) => setSellerId(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
+                  {sellers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                </select>
+              </div>
               <div className="flex justify-between items-center mb-4 text-gray-500 text-sm">
                 <span>Subtotal:</span>
                 <span className="font-sans font-semibold text-[#1E1A18] tabular-nums">R$ {subtotal.toFixed(2)}</span>

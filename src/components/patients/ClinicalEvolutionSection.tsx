@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import SignatureCanvas from "react-signature-canvas";
 import {
+  Send,
   Activity,
   Pencil,
   Sparkles,
@@ -21,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { downloadEvolutionPdf } from "@/lib/evolutionPdf";
+import { getWhatsappLink } from "@/lib/whatsapp";
 import { planBalance, sessionConsumption } from "@/lib/evolutionBalance";
 import { TREATMENT_UNITS, formatAmount, unitShort } from "@/lib/treatmentUnits";
 
@@ -281,6 +283,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
   const [editTotal, setEditTotal] = useState("");
 
   const [signingSession, setSigningSession] = useState<EvolutionSession | null>(null);
+  const [sendingLinkId, setSendingLinkId] = useState<string | null>(null);
   const [signatureSaving, setSignatureSaving] = useState(false);
   const signatureRef = useRef<SignatureCanvas>(null);
 
@@ -461,6 +464,28 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       alert("Não foi possível gerar o PDF. Tente novamente.");
     } finally {
       setExportingPlanId(null);
+    }
+  }
+
+  async function sendAcknowledgementLink(session: EvolutionSession) {
+    setSendingLinkId(session.id);
+    try {
+      const res = await fetch(`/api/evolution-sessions/${session.id}/sign-link`, { method: "POST" });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.url) throw new Error(data?.error || "Não foi possível gerar o link.");
+      const first = patient.name.trim().split(/\s+/)[0];
+      const message = `Olá ${first}, tudo bem? Segue o registro do seu atendimento na clínica Dra. Mariana Thomaz Carmona. Pode conferir e dar o seu visto por aqui: ${data.url}`;
+      const link = getWhatsappLink(patient.phone, message);
+      if (link) {
+        window.open(link, "_blank", "noopener,noreferrer");
+      } else {
+        await navigator.clipboard?.writeText(data.url).catch(() => null);
+        alert(`Paciente sem telefone cadastrado. Link copiado:\n${data.url}`);
+      }
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Não foi possível gerar o link.");
+    } finally {
+      setSendingLinkId(null);
     }
   }
 
@@ -827,6 +852,11 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                         ) : (
                           <button type="button" onClick={() => openAcknowledgement(session)} className="flex items-center gap-1.5 rounded-sm border border-[#5A1F2B]/20 px-3 py-2 text-[#5A1F2B] transition-colors hover:bg-[#F7F2EA]">
                             <PenLine size={13} /> Paciente dar ciência / visto
+                          </button>
+                        )}
+                        {!session.signedAt && (
+                          <button type="button" disabled={sendingLinkId === session.id} onClick={() => sendAcknowledgementLink(session)} className="flex items-center gap-1.5 rounded-sm border border-emerald-600/25 px-3 py-2 text-emerald-700 transition-colors hover:bg-emerald-50 disabled:opacity-50">
+                            <Send size={13} /> {sendingLinkId === session.id ? "Gerando link..." : "Visto pelo celular"}
                           </button>
                         )}
                         {contractSignature ? (

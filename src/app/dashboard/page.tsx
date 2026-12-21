@@ -35,7 +35,7 @@ export default function DashboardPage() {
   const [inactivityDays, setInactivityDays] = useState(90);
   const [loading, setLoading] = useState(true);
 
-  async function loadDashboard() {
+  async function loadDashboard(withFinance: boolean) {
     setLoading(true);
     try {
       const now = new Date();
@@ -43,11 +43,12 @@ export default function DashboardPage() {
       const [aRes, pRes, fRes] = await Promise.all([
         fetch(`/api/appointments?dateFrom=${encodeURIComponent(startOfMonth.toISOString())}&limit=500`),
         fetch("/api/patients?includeInactive=true&withLastAppointment=true"),
-        fetch("/api/finance/stats"),
+        // Financeiro só para ADMIN (evita uma chamada que daria 403 para o comercial).
+        withFinance ? fetch("/api/finance/stats") : Promise.resolve(null),
       ]);
       setAppointments(aRes.ok ? await aRes.json() : []);
       setPatients(pRes.ok ? await pRes.json() : []);
-      setFinanceStats(fRes.ok ? await fRes.json() : null);
+      setFinanceStats(fRes && fRes.ok ? await fRes.json() : null);
     } catch (err) {
       console.error("Erro ao carregar dashboard", err);
     } finally {
@@ -56,8 +57,9 @@ export default function DashboardPage() {
   }
 
   useEffect(() => {
-    loadDashboard();
-  }, []);
+    if (currentUser.loading) return;
+    loadDashboard(currentUser.isAdmin);
+  }, [currentUser.loading, currentUser.isAdmin]);
 
   const summary = useMemo(() => {
     const now = new Date();

@@ -128,6 +128,13 @@ function dataAtual() {
   return `${d.getDate().toString().padStart(2, "0")}/${(d.getMonth() + 1).toString().padStart(2, "0")}/${d.getFullYear()}`;
 }
 
+/** Vendedor(a) escolhido(a) no formulário; precisa ser uma conta ativa. Padrão: quem fechou. */
+async function resolveSeller(sellerId: unknown, actor: { id: string; name: string }) {
+  if (typeof sellerId !== "string" || !sellerId || sellerId === actor.id) return { id: actor.id, name: actor.name };
+  const user = await prisma.user.findFirst({ where: { id: sellerId, isActive: true }, select: { id: true, name: true } });
+  return user ? { id: user.id, name: user.name } : { id: actor.id, name: actor.name };
+}
+
 export async function POST(request: NextRequest) {
   const guard = await requireUser();
   if (guard.error) return guard.error;
@@ -260,6 +267,7 @@ export async function POST(request: NextRequest) {
       bodyNotes: body.notes ? String(body.notes) : null,
       goals: body.goals ? String(body.goals) : null,
       actor: guard.actor,
+      seller: await resolveSeller(body?.sellerId, guard.actor),
     });
 
     const contractLink = `${origin}/assinar-contrato/${result.contract.token}`;

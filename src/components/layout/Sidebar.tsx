@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
+  Target,
   BarChart3,
   CalendarDays,
   FileText,
@@ -27,6 +28,7 @@ const fullMenu = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Agenda", href: "/appointments", icon: CalendarDays },
   { label: "CRM Pacientes", href: "/patients", icon: Users },
+  { label: "Comercial", href: "/commercial", icon: Target },
   { label: "Financeiro", href: "/finance", icon: DollarSign, adminOnly: true },
   { label: "Estoque", href: "/inventory", icon: PackageSearch },
   { label: "WhatsApp", href: "/whatsapp", icon: MessageCircle },

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdmin, requireUser } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
+import { getIdleBalances } from "@/services/commercialService";
+import { amountWithUnit } from "@/lib/treatmentUnits";
 
 type NotificationItem = {
   id: string;
@@ -262,6 +264,49 @@ export async function GET(req: NextRequest) {
     success: 2,
     neutral: 1,
   };
+
+  // Comercial: tratamento pago com saldo parado e lembretes de amanhã ainda não enviados.
+  const tomorrowStart = new Date(`${new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(addDays(now, 1))}T00:00:00-03:00`);
+  const [idleBalances, pendingReminders] = await Promise.all([
+    getIdleBalances(60, 8).catch(() => []),
+    prisma.appointment
+      .count({
+        where: {
+          date: { gte: tomorrowStart, lt: addDays(tomorrowStart, 1) },
+          status: { in: ["SCHEDULED", "RETURN", "FIT_IN"] },
+          reminderSentAt: null,
+        },
+      })
+      .catch(() => 0),
+  ]);
+
+  if (pendingReminders > 0) {
+    items.push({
+      id: `reminders-${tomorrowStart.toISOString().slice(0, 10)}`,
+      type: "alert",
+      severity: "warning",
+      title: "Lembretes de amanhã",
+      message: `${pendingReminders} paciente(s) ainda sem lembrete de WhatsApp para amanhã.`,
+      href: "/commercial?tab=lembretes",
+      createdAt: now.toISOString(),
+      dueAt: tomorrowStart.toISOString(),
+      group: "Comercial",
+    });
+  }
+
+  idleBalances.forEach((plan) => {
+    items.push({
+      id: `idle-${plan.planId}-${Math.floor(plan.idleDays / 30)}`,
+      type: "alert",
+      severity: "info",
+      title: "Saldo parado",
+      message: `${plan.patient.name}: restam ${amountWithUnit(plan.remaining, plan.unit)} de ${plan.treatmentName}, sem uso há ${plan.idleDays} dias.`,
+      href: `/patients/${plan.patient.id}`,
+      createdAt: safeDate(plan.lastUse),
+      dueAt: safeDate(plan.lastUse),
+      group: "Comercial",
+    });
+  });
 
   const ordered = items
     .sort((a, b) => {

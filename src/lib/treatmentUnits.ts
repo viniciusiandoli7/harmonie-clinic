@@ -31,3 +31,9 @@ export function guessUnitFromName(name?: string | null): TreatmentUnit {
   if (/\bml\b|bioestimulador|sculptra|radiesse/.test(text)) return "ML";
   return "SESSAO";
 }
+
+/** "1 sessão", "3 sessões", "15 UI", "1 seringa"... */
+export function amountWithUnit(value: number, unit?: string | null) {
+  const def = TREATMENT_UNITS.find((u) => u.value === normalizeTreatmentUnit(unit))!;
+  return `${formatAmount(value)} ${value === 1 ? def.singular : def.short}`;
+}

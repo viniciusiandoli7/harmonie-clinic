@@ -160,6 +160,8 @@ export async function closeSaleRaw(client: PrismaLike, input: {
   bodyNotes?: string | null;
   goals?: string | null;
   actor?: { id: string | null; name: string } | null;
+  // Vendedor(a) responsável pela venda (comissão). Padrão: quem fechou.
+  seller?: { id: string | null; name: string } | null;
 }) {
   const actorId = input.actor?.id ?? null;
   const actorName = input.actor?.name ?? null;
@@ -327,6 +329,11 @@ export async function closeSaleRaw(client: PrismaLike, input: {
   );
 
   // Autoria: vincula a venda, o contrato e o financeiro à conta que fechou a venda.
+  const seller = input.seller?.name ? input.seller : actorName ? { id: actorId, name: actorName } : null;
+  if (seller) {
+    await safeExecute(client, `UPDATE "Sale" SET "sellerId" = $2, "sellerName" = $3 WHERE "id" = $1`, saleId, seller.id, seller.name);
+  }
+
   if (actorName) {
     await safeExecute(client, `UPDATE "Sale" SET "createdById" = $2, "createdByName" = $3 WHERE "id" = $1`, saleId, actorId, actorName);
     await safeExecute(client, `UPDATE "PatientContract" SET "createdById" = $2, "createdByName" = $3 WHERE "id" = $1`, contractId, actorId, actorName);

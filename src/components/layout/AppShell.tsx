@@ -11,6 +11,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/contracts/") ||
     pathname.startsWith("/assinar/") ||
     pathname.startsWith("/assinar-contrato/") ||
+    pathname.startsWith("/visto/") ||
+    pathname.startsWith("/autorizar-imagem/") ||
     pathname.startsWith("/anamnese/");
   const isFullScreenPage = isLoginPage || isPublicSignaturePage;
 

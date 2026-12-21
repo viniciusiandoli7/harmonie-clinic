@@ -15,7 +15,13 @@ type Feedback = {
   createdAt: string;
 };
 
-export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAdmin: boolean }) {
+const dayOf = (value: string | Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date(value));
+
+/**
+ * Feedbacks de pacientes. Com `day`, vira a seção dentro do fechamento do dia: só os
+ * feedbacks daquele dia (e da comercial em `sellerName`, na visão da Dra.), sem cartões em volta.
+ */
+export default function FeedbacksPanel({ month, isAdmin, day, sellerName }: { month: string; isAdmin: boolean; day?: string; sellerName?: string }) {
   const [rows, setRows] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -72,6 +78,77 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
   }
 
   const approvedCount = rows.filter((r) => r.approved).length;
+
+  if (day) {
+    const mine = sellerName ? rows.filter((r) => r.sellerName === sellerName) : rows;
+    const ofDay = mine.filter((r) => dayOf(r.createdAt) === day);
+    const approvedMonth = mine.filter((r) => r.approved).length;
+    // O feedback é registrado com a data de agora: só dá para registrar no fechamento de hoje.
+    const canRegister = !isAdmin && day === dayOf(new Date());
+    return (
+      <div className="space-y-4">
+        {canRegister && (
+          <div className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-[1fr_120px]">
+              <div>
+                <label>Paciente</label>
+                <PatientSelect value={form.patientId} onChange={(id) => setForm((f) => ({ ...f, patientId: id }))} />
+              </div>
+              <div>
+                <label>Nota</label>
+                <select value={form.rating} onChange={(e) => setForm((f) => ({ ...f, rating: e.target.value }))} className={inputClass}>
+                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)}</option>)}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label htmlFor="feedback-content">O que a paciente disse</label>
+              <textarea id="feedback-content" rows={3} value={form.content} onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))} placeholder="Do jeito que ela falou, espontaneamente" className="w-full border px-3 py-2.5 text-[14px] leading-6" />
+            </div>
+            <button type="button" disabled={saving} onClick={save} className="btn-secondary h-11 disabled:opacity-60">
+              <MessageSquareHeart size={15} /> {saving ? "Registrando…" : "Registrar feedback"}
+            </button>
+          </div>
+        )}
+
+        {loading ? (
+          <p className="text-[13px] text-brand-taupe">Carregando…</p>
+        ) : ofDay.length === 0 ? (
+          <p className="text-[13px] text-brand-taupe">Nenhum feedback registrado neste dia.</p>
+        ) : (
+          <ul className="divide-y divide-brand-champagne/60">
+            {ofDay.map((row) => (
+              <li key={row.id} className="flex items-start justify-between gap-3 py-2.5">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-brand-strong">
+                    <a href={`/patients/${row.patientId}`} className="hover:underline">{row.patientName}</a>
+                    {row.rating ? <span className="ml-2 text-brand-warning">{"★".repeat(row.rating)}</span> : null}
+                    <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.approved ? "bg-brand-success/10 text-brand-success" : "bg-brand-warning/10 text-brand-warning"}`}>
+                      {row.approved ? "Aprovado" : "Aguardando aprovação"}
+                    </span>
+                  </p>
+                  <p className="mt-1 whitespace-pre-line text-[13px] text-brand-text">{row.content}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  {isAdmin && (
+                    <button type="button" onClick={() => approve(row, !row.approved)} className={buttonGhost}>
+                      <CheckCircle2 size={13} /> {row.approved ? "Desaprovar" : "Aprovar"}
+                    </button>
+                  )}
+                  <button type="button" onClick={() => remove(row)} className="text-brand-ruby/60 hover:text-brand-ruby" aria-label="Excluir feedback">
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-[12px] text-brand-taupe">
+          {approvedMonth} {approvedMonth === 1 ? "aprovado" : "aprovados"} no mês. A cada 6 aprovados, R$ 50 de bônus.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -394,7 +394,7 @@ export default function AgendaPage() {
           </button>
         </div>
 
-        <div className={`mt-4 flex-1 space-y-5 lg:mt-0 lg:block ${formOpen ? "block" : "hidden"}`}>
+        <div className={`mt-4 flex-1 space-y-5 lg:mt-0 lg:block ${formOpen ?"block":"hidden"}`}>
           <div className="space-y-1 relative">
             <label>Paciente</label>
             <input
@@ -412,9 +412,9 @@ export default function AgendaPage() {
               className="h-11 w-full border px-3 text-[14px]"
             />
             {showPatientDropdown && (
-              <div className="absolute left-0 right-0 top-full z-[80] mt-2 max-h-64 overflow-y-auto rounded-md border border-[#E8DCCB] bg-brand-surface shadow-[0_18px_45px_rgba(100,28,44,.14)]">
+              <div className="absolute left-0 right-0 top-full z-[80] mt-2 max-h-64 overflow-y-auto rounded-md border border-brand-champagne/70 bg-brand-surface shadow-[0_18px_45px_rgba(100,28,44,.14)]">
                 {filteredPatientsForSchedule.length === 0 ? (
-                  <div className="px-4 py-3 text-[11px] text-[#594438]/60">Nenhum paciente encontrado.</div>
+                  <div className="px-4 py-3 text-[11px] text-brand-text/60">Nenhum paciente encontrado.</div>
                 ) : (
                   filteredPatientsForSchedule.map((patient) => (
                     <button
@@ -425,10 +425,10 @@ export default function AgendaPage() {
                         setFormData({ ...formData, patientId: patient.id });
                         setShowPatientDropdown(false);
                       }}
-                      className="block w-full border-b border-[#F4EEE6] px-4 py-3 text-left text-[14px] text-brand-strong hover:bg-brand-background"
+                      className="block w-full border-b border-brand-background px-4 py-3 text-left text-[14px] text-brand-strong hover:bg-brand-background"
                     >
                       {patient.name}
-                      {patient.phone && <span className="ml-2 font-normal text-[#594438]/55">{patient.phone}</span>}
+                      {patient.phone && <span className="ml-2 font-normal text-brand-text/55">{patient.phone}</span>}
                     </button>
                   ))
                 )}
@@ -441,7 +441,7 @@ export default function AgendaPage() {
                   setSearchPatient("");
                   setFormData({ ...formData, patientId: "" });
                 }}
-                className="micro-label mt-2 text-[#641C2C]/70"
+                className="micro-label mt-2 text-brand-primary/70"
               >
                 Limpar paciente
               </button>
@@ -467,9 +467,9 @@ export default function AgendaPage() {
             
             <div className="flex flex-wrap gap-1.5 mt-2">
               {formData.procedures.map(proc => (
-                <span key={proc} className="inline-flex items-center gap-1.5 bg-[#F5EFE6] border border-[#E8DCCB] text-brand-primary text-[12px] px-2 py-1 rounded">
+                <span key={proc} className="inline-flex items-center gap-1.5 bg-brand-background border border-brand-champagne/70 text-brand-primary text-[12px] px-2 py-1 rounded">
                   {proc}
-                  <button type="button" onClick={() => setFormData({...formData, procedures: formData.procedures.filter(p => p !== proc)})} className="hover:text-red-500 transition-colors">
+                  <button type="button" onClick={() => setFormData({...formData, procedures: formData.procedures.filter(p => p !== proc)})} className="hover:text-brand-ruby transition-colors">
                     <X size={10} strokeWidth={3} />
                   </button>
                 </span>
@@ -493,7 +493,7 @@ export default function AgendaPage() {
                    setView("DIA");
                  }
                }} 
-               className="w-full py-1.5 border-b border-[#E8DCCB] bg-transparent outline-none focus:border-[#641C2C] transition-colors" 
+               className="w-full py-1.5 border-b border-brand-champagne/70 bg-transparent outline-none focus:border-brand-primary transition-colors" 
              />
           </div>
 
@@ -504,7 +504,7 @@ export default function AgendaPage() {
                 value={formData.time}
                 onChange={e => setFormData(prev => ({ ...prev, time: e.target.value }))}
                 aria-label="Horário do agendamento"
-                className="w-full py-1.5 border-b border-[#E8DCCB] bg-transparent outline-none focus:border-[#641C2C] transition-colors cursor-pointer"
+                className="w-full py-1.5 border-b border-brand-champagne/70 bg-transparent outline-none focus:border-brand-primary transition-colors cursor-pointer"
               >
                 {HOURS.map(hour => (
                   <option key={hour} value={hour}>{hour}</option>
@@ -516,7 +516,7 @@ export default function AgendaPage() {
               <select 
                 value={formData.room} 
                 onChange={e => setFormData({...formData, room: e.target.value as any})} 
-                className="w-full py-1.5 border-b border-[#E8DCCB] bg-transparent outline-none focus:border-[#641C2C] transition-colors"
+                className="w-full py-1.5 border-b border-brand-champagne/70 bg-transparent outline-none focus:border-brand-primary transition-colors"
               >
                 <option value="SALA A">SALA A</option>
                 <option value="SALA B">SALA B</option>
@@ -532,7 +532,7 @@ export default function AgendaPage() {
                   key={minutes}
                   type="button"
                   onClick={() => { setDurationTouched(true); setFormData(prev => ({ ...prev, durationMinutes: minutes })); }}
-                  className={`py-1.5 text-[10px] font-bold border rounded-sm transition-colors ${formData.durationMinutes === minutes ? "bg-[#641C2C] text-white border-[#641C2C]" : "border-[#E8DCCB] text-[#594438] hover:border-[#641C2C]"}`}
+                  className={`py-1.5 text-[11px] font-semibold border rounded-sm transition-colors ${formData.durationMinutes === minutes ?"bg-brand-primary text-white border-brand-primary":"border-brand-champagne/70 text-brand-text hover:border-brand-primary"}`}
                 >
                   {minutes < 60 ? `${minutes}min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60) : ""}`}
                 </button>
@@ -541,12 +541,12 @@ export default function AgendaPage() {
           </div>
 
           {availability && (
-            <div className={`rounded-sm border px-3 py-2 text-[10px] leading-relaxed ${availability.conflict || availability.blocked ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
+            <div className={`rounded-sm border px-3 py-2 text-[11px] leading-relaxed ${availability.conflict || availability.blocked ?"border-brand-ruby/20 bg-brand-ruby/5 text-brand-ruby":"border-brand-success/25 bg-brand-success/10 text-brand-success"}`}>
               {availability.conflict ? (
                 <>
                   <strong>{formData.room} ocupada</strong> das {availability.conflict.timeRange} por {availability.conflict.patientName}.
                   {availability.otherRoomFree && (
-                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, room: availability.otherRoom as "SALA A" | "SALA B" }))} className="mt-1 block font-bold underline">
+                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, room: availability.otherRoom as "SALA A" | "SALA B" }))} className="mt-1 block font-semibold underline">
                       Usar {availability.otherRoom} (livre)
                     </button>
                   )}
@@ -574,7 +574,7 @@ export default function AgendaPage() {
           >
             <CalendarOff size={14} /> Bloquear horário / diária
           </button>
-          <p className="mt-2 text-[9px] leading-relaxed text-[#A18C7C]">
+          <p className="mt-2 text-[11px] leading-relaxed text-brand-taupe">
             Use para marcar dias em outras clínicas, compromissos ou períodos indisponíveis.
           </p>
         </div>
@@ -584,7 +584,7 @@ export default function AgendaPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="z-20 flex flex-col gap-3 border-b border-brand-champagne bg-brand-background px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
-            <h1 className="font-serif text-[26px] leading-tight text-brand-strong first-letter:uppercase sm:text-[30px]">
+            <h1 className="font-serif text-[28px] leading-tight text-brand-strong sm:text-[32px]">
               {currentDate.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </h1>
           </div>
@@ -595,7 +595,7 @@ export default function AgendaPage() {
                 <button 
                   key={t} 
                   onClick={() => setView(t)} 
-                  className={`rounded-[3px] px-4 py-1.5 text-[12px] transition-colors ${view === t ? "bg-brand-surface font-medium text-brand-primary" : "text-brand-text hover:text-brand-strong"}`}
+                  className={`rounded-[3px] px-4 py-1.5 text-[12px] transition-colors ${view === t ?"bg-brand-surface font-medium text-brand-primary":"text-brand-text hover:text-brand-strong"}`}
                 >
                   {t === "DIA" ? "Dia" : t === "SEMANA" ? "Semana" : "Mês"}
                 </button>
@@ -616,14 +616,14 @@ export default function AgendaPage() {
             {/* --- VISUALIZAÇÃO DIA --- */}
             {view === "DIA" && (
               <>
-                <div className="flex bg-brand-surface border-b border-[#E8DCCB] ml-16 sticky top-0 z-30">
-                  <div className="flex-1 py-3 text-center border-r border-[#E8DCCB] bg-[#F8F3EC]"><span className="text-[12px] font-medium text-brand-primary">Sala A <span className="font-normal text-brand-taupe">avançada</span></span></div>
-                  <div className="flex-1 py-3 text-center bg-[#F8F3EC]"><span className="text-[12px] font-medium text-brand-primary">Sala B <span className="font-normal text-brand-taupe">básica</span></span></div>
+                <div className="flex bg-brand-surface border-b border-brand-champagne/70 ml-16 sticky top-0 z-30">
+                  <div className="flex-1 py-3 text-center border-r border-brand-champagne/70 bg-brand-surface"><span className="text-[12px] font-medium text-brand-primary">Sala A <span className="font-normal text-brand-taupe">avançada</span></span></div>
+                  <div className="flex-1 py-3 text-center bg-brand-surface"><span className="text-[12px] font-medium text-brand-primary">Sala B <span className="font-normal text-brand-taupe">básica</span></span></div>
                 </div>
                 <div className="divide-y divide-brand-champagne/40">
                   {HOURS.map(hour => (
                     <div key={hour} className="flex group/row" style={{ height: ROW_DAY_PX }}>
-                      <div className="w-16 py-4 border-r border-[#E8DCCB] flex justify-center items-start bg-[#F5EFE6] font-sans text-[11px] text-[#A18C7C] font-medium">{hour}</div>
+                      <div className="w-16 py-4 border-r border-brand-champagne/70 flex justify-center items-start bg-brand-background font-sans text-[11px] text-brand-taupe font-medium">{hour}</div>
                       <div className="flex-1 border-r border-brand-champagne/40 relative p-1 transition-colors hover:bg-brand-surface-muted/50 cursor-pointer" onClick={() => prefillSlot(currentDate, hour, "SALA A")} title={`Agendar ${hour} na Sala A`} onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(currentDate), hour, "SALA A")}>
                         {getBlockedTimeForSlot(currentDate, hour) && (
                           <BlockedSlotCard
@@ -655,10 +655,10 @@ export default function AgendaPage() {
             {/* --- VISUALIZAÇÃO SEMANA --- */}
             {view === "SEMANA" && (
               <div className="min-w-[760px]">
-                <div className="grid grid-cols-8 border-b border-[#E8DCCB] bg-[#F8F3EC] sticky top-0 z-30">
-                  <div className="w-16 border-r border-[#E8DCCB]"></div>
+                <div className="grid grid-cols-8 border-b border-brand-champagne/70 bg-brand-surface sticky top-0 z-30">
+                  <div className="w-16 border-r border-brand-champagne/70"></div>
                   {currentWeekDays.map(day => (
-                    <div key={day.toString()} className="flex-1 py-3 text-center border-r border-[#E8DCCB] last:border-0">
+                    <div key={day.toString()} className="flex-1 py-3 text-center border-r border-brand-champagne/70 last:border-0">
                       <span className="text-[12px] text-brand-text">{DIAS_SEMANA_NOMES[day.getDay()]} <span className="font-serif text-[16px] text-brand-primary">{day.getDate()}</span></span>
                     </div>
                   ))}
@@ -666,7 +666,7 @@ export default function AgendaPage() {
                 <div className="divide-y divide-brand-champagne/40">
                   {HOURS.map(hour => (
                     <div key={hour} className="flex" style={{ height: ROW_WEEK_PX }}>
-                      <div className="w-16 flex justify-center items-center border-r border-[#E8DCCB] bg-[#F5EFE6] font-sans text-[10px] text-[#A18C7C] font-medium">{hour}</div>
+                      <div className="w-16 flex justify-center items-center border-r border-brand-champagne/70 bg-brand-background font-sans text-[11px] text-brand-taupe font-medium">{hour}</div>
                       {currentWeekDays.map(day => (
                         <div key={day.toString()} className="flex-1 border-r border-brand-champagne/40 last:border-0 relative p-0.5 transition-colors hover:bg-brand-surface-muted/50 cursor-pointer" onClick={() => prefillSlot(day, hour)} onDragOver={e => e.preventDefault()} onDrop={e => handleDrop(e, formatDate(day), hour)}>
                           {getBlockedTimeForSlot(day, hour) && (
@@ -691,12 +691,12 @@ export default function AgendaPage() {
             {view === "MES" && (
               <div className="grid min-w-[560px] grid-cols-7 border-collapse">
                 {DIAS_SEMANA_NOMES.map(dia => (
-                  <div key={dia} className="py-3 text-center border-b border-r border-[#E8DCCB] bg-[#F8F3EC] text-[9px] font-bold tracking-widest text-[#641C2C]">{dia}</div>
+                  <div key={dia} className="py-3 text-center border-b border-r border-brand-champagne/70 bg-brand-surface text-[11px] font-semibold text-brand-primary">{dia}</div>
                 ))}
                 {getDaysInMonth(currentDate).map((day, i) => (
                   <div 
                     key={i} 
-                    className={`min-h-27.5 p-2 border-b border-r border-[#EFE6DA] transition-colors relative group/day ${day ? 'cursor-pointer hover:bg-[#F5EFE6]' : ''}`}
+                    className={`min-h-27.5 p-2 border-b border-r border-brand-surface-muted transition-colors relative group/day ${day ? 'cursor-pointer hover:bg-brand-background' : ''}`}
                     onDragOver={e => e.preventDefault()} 
                     onDrop={e => day && handleDrop(e, formatDate(day))}
                     onClick={() => {
@@ -709,7 +709,7 @@ export default function AgendaPage() {
                   >
                     {day && (
                       <>
-                        <span className={`text-[13px] font-sans font-bold w-6 h-6 flex items-center justify-center rounded-full transition-colors ${day.toDateString() === new Date().toDateString() ? 'bg-[#641C2C] text-white' : 'text-[#211C1A] group-hover/day:bg-brand-champagne/50'}`}>
+                        <span className={`text-[13px] font-sans font-semibold w-6 h-6 flex items-center justify-center rounded-full transition-colors ${day.toDateString() === new Date().toDateString() ? 'bg-brand-primary text-white' : 'text-brand-strong group-hover/day:bg-brand-champagne/50'}`}>
                           {day.getDate()}
                         </span>
                         <div className="mt-1 space-y-1">
@@ -718,7 +718,7 @@ export default function AgendaPage() {
                               key={`block-${block.id}`}
                               type="button"
                               onClick={(e) => { e.stopPropagation(); setEditingBlockedTime(block); }}
-                              className="micro-label w-full bg-[#F4E8E8] border border-[#DCC2C7] text-[#641C2C] p-1.5 text-left truncate shadow-sm border-l-2 border-l-[#641C2C] hover:bg-[#ECDCDD] transition-colors flex items-center gap-1"
+                              className="micro-label w-full bg-brand-ruby/5 border border-brand-ruby/20 text-brand-primary p-1.5 text-left truncate shadow-sm border-l-2 border-l-[#641C2C] hover:bg-brand-ruby/10 transition-colors flex items-center gap-1"
                             >
                               <CalendarOff size={9} className="shrink-0" />
                               <span className="truncate">{formatBlockedTimeLabel(block)}</span>
@@ -730,9 +730,9 @@ export default function AgendaPage() {
                               draggable 
                               onDragStart={e => { e.stopPropagation(); onDragStart(e, app.id); }} 
                               onClick={(e) => { e.stopPropagation(); setEditingAppointment(app); }} 
-                              className="micro-label bg-brand-surface border border-[#E8DCCB] text-[#211C1A] p-1.5 truncate cursor-move shadow-sm border-l-2 border-l-[#641C2C] hover:bg-[#F5EFE6] transition-colors"
+                              className="micro-label bg-brand-surface border border-brand-champagne/70 text-brand-strong p-1.5 truncate cursor-move shadow-sm border-l-2 border-l-[#641C2C] hover:bg-brand-background transition-colors"
                             >
-                              <span className="text-[#641C2C] mr-1">{app.localTime}</span> 
+                              <span className="text-brand-primary mr-1">{app.localTime}</span> 
                               {app.patientName.split(' ')[0]}
                             </div>
                           ))}
@@ -784,12 +784,12 @@ function BlockedSlotCard({ block, compact, onClick }: { block: BlockedTime; comp
     <button
       type="button"
       onClick={(e) => { e.stopPropagation(); onClick(); }}
-      className="absolute inset-x-1 top-0.5 bottom-0.5 z-10 border border-[#DCC2C7] border-l-4 border-l-[#641C2C] bg-[#F4E8E8]/95 px-2 text-left shadow-sm transition hover:bg-[#ECDCDD]"
+      className="absolute inset-x-1 top-0.5 bottom-0.5 z-10 border border-brand-ruby/20 border-l-4 border-l-[#641C2C] bg-brand-ruby/5/95 px-2 text-left shadow-sm transition hover:bg-brand-ruby/10"
       title={formatBlockedTimeLabel(block)}
     >
-      <div className="flex items-center gap-1 text-[#641C2C]">
+      <div className="flex items-center gap-1 text-brand-primary">
         <CalendarOff size={compact ? 10 : 11} className="shrink-0" />
-        <span className={`${compact ? "text-[7px]" : "text-[8px]"} font-extrabold uppercase tracking-wide truncate`}>
+        <span className={`${compact ?"text-[11px]":"text-[11px]"} font-semibold truncate`}>
           {block.reason?.trim() || "Bloqueado"}
         </span>
       </div>
@@ -817,14 +817,14 @@ function AppointmentCard({ app, onDragStart, compact, onClick, rowPx }: any) {
       onDragStart={e => { e.stopPropagation(); onDragStart(e, app.id); }} 
       onClick={e => { e.stopPropagation(); onClick(); }}
       style={{ top, height }}
-      className={`absolute inset-x-1 bg-brand-surface border border-[#E8DCCB] p-2 flex flex-col justify-start shadow-sm cursor-move border-l-4 border-l-[#641C2C] ${STATUS_STYLE[app.status] || ""} z-20 transition-all hover:shadow-md hover:border-[#641C2C] group/card rounded-sm overflow-hidden`}
+      className={`absolute inset-x-1 bg-brand-surface border border-brand-champagne/70 p-2 flex flex-col justify-start shadow-sm cursor-move border-l-4 border-l-[#641C2C] ${STATUS_STYLE[app.status] ||""} z-20 transition-all hover:shadow-md hover:border-brand-primary group/card rounded-sm overflow-hidden`}
       title={`${app.patientName} • ${app.timeRange}${app.procedureName ? ` • ${app.procedureName}` : ""}${app.createdByName ? ` • agendado por ${app.createdByName}` : ""}`}
     >
-      <p className="micro-label text-[#211C1A] font-extrabold truncate">{app.patientName}</p>
-      <p className="text-[#641C2C] text-[8px] font-bold mt-0.5">{app.timeRange}</p>
-      {!compact && <p className="micro-label text-[#A18C7C] truncate mt-0.5 leading-tight">{app.procedureName}</p>}
+      <p className="micro-label text-brand-strong font-semibold truncate">{app.patientName}</p>
+      <p className="text-brand-primary text-[11px] font-semibold mt-0.5">{app.timeRange}</p>
+      {!compact && <p className="micro-label text-brand-taupe truncate mt-0.5 leading-tight">{app.procedureName}</p>}
       {!compact && app.slots > 1 && app.createdByName && (
-        <p className="text-[#A18C7C] text-[7px] font-semibold truncate mt-auto">por {app.createdByName}</p>
+        <p className="text-brand-taupe text-[11px] font-semibold truncate mt-auto">por {app.createdByName}</p>
       )}
     </div>
   );

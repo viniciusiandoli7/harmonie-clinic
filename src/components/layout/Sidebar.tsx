@@ -38,13 +38,13 @@ const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
       { label: "Pacientes", href: "/patients", icon: Users },
       { label: "Comercial", href: "/commercial", icon: Target },
       { label: "WhatsApp", href: "/whatsapp", icon: MessageCircle },
-      { label: "Estoque", href: "/inventory", icon: PackageSearch },
     ],
   },
   {
     title: "Gestão",
     items: [
       { label: "Financeiro", href: "/finance", icon: DollarSign, adminOnly: true },
+      { label: "Estoque", href: "/inventory", icon: PackageSearch, adminOnly: true },
       { label: "Relatórios", href: "/reports/monthly", icon: FileText, adminOnly: true },
       { label: "Executivo", href: "/executive", icon: BarChart3, adminOnly: true },
       { label: "Equipe", href: "/settings/users", icon: UserCog, adminOnly: true },
@@ -95,17 +95,16 @@ export default function Sidebar() {
     <>
       <aside
         className={`sticky top-0 hidden h-screen flex-col border-r border-brand-champagne/70 bg-brand-surface text-brand-text transition-[width] duration-300 lg:flex ${
-          collapsed ? "w-[84px]" : "w-[264px]"
-        }`}
+ collapsed ?"w-[84px]":"w-[264px]"
+ }`}
         aria-label="Navegação principal"
       >
-        <div className={`flex items-center pt-6 ${collapsed ? "flex-col gap-4 px-3" : "justify-between gap-1 pl-4 pr-2"}`}>
+        <div className={`flex items-center pt-6 ${collapsed ?"flex-col gap-4 px-3":"justify-between gap-1 pl-4 pr-2"}`}>
           <Link href="/dashboard" aria-label="Ir para o início" className="flex min-w-0 items-center gap-3">
             <img src={brand.symbol} alt="" className="h-11 w-auto shrink-0 object-contain" />
             {!collapsed && (
               <span className="min-w-0">
-                <span className="block whitespace-nowrap font-serif text-[18px] leading-none text-brand-primary">Mariana Carmona</span>
-                <span className="mt-1.5 block whitespace-nowrap font-serif text-[12px] italic text-brand-taupe">Naturalidade como essência</span>
+                <span className="block whitespace-nowrap font-serif text-[19px] leading-none text-brand-primary">Mariana Carmona</span>
               </span>
             )}
           </Link>
@@ -120,13 +119,13 @@ export default function Sidebar() {
           </button>
         </div>
 
-        <span className={`mt-7 block h-px bg-brand-champagne/70 ${collapsed ? "mx-5" : "mx-6"}`} />
+        <span className={`mt-7 block h-px bg-brand-champagne/70 ${collapsed ?"mx-5":"mx-6"}`} />
 
         <nav className="mt-4 flex-1 overflow-y-auto px-3 pb-4">
           {groups.map((group) => (
             <div key={group.title} className="mt-4 first:mt-2">
               {!collapsed && (
-                <p className="mb-1.5 px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-brand-taupe">{group.title}</p>
+                <p className="mb-1.5 px-3 text-[11px] font-medium text-brand-taupe">{group.title}</p>
               )}
               <ul className="space-y-0.5">
                 {group.items.map((item) => {
@@ -139,10 +138,10 @@ export default function Sidebar() {
                         title={collapsed ? item.label : undefined}
                         aria-current={active ? "page" : undefined}
                         className={`relative flex items-center gap-3 rounded px-3 py-2.5 text-[13px] transition-colors ${
-                          active
-                            ? "bg-brand-primary/[0.07] font-medium text-brand-primary"
-                            : "text-brand-text hover:bg-brand-primary/[0.04] hover:text-brand-primary"
-                        } ${collapsed ? "justify-center" : ""}`}
+ active
+ ?"bg-brand-primary/[0.07] font-medium text-brand-primary"
+ :"text-brand-text hover:bg-brand-primary/[0.04] hover:text-brand-primary"
+ } ${collapsed ?"justify-center":""}`}
                       >
                         {active && <span className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-brand-primary" />}
                         <Icon size={17} strokeWidth={1.6} className={active ? "text-brand-primary" : "text-brand-taupe"} />
@@ -156,8 +155,8 @@ export default function Sidebar() {
           ))}
         </nav>
 
-        <div className={`border-t border-brand-champagne/70 py-5 ${collapsed ? "px-3" : "px-5"}`}>
-          <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
+        <div className={`border-t border-brand-champagne/70 py-5 ${collapsed ?"px-3":"px-5"}`}>
+          <div className={`flex items-center gap-3 ${collapsed ?"justify-center":""}`}>
             {currentUser.isAdmin ? (
               <img src={brand.profilePhoto} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
             ) : (
@@ -172,7 +171,7 @@ export default function Sidebar() {
               </div>
             )}
           </div>
-          <div className={`mt-4 flex gap-2 ${collapsed ? "flex-col items-center" : ""}`}>
+          <div className={`mt-4 flex gap-2 ${collapsed ?"flex-col items-center":""}`}>
             {!collapsed && (
               <Link href="/activity?senha=1" className="flex-1 rounded border border-brand-champagne/80 px-3 py-2 text-center text-[12px] text-brand-text transition-colors hover:border-brand-primary/40 hover:text-brand-primary">
                 Trocar senha
@@ -211,7 +210,7 @@ export default function Sidebar() {
           <button type="button" className="absolute inset-0 bg-brand-strong/30" onClick={() => setMoreOpen(false)} aria-label="Fechar menu" />
           <div className="absolute inset-x-0 bottom-0 rounded-t-xl border-t border-brand-champagne bg-brand-surface px-4 pb-8 pt-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-serif text-[22px] text-brand-strong">Mais</p>
+              <p className="font-serif text-[24px] text-brand-strong">Mais</p>
               <button type="button" onClick={() => setMoreOpen(false)} className="rounded p-2 text-brand-taupe" aria-label="Fechar">
                 <CloseIcon size={18} />
               </button>
@@ -226,7 +225,7 @@ export default function Sidebar() {
                     href={item.href}
                     onClick={() => setMoreOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex flex-col items-center gap-1.5 rounded-md border px-2 py-3 text-[12px] ${active ? "border-brand-primary/40 text-brand-primary" : "border-brand-champagne/70 text-brand-text"}`}
+                    className={`flex flex-col items-center gap-1.5 rounded-md border px-2 py-3 text-[12px] ${active ?"border-brand-primary/40 text-brand-primary":"border-brand-champagne/70 text-brand-text"}`}
                   >
                     <Icon size={19} strokeWidth={1.6} />
                     {item.label}
@@ -250,10 +249,10 @@ export default function Sidebar() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-w-0 flex-col items-center gap-1 rounded py-1.5 text-[10px] transition-colors ${active ? "text-brand-primary" : "text-brand-taupe"}`}
+              className={`flex min-w-0 flex-col items-center gap-1 rounded py-1.5 text-[11px] transition-colors ${active ?"text-brand-primary":"text-brand-taupe"}`}
             >
               <Icon size={19} strokeWidth={1.6} />
-              <span className={`truncate ${active ? "font-medium" : ""}`}>{item.label}</span>
+              <span className={`truncate ${active ?"font-medium":""}`}>{item.label}</span>
             </Link>
           );
         })}
@@ -261,7 +260,7 @@ export default function Sidebar() {
           type="button"
           onClick={() => setMoreOpen(true)}
           aria-expanded={moreOpen}
-          className={`flex min-w-0 flex-col items-center gap-1 rounded py-1.5 text-[10px] transition-colors ${moreActive ? "text-brand-primary" : "text-brand-taupe"}`}
+          className={`flex min-w-0 flex-col items-center gap-1 rounded py-1.5 text-[11px] transition-colors ${moreActive ?"text-brand-primary":"text-brand-taupe"}`}
         >
           <MoreHorizontal size={19} strokeWidth={1.6} />
           <span className={moreActive ? "font-medium" : ""}>Mais</span>

@@ -89,13 +89,13 @@ export default function EditPatientPage({ params }: PageProps) {
   }, [patient]);
 
   return (
-    <div className="min-h-screen bg-[#F8F3EC] px-4 py-4 md:px-8 xl:px-12 xl:py-8">
+    <div className="min-h-screen bg-brand-surface px-4 py-4 md:px-8 xl:px-12 xl:py-8">
       <header className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
         <div>
-          <p className="micro-label text-[#641C2C] mb-1">
+          <p className="micro-label text-brand-primary mb-1">
             Mariana Thomaz Carmona
           </p>
-          <h1 className="text-[32px] leading-none text-[#211C1A] xl:text-[38px] tracking-[0.18em] font-serif font-bold">
+          <h1 className="text-[32px] leading-none text-brand-strong xl:text-[38px] font-serif font-semibold">
             Editar paciente
           </h1>
         </div>
@@ -112,7 +112,7 @@ export default function EditPatientPage({ params }: PageProps) {
       </div>
 
       <div className="mt-6 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-        <p className="text-[12px] text-[#641C2C]">Atualize os dados cadastrais e observações do paciente.</p>
+        <p className="text-[12px] text-brand-primary">Atualize os dados cadastrais e observações do paciente.</p>
         <div className="flex flex-wrap gap-2">
           {whatsappLink && (
             <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn-primary h-9">
@@ -128,26 +128,26 @@ export default function EditPatientPage({ params }: PageProps) {
       </div>
 
       {patient && (
-        <div className="mt-6 border border-[#641C2C] bg-brand-surface p-5 rounded-xl shadow-md grid gap-3 text-[12px] md:grid-cols-3 font-sans">
+        <div className="mt-6 border border-brand-primary bg-brand-surface p-5 rounded-xl shadow-md grid gap-3 text-[12px] md:grid-cols-3 font-sans">
           <div>
-            <div className="micro-label text-[#641C2C]">Nome</div>
-            <div className="mt-1 font-semibold text-[#211C1A]">{patient.name}</div>
+            <div className="micro-label text-brand-primary">Nome</div>
+            <div className="mt-1 font-semibold text-brand-strong">{patient.name}</div>
           </div>
           <div>
-            <div className="micro-label text-[#641C2C]">E-mail</div>
-            <div className="mt-1 text-[#211C1A]">{patient.email || "—"}</div>
+            <div className="micro-label text-brand-primary">E-mail</div>
+            <div className="mt-1 text-brand-strong">{patient.email || "—"}</div>
           </div>
           <div>
-            <div className="micro-label text-[#641C2C]">Telefone</div>
-            <div className="mt-1 text-[#211C1A]">{patient.phone || "—"}</div>
+            <div className="micro-label text-brand-primary">Telefone</div>
+            <div className="mt-1 text-brand-strong">{patient.phone || "—"}</div>
           </div>
         </div>
       )}
 
       {loading ? (
-        <div className="mt-6 text-[12px] text-[#641C2C]">Carregando paciente...</div>
+        <div className="mt-6 text-[12px] text-brand-primary">Carregando paciente...</div>
       ) : error ? (
-        <div className="mt-6 border border-red-300 bg-red-50 px-4 py-3 text-[12px] text-red-700 rounded-xl">{error}</div>
+        <div className="mt-6 border border-brand-ruby/60 bg-brand-ruby/5 px-4 py-3 text-[12px] text-brand-ruby rounded-xl">{error}</div>
       ) : patient && (
         <div className="mt-6">
           <PatientForm

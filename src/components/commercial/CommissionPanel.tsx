@@ -41,12 +41,12 @@ function GoalBar({ value, goals }: { value: number; goals: Goal[] }) {
   const max = goals[goals.length - 1]?.value || 1;
   return (
     <div>
-      <div className="relative h-2.5 overflow-hidden rounded-full bg-[#F1EBE2]">
+      <div className="relative h-2.5 overflow-hidden rounded-full bg-brand-surface-muted">
         <div className="h-full rounded-full bg-brand-primary transition-all" style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
       </div>
-      <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-semibold text-brand-text/80">
+      <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] font-semibold text-brand-text/80">
         {goals.map((g) => (
-          <span key={g.key} className={value >= g.value ? "text-emerald-700" : ""}>
+          <span key={g.key} className={value >= g.value ? "text-brand-success" : ""}>
             {value >= g.value ? "✓ " : ""}
             {g.label}: {brl(g.value)}
           </span>
@@ -58,7 +58,7 @@ function GoalBar({ value, goals }: { value: number; goals: Goal[] }) {
 
 function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: Seller; goals: Goal[]; adjustment?: { amount: string; notes: string }; onAdjust?: (v: { amount: string; notes: string }) => void; isAdmin: boolean }) {
   return (
-    <div className="rounded-md border border-brand-champagne/70 bg-[#FDFBF8] p-5">
+    <div className="rounded-md border border-brand-champagne/70 bg-brand-surface p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="micro-label text-brand-primary/70">Vendedora</p>
@@ -66,7 +66,7 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
         </div>
         <div className="text-right">
           <p className="micro-label text-brand-text/80">Total estimado</p>
-          <p className="font-serif text-3xl text-brand-primary">{brl(seller.total)}</p>
+          <p className="font-semibold tabular-nums text-[24px] text-brand-primary">{brl(seller.total)}</p>
         </div>
       </div>
 
@@ -112,10 +112,10 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
       {seller.bonuses.length > 0 && (
         <ul className="mt-4 space-y-1.5">
           {seller.bonuses.map((b, i) => (
-            <li key={`${b.key}-${i}`} className="flex items-center justify-between gap-3 rounded-sm bg-emerald-50/70 px-3 py-2 text-[12px] text-emerald-800">
+            <li key={`${b.key}-${i}`} className="flex items-center justify-between gap-3 rounded-sm bg-brand-success/10/70 px-3 py-2 text-[12px] text-brand-success">
               <span className="flex items-center gap-2">
                 <Trophy size={13} /> {b.label}
-                {b.note ? <em className="text-emerald-700/70">({b.note})</em> : null}
+                {b.note ? <em className="text-brand-success/70">({b.note})</em> : null}
               </span>
               <strong className="tabular-nums">{brl(b.value)}</strong>
             </li>
@@ -212,12 +212,12 @@ export default function CommissionPanel({ month }: { month: string }) {
           <GoalBar value={data.collective || 0} goals={data.goals.collective} />
         ) : (
           <div>
-            <div className="relative h-2.5 overflow-hidden rounded-full bg-[#F1EBE2]">
+            <div className="relative h-2.5 overflow-hidden rounded-full bg-brand-surface-muted">
               <div className="h-full rounded-full bg-brand-primary" style={{ width: `${data.collectivePct || 0}%` }} />
             </div>
-            <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-semibold text-brand-text/80">
+            <div className="mt-2 flex flex-wrap justify-between gap-2 text-[11px] font-semibold text-brand-text/80">
               {data.goals.collective.map((g) => (
-                <span key={g.key} className={g.reached ? "text-emerald-700" : ""}>
+                <span key={g.key} className={g.reached ? "text-brand-success" : ""}>
                   {g.reached ? "✓ " : ""}
                   {g.label}
                 </span>
@@ -229,7 +229,7 @@ export default function CommissionPanel({ month }: { month: string }) {
       </Panel>
 
       {closed && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-5 py-4 text-[13px] text-emerald-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brand-success/25 bg-brand-success/10 px-5 py-4 text-[13px] text-brand-success">
           <span className="flex items-center gap-2">
             <Lock size={15} /> Mês validado por {data.closings[0].approvedBy || "administração"} em {new Date(data.closings[0].approvedAt).toLocaleDateString("pt-BR")}:{" "}
             {data.closings.map((c) => `${c.sellerName} ${brl(c.total)}`).join(" • ")}

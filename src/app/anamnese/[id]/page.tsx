@@ -52,12 +52,12 @@ function Field({ label, name, value, onChange, placeholder = "" }: {
 }) {
   return (
     <label className="block">
-      <span className="micro-label block text-[#641C2C]">{label}</span>
+      <span className="micro-label block text-brand-primary">{label}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(name, e.target.value)}
         placeholder={placeholder}
-        className="mt-2 min-h-[88px] w-full rounded-md border border-[#E8DCCB] bg-brand-surface px-4 py-3 text-[15px] text-[#211C1A] outline-none transition focus:border-[#641C2C]"
+        className="mt-2 min-h-[88px] w-full rounded-md border border-brand-champagne/70 bg-brand-surface px-4 py-3 text-[14px] text-brand-strong outline-none transition focus:border-brand-primary"
       />
     </label>
   );
@@ -72,12 +72,12 @@ function ShortField({ label, name, value, onChange, placeholder = "" }: {
 }) {
   return (
     <label className="block">
-      <span className="micro-label block text-[#641C2C]">{label}</span>
+      <span className="micro-label block text-brand-primary">{label}</span>
       <input
         value={value}
         onChange={(e) => onChange(name, e.target.value)}
         placeholder={placeholder}
-        className="mt-2 h-12 w-full rounded-md border border-[#E8DCCB] bg-brand-surface px-4 text-[15px] text-[#211C1A] outline-none transition focus:border-[#641C2C]"
+        className="mt-2 h-12 w-full rounded-md border border-brand-champagne/70 bg-brand-surface px-4 text-[14px] text-brand-strong outline-none transition focus:border-brand-primary"
       />
     </label>
   );
@@ -91,19 +91,19 @@ function YesNo({ label, name, value, onChange }: {
 }) {
   return (
     <div>
-      <span className="micro-label block text-[#641C2C]">{label}</span>
+      <span className="micro-label block text-brand-primary">{label}</span>
       <div className="mt-2 grid grid-cols-2 gap-2">
         <button
           type="button"
           onClick={() => onChange(name, true)}
-          className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${value ? "border-[#641C2C] bg-[#641C2C] text-white" : "border-[#E8DCCB] bg-brand-surface text-[#594438]"}`}
+          className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${value ?"border-brand-primary bg-brand-primary text-white":"border-brand-champagne/70 bg-brand-surface text-brand-text"}`}
         >
           Sim
         </button>
         <button
           type="button"
           onClick={() => onChange(name, false)}
-          className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${!value ? "border-[#641C2C] bg-[#641C2C] text-white" : "border-[#E8DCCB] bg-brand-surface text-[#594438]"}`}
+          className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${!value ?"border-brand-primary bg-brand-primary text-white":"border-brand-champagne/70 bg-brand-surface text-brand-text"}`}
         >
           Não
         </button>
@@ -199,8 +199,8 @@ export default function PublicAnamnesePage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F5EFE6] p-6">
-        <div className="flex items-center gap-3 text-[#641C2C]">
+      <main className="flex min-h-screen items-center justify-center bg-brand-background p-6">
+        <div className="flex items-center gap-3 text-brand-primary">
           <Loader2 className="animate-spin" size={20} />
           Carregando ficha...
         </div>
@@ -210,31 +210,31 @@ export default function PublicAnamnesePage() {
 
   if (error && !patient) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F5EFE6] p-6">
-        <div className="max-w-lg rounded-[10px] border border-red-200 bg-brand-surface p-8 text-center text-red-700 shadow-sm">{error}</div>
+      <main className="flex min-h-screen items-center justify-center bg-brand-background p-6">
+        <div className="max-w-lg rounded-[10px] border border-brand-ruby/20 bg-brand-surface p-8 text-center text-brand-ruby shadow-sm">{error}</div>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#F5EFE6] px-4 py-8 text-[#211C1A] sm:px-6 lg:px-8">
-      <form onSubmit={submit} className="mx-auto max-w-4xl overflow-hidden rounded-[10px] border border-[#E8DCCB] bg-[#FDFBF7] shadow-[0_22px_70px_rgba(57,21,29,.10)]">
-        <header className="border-b border-[#E8DCCB] bg-white/70 px-6 py-8 sm:px-10">
-          <p className="micro-label text-[#641C2C]">Dra. Mariana Thomaz Carmona</p>
+    <main className="min-h-screen bg-brand-background px-4 py-8 text-brand-strong sm:px-6 lg:px-8">
+      <form onSubmit={submit} className="mx-auto max-w-4xl overflow-hidden rounded-[10px] border border-brand-champagne/70 bg-brand-surface shadow-[0_22px_70px_rgba(57,21,29,.10)]">
+        <header className="border-b border-brand-champagne/70 bg-white/70 px-6 py-8 sm:px-10">
+          <p className="micro-label text-brand-primary">Dra. Mariana Thomaz Carmona</p>
           <h1 className="mt-3 font-serif text-3xl leading-tight sm:text-5xl">Ficha de Anamnese</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#594438]/70">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-brand-text/70">
             {firstName}, preencha com calma. Essas informações ficam salvas na sua ficha clínica e ajudam a tornar seu atendimento mais seguro e personalizado.
           </p>
 
           {saved && (
-            <div className="mt-6 flex items-center gap-3 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+            <div className="mt-6 flex items-center gap-3 rounded-md border border-brand-success/25 bg-brand-success/10 px-4 py-3 text-sm font-semibold text-brand-success">
               <CheckCircle size={18} />
               Ficha salva com sucesso. Obrigada!
             </div>
           )}
 
           {error && (
-            <div className="mt-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+            <div className="mt-6 rounded-md border border-brand-ruby/20 bg-brand-ruby/5 px-4 py-3 text-sm text-brand-ruby">{error}</div>
           )}
         </header>
 
@@ -272,14 +272,14 @@ export default function PublicAnamnesePage() {
           </div>
 
           <div>
-            <span className="micro-label block text-[#641C2C]">Pressão</span>
+            <span className="micro-label block text-brand-primary">Pressão</span>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
               {["ALTA", "NORMAL", "BAIXA"].map((pressure) => (
                 <button
                   key={pressure}
                   type="button"
                   onClick={() => update("bloodPressure", pressure)}
-                  className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${form.bloodPressure === pressure ? "border-[#641C2C] bg-[#641C2C] text-white" : "border-[#E8DCCB] bg-brand-surface text-[#594438]"}`}
+                  className={`rounded-md border px-4 py-3 text-sm font-semibold transition ${form.bloodPressure === pressure ?"border-brand-primary bg-brand-primary text-white":"border-brand-champagne/70 bg-brand-surface text-brand-text"}`}
                 >
                   {pressure}
                 </button>
@@ -306,7 +306,7 @@ export default function PublicAnamnesePage() {
           <Field label="Possui trombose ou algum problema de circulação?" name="circulationProblems" value={form.circulationProblems} onChange={update} />
           <Field label="Possui implantes permanentes? (PMMA, silicone, hidrogel)" name="permanentImplants" value={form.permanentImplants} onChange={update} />
 
-          <div className="rounded-[10px] border border-[#E8DCCB] bg-brand-surface p-5">
+          <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-surface p-5">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
@@ -314,19 +314,19 @@ export default function PublicAnamnesePage() {
                 onChange={(e) => update("consentSigned", e.target.checked)}
                 className="mt-1 h-5 w-5 accent-[#641C2C]"
               />
-              <span className="text-sm font-semibold leading-7 text-[#594438]">
+              <span className="text-sm font-semibold leading-7 text-brand-text">
                 Declaro que as informações preenchidas são verdadeiras e completas. Estou ciente de que a omissão de informações pode comprometer minha segurança e o resultado do tratamento.
               </span>
             </label>
           </div>
         </section>
 
-        <footer className="flex flex-col gap-3 border-t border-[#E8DCCB] bg-white/70 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-          <p className="micro-label text-[#594438]/55">Ficha sigilosa de atendimento</p>
+        <footer className="flex flex-col gap-3 border-t border-brand-champagne/70 bg-white/70 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <p className="micro-label text-brand-text/55">Ficha sigilosa de atendimento</p>
           <button
             type="submit"
             disabled={saving || !form.consentSigned}
-            className="inline-flex items-center justify-center gap-3 rounded-md bg-[#641C2C] px-8 py-4 text-[12px] font-bold uppercase tracking-[0.18em] text-white shadow-lg shadow-[#641C2C]/15 transition hover:bg-[#39151D] disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-3 rounded-md bg-brand-primary px-8 py-4 text-[12px] font-semibold text-white shadow-lg shadow-[#641C2C]/15 transition hover:bg-brand-primary-dark disabled:opacity-40"
           >
             {saving ? <Loader2 size={18} className="animate-spin" /> : <ClipboardCheck size={18} />}
             {saving ? "Salvando..." : "Salvar ficha"}

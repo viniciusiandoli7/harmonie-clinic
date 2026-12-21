@@ -595,44 +595,41 @@ export default function FinancePage() {
 
 
   if (loading) {
-    return <div className="min-h-screen p-5 sm:p-8 lg:p-10 font-serif text-2xl italic text-brand-primary">Sincronizando inteligência financeira...</div>;
+    return <div className="p-5 text-[14px] text-brand-taupe sm:p-8 lg:p-10">Carregando…</div>;
   }
 
   return (
     <div className="text-brand-text">
-      <div className="flex flex-col gap-6 border-b border-brand-champagne/70 pb-8 xl:flex-row xl:items-end xl:justify-between">
-        <div>
+      <div className="border-b border-brand-champagne/70 pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h1 className="page-title">Financeiro</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
-            Fechamento automático do mês, filtros, situação financeira e exportações para conferência de caixa.
-          </p>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={() => setIsExpenseModalOpen(true)} className="btn-secondary h-11">
+              <Plus size={15} /> Saída
+            </button>
+            <button onClick={() => setIsModalOpen(true)} className="btn-primary h-11">
+              <Plus size={15} /> Lançar venda ou custo
+            </button>
+          </div>
         </div>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex h-12 min-w-70 items-center gap-3 rounded-full border border-brand-champagne/70 bg-brand-surface px-4 shadow-card transition focus-within:border-brand-primary/40">
-            <Search size={16} className="text-brand-primary/55" />
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="search-shell flex h-11 w-full items-center gap-3 rounded border border-brand-champagne bg-brand-surface px-3 sm:max-w-sm">
+            <Search size={16} className="shrink-0 text-brand-taupe" />
             <input
               placeholder="Buscar transação, paciente ou categoria"
-              className="h-full w-full border-0 bg-transparent text-[12px] font-semibold outline-none"
+              aria-label="Buscar no financeiro"
+              className="h-full min-w-0 flex-1 text-[14px]"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <button onClick={() => setShowFilters((v) => !v)} className="btn-secondary h-12">
+          <button onClick={() => setShowFilters((v) => !v)} className="btn-secondary h-11 w-fit" aria-expanded={showFilters}>
             <Filter size={15} /> Filtros
           </button>
-          <div className="flex flex-col gap-2">
-            <button onClick={() => setIsModalOpen(true)} className="btn-primary h-12">
-              <Plus size={15} /> Lançar venda/custos
-            </button>
-            <button onClick={() => setIsExpenseModalOpen(true)} className="btn-secondary h-12 justify-center">
-              <Plus size={15} /> Saídas
-            </button>
-          </div>
         </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
         <FinanceCard label="Faturamento do período" value={activeGoalRevenue} />
         <FinanceCard label="Meta ativa" value={activeRevenueGoal} />
         <FinanceCard label="Meta atingida" value={`${activeGoalPercent}%`} isText />
@@ -653,7 +650,7 @@ export default function FinancePage() {
             <div className="h-3 overflow-hidden rounded-full bg-brand-background-secondary/45">
               <div className="h-full rounded-full bg-brand-primary" style={{ width: `${activeGoalPercent}%` }} />
             </div>
-            <p className="mt-2 text-right text-[12px] font-bold text-brand-primary">{activeGoalPercent}% concluído</p>
+            <p className="mt-2 text-right text-[12px] font-semibold text-brand-primary">{activeGoalPercent}% concluído</p>
           </div>
         </div>
       </section>
@@ -666,7 +663,7 @@ export default function FinancePage() {
               <h2 className="mt-2 text-3xl">Resumo automático</h2>
             </div>
             <div className="h-16 w-16 rounded-full border border-brand-champagne/70 bg-brand-background p-1">
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-brand-primary text-[12px] font-bold text-brand-background">
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-brand-primary text-[12px] font-semibold text-brand-background">
                 {activeGoalPercent}%
               </div>
             </div>
@@ -765,7 +762,7 @@ export default function FinancePage() {
                   "Produto", "Custo produto", "Material", "Sala", "Fixo", "Comissão", "Imposto",
                   "Custo total", "Lucro líquido", "Reinvest.", "Lucro pessoal", "Ações"
                 ].map((h) => (
-                  <th key={h} className="px-4 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-text/80 last:text-right">{h}</th>
+                  <th key={h} className="px-4 py-4 text-[11px] font-semibold text-brand-text/80 last:text-right">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -1462,7 +1459,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
     <tr className="group transition hover:bg-[rgba(100,28,44,.04)]">
       <td className="px-4 py-5 text-[12px] text-brand-text/60">{new Date(t.date).toLocaleDateString("pt-BR")}</td>
       <td className="px-4 py-5">
-        <span className={`rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] ${isExpense ? "bg-brand-danger/10 text-brand-danger" : "bg-brand-success/10 text-brand-success"}`}>
+        <span className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${isExpense ?"bg-brand-danger/10 text-brand-danger":"bg-brand-success/10 text-brand-success"}`}>
           {isExpense ? "Saída" : "Entrada/Venda"}
         </span>
       </td>
@@ -1472,12 +1469,12 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
         {isIncome ? getProcedureFromTransaction(t, details) || "—" : t.category || "—"}
       </td>
       <td className="px-4 py-5">
-        <p className="text-[12px] font-bold text-brand-strong">{t.description}</p>
-        <p className="mt-1 max-w-[260px] truncate text-[10px] text-brand-taupe" title={t.notes || details.notes || ""}>{t.notes || details.notes || "—"}</p>
+        <p className="text-[12px] font-semibold text-brand-strong">{t.description}</p>
+        <p className="mt-1 max-w-[260px] truncate text-[11px] text-brand-taupe" title={t.notes || details.notes || ""}>{t.notes || details.notes || "—"}</p>
         {attachments.length > 0 && (
           <div className="mt-2 flex gap-2">
             {attachments.filter((file: AttachmentFile) => !file.name.includes("dados-")).slice(0, 2).map((file: AttachmentFile, index: number) => (
-              <a key={`${file.name}-${index}`} href={file.dataUrl} target="_blank" download={file.name} className="inline-flex items-center gap-1 rounded-full bg-brand-background px-2 py-1 text-[10px] text-brand-primary">
+              <a key={`${file.name}-${index}`} href={file.dataUrl} target="_blank" download={file.name} className="inline-flex items-center gap-1 rounded-full bg-brand-background px-2 py-1 text-[11px] text-brand-primary">
                 <Paperclip size={10} /> {file.name.slice(0, 16)}
               </a>
             ))}
@@ -1485,7 +1482,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
         )}
       </td>
       <td className="px-4 py-5 text-[12px] text-brand-text/70">{t.paymentMethod || "—"}</td>
-      <td className="px-4 py-5"><span className={`rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${statusClass}`}>{details.source === "MANUAL_EXPENSE" && status === "CANCELED" ? "Vencido" : (financialStatusLabels[t.status] || t.status)}</span></td>
+      <td className="px-4 py-5"><span className={`rounded-full px-3 py-1.5 text-[11px] font-semibold ${statusClass}`}>{details.source === "MANUAL_EXPENSE" && status === "CANCELED" ? "Vencido" : (financialStatusLabels[t.status] || t.status)}</span></td>
       <td className="px-4 py-5 text-right text-[12px] font-semibold">{isIncome ? fmtCurrency(fullSaleValue) : "—"}</td>
       <td className="px-4 py-5 text-right text-[12px] font-semibold">{isIncome ? fmtCurrency(bankValue) : "—"}</td>
       <td className="px-4 py-5 text-right text-[12px] font-semibold text-brand-danger">{isExpense ? fmtCurrency(outputValue) : "—"}</td>
@@ -1497,7 +1494,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
       <td className="px-4 py-5 text-right text-[12px]">{secretaryCommission ? fmtCurrency(secretaryCommission) : "—"}</td>
       <td className="px-4 py-5 text-right text-[12px]">{taxAmount ? fmtCurrency(taxAmount) : "—"}</td>
       <td className="px-4 py-5 text-right text-[12px] font-semibold">{totalCost ? fmtCurrency(totalCost) : "—"}</td>
-      <td className="px-4 py-5 text-right text-[12px] font-bold text-brand-primary">{isIncome ? fmtCurrency(netProfit) : "—"}</td>
+      <td className="px-4 py-5 text-right text-[12px] font-semibold text-brand-primary">{isIncome ? fmtCurrency(netProfit) : "—"}</td>
       <td className="px-4 py-5 text-right text-[12px]">{isIncome ? fmtCurrency(reinvestmentProfit) : "—"}</td>
       <td className="px-4 py-5 text-right text-[12px]">{isIncome ? fmtCurrency(personalProfit) : "—"}</td>
       <td className="px-4 py-5 text-right">
@@ -1513,7 +1510,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
 }
 
 function IconButton({ children, label, onClick, danger }: any) {
-  return <button onClick={onClick} title={label} className={`rounded-full border border-brand-champagne/70 p-2 transition hover:bg-[rgba(100,28,44,.08)] ${danger ? "text-brand-danger" : "text-brand-primary"}`}>{children}</button>;
+  return <button onClick={onClick} title={label} className={`rounded-full border border-brand-champagne/70 p-2 transition hover:bg-[rgba(100,28,44,.08)] ${danger ?"text-brand-danger":"text-brand-primary"}`}>{children}</button>;
 }
 
 function FinanceCard({ label, value, accent, isText }: any) {
@@ -1521,7 +1518,7 @@ function FinanceCard({ label, value, accent, isText }: any) {
   return (
     <div className="premium-card p-6">
       <p className="micro-label">{label}</p>
-      <p className={`mt-5 font-serif text-3xl ${color}`}>{isText ? value : fmtCurrency(Number(value || 0))}</p>
+      <p className={`mt-5 font-semibold tabular-nums text-[24px] ${color}`}>{isText ? value : fmtCurrency(Number(value || 0))}</p>
     </div>
   );
 }

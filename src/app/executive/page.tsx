@@ -244,7 +244,7 @@ export default function ExecutiveDashboardPage() {
           </div>
           <div className="min-w-[220px] rounded-[10px] bg-brand-primary/10 p-5 text-right">
             <p className="micro-label text-brand-primary">Meta atingida</p>
-            <p className="mt-2 font-serif text-4xl text-brand-primary">{goalProgress.revenuePercent}%</p>
+            <p className="mt-2 font-semibold tabular-nums text-[28px] text-brand-primary">{goalProgress.revenuePercent}%</p>
           </div>
         </div>
 
@@ -335,7 +335,7 @@ export default function ExecutiveDashboardPage() {
             {backups.length === 0 ? <p className="text-sm text-brand-text/80">Nenhum backup registrado.</p> : backups.slice(0, 5).map((backup) => (
               <div key={backup.id} className="flex items-center justify-between rounded-md border border-brand-champagne/70 bg-brand-background/60 px-4 py-3 text-[12px]">
                 <span>{new Date(backup.createdAt).toLocaleString("pt-BR")}</span>
-                <span className="font-bold text-brand-primary">{ptLabel(backup.target)} • {ptLabel(backup.status)}</span>
+                <span className="font-semibold text-brand-primary">{ptLabel(backup.target)} • {ptLabel(backup.status)}</span>
               </div>
             ))}
           </div>
@@ -352,7 +352,7 @@ function Metric({ label, value, icon, detail, progress }: any) {
         <p className="micro-label max-w-[70%]">{label}</p>
         <div className="rounded-md bg-brand-primary/10 p-2.5 text-brand-primary">{icon}</div>
       </div>
-      <p className="mt-6 font-serif text-4xl text-brand-strong">{value}</p>
+      <p className="mt-6 font-semibold tabular-nums text-[28px] text-brand-strong">{value}</p>
       {detail && <p className="mt-2 text-[12px] leading-5 text-brand-text/80">{detail}</p>}
       {typeof progress === "number" && (
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand-background-secondary/45">
@@ -367,7 +367,7 @@ function GoalMini({ label, value }: any) {
   return (
     <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/60 p-4">
       <p className="micro-label">{label}</p>
-      <p className="mt-2 font-serif text-2xl text-brand-strong">{value}</p>
+      <p className="mt-2 font-semibold tabular-nums text-[20px] text-brand-strong">{value}</p>
     </div>
   );
 }

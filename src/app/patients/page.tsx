@@ -87,7 +87,7 @@ function PatientsContent() {
                 type="button"
                 onClick={() => setFilter(f)}
                 aria-pressed={filter === f}
-                className={`rounded px-3 py-1.5 transition-colors ${filter === f ? "bg-brand-primary text-brand-background" : "text-brand-text hover:bg-brand-primary/5"}`}
+                className={`rounded px-3 py-1.5 transition-colors ${filter === f ?"bg-brand-primary text-brand-background":"text-brand-text hover:bg-brand-primary/5"}`}
               >
                 {f === "ativas" ? "Ativas" : f === "inativas" ? "Inativas" : "Todas"} <span className="opacity-70">{counts[f]}</span>
               </button>

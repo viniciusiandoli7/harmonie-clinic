@@ -97,11 +97,11 @@ export default function BlockedTimeQuickModal({
       <div className="modal-panel max-w-xl">
         <div className="modal-head">
           <div>
-            <p className="micro-label text-[#C8A35F]">
+            <p className="micro-label text-brand-taupe">
               Agenda
             </p>
             <h2
-              className="mt-2 text-[28px] text-[#111111]"
+              className="mt-2 text-[28px] text-brand-strong"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
             >
               Novo Bloqueio
@@ -111,7 +111,7 @@ export default function BlockedTimeQuickModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#ECE7DD] text-[#64748B] transition hover:text-[#111111]"
+            className="inline-flex h-10 w-10 items-center justify-center border border-brand-champagne/70 text-brand-taupe transition hover:text-brand-strong"
           >
             <X size={16} />
           </button>
@@ -119,15 +119,15 @@ export default function BlockedTimeQuickModal({
 
         <form onSubmit={handleSubmit} className="space-y-5 p-6">
           {error && (
-            <div className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="border border-brand-ruby/20 bg-brand-ruby/5 px-4 py-3 text-sm text-brand-ruby">
               {error}
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#F0ECE4] bg-[#F8F3EC] px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-brand-background bg-brand-surface px-4 py-3">
             <div>
-              <p className="micro-label text-[#641C2C]">Bloqueio geral</p>
-              <p className="mt-1 text-[11px] text-[#64748B]">O período fica indisponível para novas consultas nas duas salas.</p>
+              <p className="micro-label text-brand-primary">Bloqueio geral</p>
+              <p className="mt-1 text-[11px] text-brand-taupe">O período fica indisponível para novas consultas nas duas salas.</p>
             </div>
             <button
               type="button"
@@ -139,7 +139,7 @@ export default function BlockedTimeQuickModal({
                 setStart(toLocalInputValue(base));
                 setEnd(toLocalInputValue(finish));
               }}
-              className="h-9 border border-[#DCC2C7] bg-brand-surface px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#641C2C] transition hover:bg-[#F4E8E8]"
+              className="h-9 border border-brand-ruby/20 bg-brand-surface px-3 text-[11px] font-semibold text-brand-primary transition hover:bg-brand-ruby/5"
             >
               Usar diária 08:00–20:30
             </button>
@@ -152,7 +152,7 @@ export default function BlockedTimeQuickModal({
                 type="datetime-local"
                 value={start}
                 onChange={(e) => setStart(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
                 required
               />
             </div>
@@ -163,7 +163,7 @@ export default function BlockedTimeQuickModal({
                 type="datetime-local"
                 value={end}
                 onChange={(e) => setEnd(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
                 required
               />
             </div>
@@ -175,7 +175,7 @@ export default function BlockedTimeQuickModal({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Ex.: Frei Caneca, Mooca, Perdizes, compromisso"
-              className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+              className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
             />
           </div>
 
@@ -183,7 +183,7 @@ export default function BlockedTimeQuickModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-11 border border-[#ECE7DD] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111827]"
+              className="h-11 border border-brand-champagne/70 px-5 text-[12px] font-semibold text-brand-strong"
             >
               Cancelar
             </button>
@@ -191,7 +191,7 @@ export default function BlockedTimeQuickModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-11 bg-[#111111] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-60"
+              className="h-11 bg-brand-strong px-5 text-[12px] font-semibold text-white disabled:opacity-60"
             >
               {saving ? "Salvando..." : "Salvar bloqueio"}
             </button>

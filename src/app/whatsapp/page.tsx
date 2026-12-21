@@ -130,7 +130,7 @@ function UseTemplateModal({ template, consultant, onClose }: { template: WhatsAp
             target="_blank"
             rel="noreferrer"
             aria-disabled={digits.length < 10}
-            className={`btn-primary h-11 ${digits.length < 10 ? "pointer-events-none opacity-50" : ""}`}
+            className={`btn-primary h-11 ${digits.length < 10 ?"pointer-events-none opacity-50":""}`}
           >
             <Send size={15} /> Abrir no WhatsApp
           </a>
@@ -267,30 +267,24 @@ export default function WhatsAppPage() {
           </>
         }
       >
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <div className="search-shell flex h-11 w-full items-center gap-3 rounded border border-brand-champagne bg-brand-surface px-3 md:max-w-xs">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="search-shell flex h-11 w-full items-center gap-3 rounded border border-brand-champagne bg-brand-surface px-3 sm:max-w-sm">
             <Search size={16} className="shrink-0 text-brand-taupe" />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar mensagem" aria-label="Buscar mensagem" className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-[14px] focus:shadow-none" />
           </div>
-          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filtrar por categoria">
+          <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Categoria" className="h-11 w-full border px-3 text-[14px] md:w-64">
             {categories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCategory(c)}
-                aria-pressed={category === c}
-                className={`shrink-0 rounded px-3 py-1.5 text-[13px] transition-colors ${category === c ? "bg-brand-primary text-brand-background" : "border border-brand-champagne/70 text-brand-text hover:bg-brand-primary/5"}`}
-              >
-                {c}
-              </button>
+              <option key={c} value={c}>
+                {c === "Todas" ? "Todas as categorias" : c}
+              </option>
             ))}
-          </div>
+          </select>
         </div>
       </PageHeader>
 
       {showRules && (
         <section className="card mb-6 p-5 sm:p-6">
-          <h2 className="text-[22px]">Regras do atendimento</h2>
+          <h2 className="text-[24px]">Regras do atendimento</h2>
           <ul className="mt-3 grid gap-2 text-[14px] leading-6 text-brand-strong md:grid-cols-2">
             {PLAYBOOK_RULES.map((rule) => (
               <li key={rule} className="flex gap-2">
@@ -303,7 +297,7 @@ export default function WhatsAppPage() {
       )}
 
       {notice && (
-        <p role="status" className={`mb-6 rounded-md border px-4 py-3 text-[13px] ${notice.kind === "error" ? "border-brand-ruby/30 text-brand-ruby" : "border-brand-success/30 text-brand-success"}`}>
+        <p role="status" className={`mb-6 rounded-md border px-4 py-3 text-[13px] ${notice.kind ==="error"?"border-brand-ruby/30 text-brand-ruby":"border-brand-success/30 text-brand-success"}`}>
           {notice.text}
         </p>
       )}
@@ -313,15 +307,15 @@ export default function WhatsAppPage() {
           <p className="mb-3 text-[13px] text-brand-taupe">{isLoading ? "Carregando…" : `${filtered.length} de ${templates.length} mensagens`}</p>
           {!isLoading && filtered.length === 0 ? (
             <div className="card p-8 text-center">
-              <p className="font-serif text-[22px] text-brand-strong">{templates.length ? "Nada encontrado" : "Nenhuma mensagem ainda"}</p>
+              <p className="font-serif text-[24px] text-brand-strong">{templates.length ? "Nada encontrado" : "Nenhuma mensagem ainda"}</p>
               <p className="mt-2 text-[13px] text-brand-taupe">{templates.length ? "Tente outra palavra ou categoria." : "Crie uma mensagem ao lado ou adicione os modelos do playbook."}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {filtered.map((t) => (
-                <article key={t.id} className={`card flex flex-col p-5 ${editingId === t.id ? "border-brand-primary/50" : ""}`}>
+                <article key={t.id} className={`card flex flex-col p-5 ${editingId === t.id ?"border-brand-primary/50":""}`}>
                   <p className="micro-label">{t.category}</p>
-                  <h2 className="mt-1 text-[22px] leading-tight">{t.title}</h2>
+                  <h2 className="mt-1 text-[24px] leading-tight">{t.title}</h2>
                   {t.defaultTime && (
                     <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-brand-primary">
                       <Clock size={13} /> Horário sugerido {t.defaultTime}

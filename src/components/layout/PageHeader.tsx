@@ -49,8 +49,8 @@ export function Tabs<T extends string>({
           aria-selected={active === tab.id}
           onClick={() => onChange(tab.id)}
           className={`relative shrink-0 whitespace-nowrap pb-3 text-[13px] transition-colors ${
-            active === tab.id ? "font-medium text-brand-primary" : "text-brand-text/75 hover:text-brand-strong"
-          }`}
+ active === tab.id ?"font-medium text-brand-primary":"text-brand-text/75 hover:text-brand-strong"
+ }`}
         >
           {tab.label}
           {active === tab.id && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-brand-primary" />}

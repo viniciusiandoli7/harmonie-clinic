@@ -68,24 +68,24 @@ export default function ConsentPage({
   }
 
   if (!doc) {
-    return <div className="min-h-screen bg-[#F5EFE6] p-5 sm:p-8 lg:p-10">Carregando...</div>;
+    return <div className="min-h-screen bg-brand-background p-5 sm:p-8 lg:p-10">Carregando...</div>;
   }
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] px-6 py-12">
-      <div className="mx-auto max-w-4xl border border-[#ECE7DD] bg-brand-surface p-8 md:p-5 sm:p-8 lg:p-10">
-        <p className="micro-label text-[#641C2C]">
+    <div className="min-h-screen bg-brand-background px-6 py-12">
+      <div className="mx-auto max-w-4xl border border-brand-champagne/70 bg-brand-surface p-8 md:p-5 sm:p-8 lg:p-10">
+        <p className="micro-label text-brand-primary">
           Mariana Thomaz Carmona
         </p>
 
         <h1
-          className="mt-3 text-[34px] leading-tight text-[#211C1A]"
+          className="mt-3 text-[34px] leading-tight text-brand-strong"
           style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
         >
           {doc.title}
         </h1>
 
-        <div className="mt-6 grid gap-3 border border-[#ECE7DD] bg-[#F8F3EC] p-4 text-sm text-[#211C1A]">
+        <div className="mt-6 grid gap-3 border border-brand-champagne/70 bg-brand-surface p-4 text-sm text-brand-strong">
           <div>
             <strong>Paciente:</strong> {doc.patient.name}
           </div>
@@ -97,32 +97,32 @@ export default function ConsentPage({
           </div>
         </div>
 
-        <div className="mt-8 whitespace-pre-line text-[15px] leading-8 text-[#222]">
+        <div className="mt-8 whitespace-pre-line text-[14px] leading-8 text-brand-strong">
           {doc.content}
         </div>
 
         {doc.status !== "SIGNED" ? (
-          <div className="mt-10 border border-[#ECE7DD] bg-[#F8F3EC] p-5">
-            <label className="mb-2 block text-sm font-medium text-[#211C1A]">
+          <div className="mt-10 border border-brand-champagne/70 bg-brand-surface p-5">
+            <label className="mb-2 block text-sm font-medium text-brand-strong">
               Nome para assinatura
             </label>
             <input
               value={signatureName}
               onChange={(e) => setSignatureName(e.target.value)}
-              className="h-11 w-full border border-[#ECE7DD] px-3 outline-none"
+              className="h-11 w-full border border-brand-champagne/70 px-3 outline-none"
             />
 
             <button
               type="button"
               onClick={handleSign}
               disabled={saving}
-              className="mt-4 h-11 bg-[#211C1A] px-5 text-sm font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-60"
+              className="mt-4 h-11 bg-brand-strong px-5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {saving ? "Assinando..." : "Assinar documento"}
             </button>
           </div>
         ) : (
-          <div className="mt-10 border border-green-200 bg-green-50 p-5 text-green-700">
+          <div className="mt-10 border border-brand-success/25 bg-brand-success/10 p-5 text-brand-success">
             Documento assinado com sucesso.
           </div>
         )}

@@ -287,7 +287,7 @@ export async function GET(req: NextRequest) {
       severity: "warning",
       title: "Lembretes de amanhã",
       message: `${pendingReminders} paciente(s) ainda sem lembrete de WhatsApp para amanhã.`,
-      href: "/commercial?tab=lembretes",
+      href: "/commercial?abrir=lembretes",
       createdAt: now.toISOString(),
       dueAt: tomorrowStart.toISOString(),
       group: "Comercial",
@@ -326,7 +326,7 @@ export async function GET(req: NextRequest) {
           severity: "info",
           title: "Fechamentos do dia",
           message: `Ainda não enviaram: ${missing.join(", ")}.`,
-          href: "/commercial?tab=dia",
+          href: "/commercial",
           createdAt: now.toISOString(),
           group: "Comercial",
         });
@@ -338,7 +338,7 @@ export async function GET(req: NextRequest) {
         severity: "warning",
         title: "Fechamento do dia",
         message: "Seu fechamento de hoje ainda não foi enviado.",
-        href: "/commercial?tab=dia",
+        href: "/commercial",
         createdAt: now.toISOString(),
         group: "Comercial",
       });

@@ -40,38 +40,38 @@ export default function DashboardFinancialCards() {
 
   return (
     <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-4">
-      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
+      <div className="border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm">
+        <p className="text-[12px] font-semibold text-brand-taupe">
           Receitas do mês
         </p>
-        <h2 className="mt-4 text-4xl font-light text-emerald-600">
+        <h2 className="mt-4 text-4xl font-normal text-brand-success">
           {fmtCurrency(cards.totalIncomeMonth)}
         </h2>
       </div>
 
-      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
+      <div className="border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm">
+        <p className="text-[12px] font-semibold text-brand-taupe">
           Despesas do mês
         </p>
-        <h2 className="mt-4 text-4xl font-light text-rose-500">
+        <h2 className="mt-4 text-4xl font-normal text-brand-ruby">
           {fmtCurrency(cards.totalExpenseMonth)}
         </h2>
       </div>
 
-      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
+      <div className="border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm">
+        <p className="text-[12px] font-semibold text-brand-taupe">
           Saldo do mês
         </p>
-        <h2 className="mt-4 text-4xl font-light text-[#111827]">
+        <h2 className="mt-4 text-4xl font-normal text-brand-strong">
           {fmtCurrency(cards.balanceMonth)}
         </h2>
       </div>
 
-      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
+      <div className="border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm">
+        <p className="text-[12px] font-semibold text-brand-taupe">
           Total de pacientes
         </p>
-        <h2 className="mt-4 text-4xl font-light text-[#111827]">
+        <h2 className="mt-4 text-4xl font-normal text-brand-strong">
           {cards.totalPatients}
         </h2>
       </div>

@@ -138,7 +138,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
       >
         <Bell size={19} strokeWidth={1.7} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-danger px-1.5 text-[10px] font-semibold text-brand-background ring-2 ring-brand-background">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-danger px-1.5 text-[11px] font-semibold text-brand-background ring-2 ring-brand-background">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -149,7 +149,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
           <div className="flex items-start justify-between gap-4 border-b border-brand-champagne/70 px-5 py-4">
             <div>
               <p className="micro-label mb-1">Central da clínica</p>
-              <h3 className="text-[26px] leading-none">Notificações</h3>
+              <h3 className="text-[28px] leading-none">Notificações</h3>
               <p className="mt-2 text-[12px] leading-5 text-brand-text/80">
                 Atividades recentes, retornos, financeiro e alertas operacionais.
               </p>
@@ -167,7 +167,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
               <button type="button" onClick={loadNotifications} className="rounded-full p-2 text-brand-primary transition hover:bg-[rgba(100,28,44,.08)]" title="Atualizar notificações">
                 <RefreshCcw size={14} className={loading ? "animate-spin" : ""} />
               </button>
-              <button type="button" onClick={markAllAsRead} className="inline-flex items-center gap-2 rounded-full border border-brand-champagne/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-primary transition hover:bg-[rgba(100,28,44,.08)]">
+              <button type="button" onClick={markAllAsRead} className="inline-flex items-center gap-2 rounded-full border border-brand-champagne/70 px-3 py-2 text-[11px] font-semibold text-brand-primary transition hover:bg-[rgba(100,28,44,.08)]">
                 <CheckCheck size={13} /> Marcar lidas
               </button>
             </div>
@@ -193,7 +193,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
               {items.map((item) => {
                 const unread = !readIds.includes(item.id);
                 const content = (
-                  <div className={`group flex gap-3 rounded-[10px] border p-3 transition hover:bg-[rgba(100,28,44,.045)] ${unread ? "border-[rgba(100,28,44,.18)] bg-brand-background/78" : "border-transparent bg-transparent"}`}>
+                  <div className={`group flex gap-3 rounded-[10px] border p-3 transition hover:bg-[rgba(100,28,44,.045)] ${unread ?"border-[rgba(100,28,44,.18)] bg-brand-background/78":"border-transparent bg-transparent"}`}>
                     <div className={`mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-md border ${severityClass(item.severity)}`}>
                       <IconForNotification item={item} />
                     </div>
@@ -201,7 +201,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="micro-label truncate text-brand-primary/58">{item.group}</p>
-                          <h4 className="mt-1 text-[13px] font-bold text-brand-strong">{item.title}</h4>
+                          <h4 className="mt-1 text-[13px] font-semibold text-brand-strong">{item.title}</h4>
                         </div>
                         {unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-danger" />}
                       </div>

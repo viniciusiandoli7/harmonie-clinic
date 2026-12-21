@@ -175,7 +175,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="font-serif text-2xl italic text-brand-primary/80">Carregando o seu dia…</p>
+        <p className="text-[14px] text-brand-taupe">Carregando…</p>
       </div>
     );
   }
@@ -259,7 +259,7 @@ export default function DashboardPage() {
         {ledger.map((item) => (
           <div key={item.label} className="border-brand-champagne/70 px-1 py-5 sm:px-5 xl:border-l xl:first:border-l-0 xl:first:pl-0">
             <p className="text-[12px] text-brand-taupe">{item.label}</p>
-            <p className={`mt-1 font-serif text-[30px] leading-tight tabular-nums ${item.tone === "danger" ? "text-brand-ruby" : item.tone === "success" ? "text-brand-success" : "text-brand-strong"}`}>
+            <p className={`mt-1 font-semibold tabular-nums text-[24px] leading-tight tabular-nums ${item.tone ==="danger"?"text-brand-ruby": item.tone ==="success"?"text-brand-success":"text-brand-strong"}`}>
               {item.value}
             </p>
           </div>
@@ -284,13 +284,13 @@ export default function DashboardPage() {
                   const past = new Date(app.date).getTime() + (app.durationMinutes || 30) * 60000 < now;
                   return (
                     <li key={app.id} className="grid grid-cols-[64px_20px_minmax(0,1fr)] gap-3">
-                      <p className={`pt-0.5 text-right font-serif text-[22px] leading-none tabular-nums ${past ? "text-brand-taupe" : "text-brand-primary"}`}>{fmtTime(app.date)}</p>
+                      <p className={`pt-0.5 text-right font-semibold tabular-nums text-[18px] leading-none tabular-nums ${past ?"text-brand-taupe":"text-brand-primary"}`}>{fmtTime(app.date)}</p>
                       <div className="flex flex-col items-center">
-                        <span className={`mt-1.5 h-2.5 w-2.5 rounded-full border ${past ? "border-brand-taupe bg-transparent" : "border-brand-primary bg-brand-primary"}`} />
+                        <span className={`mt-1.5 h-2.5 w-2.5 rounded-full border ${past ?"border-brand-taupe bg-transparent":"border-brand-primary bg-brand-primary"}`} />
                         {index < todayAppointments.length - 1 && <span className="w-px flex-1 bg-brand-champagne" />}
                       </div>
                       <Link href={app.patient?.id ? `/patients/${app.patient.id}` : "/appointments"} className="group mb-5 block min-w-0 rounded px-3 py-2 -mt-1.5 transition-colors hover:bg-brand-primary/[0.04]">
-                        <p className={`truncate text-[14px] font-medium ${past ? "text-brand-text" : "text-brand-strong"} group-hover:text-brand-primary`}>{app.patient?.name || "Paciente"}</p>
+                        <p className={`truncate text-[14px] font-medium ${past ?"text-brand-text":"text-brand-strong"} group-hover:text-brand-primary`}>{app.patient?.name || "Paciente"}</p>
                         <p className="mt-0.5 truncate text-[12px] text-brand-taupe">
                           {app.procedureName || "Consulta"} · Sala {app.room || "A"} · {STATUS_LABEL[app.status] || "Agendada"}
                         </p>
@@ -363,8 +363,8 @@ export default function DashboardPage() {
                   const birth = new Date(p.birthDate);
                   const isToday = birth.getUTCDate() === new Date().getDate() && birth.getUTCMonth() === new Date().getMonth();
                   return (
-                    <li key={p.id} className={`flex items-center justify-between gap-3 rounded px-2 py-2 ${isToday ? "bg-brand-primary/[0.06]" : ""}`}>
-                      <span className="w-12 shrink-0 font-serif text-[20px] leading-none text-brand-primary tabular-nums">
+                    <li key={p.id} className={`flex items-center justify-between gap-3 rounded px-2 py-2 ${isToday ?"bg-brand-primary/[0.06]":""}`}>
+                      <span className="w-12 shrink-0 font-semibold tabular-nums text-[20px] leading-none text-brand-primary tabular-nums">
                         {String(birth.getUTCDate()).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 flex-1 truncate text-[13px] text-brand-strong">

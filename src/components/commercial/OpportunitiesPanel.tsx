@@ -140,10 +140,10 @@ export default function OpportunitiesPanel({ month, isAdmin }: { month: string; 
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <select value={row.status} onChange={(e) => updateStatus(row, e.target.value)} className={`h-9 w-52 rounded-sm border border-[rgba(100,28,44,.16)] bg-brand-surface px-2 text-[12px] ${isClosed(row.status) ? "text-emerald-700" : "text-brand-strong"}`}>
+                  <select value={row.status} onChange={(e) => updateStatus(row, e.target.value)} className={`h-9 w-52 rounded-sm border border-[rgba(100,28,44,.16)] bg-brand-surface px-2 text-[12px] ${isClosed(row.status) ?"text-brand-success":"text-brand-strong"}`}>
                     {Object.entries(STATUS_LABEL).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
-                  <button type="button" onClick={() => remove(row)} className="text-red-300 hover:text-red-500" aria-label="Excluir">
+                  <button type="button" onClick={() => remove(row)} className="text-brand-ruby/60 hover:text-brand-ruby" aria-label="Excluir">
                     <Trash2 size={16} />
                   </button>
                 </div>

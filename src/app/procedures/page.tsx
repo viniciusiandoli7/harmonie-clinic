@@ -189,8 +189,8 @@ function Field({ label, children }: any) {
   return <label className="block"><span className="micro-label mb-2 block text-brand-taupe">{label}</span>{children}</label>;
 }
 function Mini({ label, value, accent }: any) {
-  return <div><p className="micro-label text-brand-taupe">{label}</p><p className={`mt-1 text-[12px] font-bold ${accent ? "text-brand-primary" : "text-brand-strong"}`}>{value}</p></div>;
+  return <div><p className="micro-label text-brand-taupe">{label}</p><p className={`mt-1 text-[12px] font-semibold ${accent ?"text-brand-primary":"text-brand-strong"}`}>{value}</p></div>;
 }
 function Tag({ children }: any) {
-  return <span className="rounded-full bg-brand-primary/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-brand-primary"><CheckCircle2 size={10} className="mr-1 inline" />{children}</span>;
+  return <span className="rounded-full bg-brand-primary/10 px-3 py-1 text-[11px] font-semibold text-brand-primary"><CheckCircle2 size={10} className="mr-1 inline" />{children}</span>;
 }

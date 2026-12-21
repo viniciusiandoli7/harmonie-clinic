@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 export const brl = (value: number) =>
@@ -12,7 +12,25 @@ export const fmtDate = (value: string | Date) =>
 export const fmtTime = (value: string | Date) =>
   new Date(value).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
 
+/** Dentro de uma seção recolhível do Comercial, o painel perde a moldura e o título vira subtítulo. */
+export const InlinePanelContext = createContext(false);
+
 export function Panel({ title, subtitle, action, children }: { title: string; subtitle?: string; action?: ReactNode; children: ReactNode }) {
+  const inline = useContext(InlinePanelContext);
+  if (inline) {
+    return (
+      <section className="py-2">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h3 className="font-sans text-[14px] font-semibold text-brand-strong">{title}</h3>
+            {subtitle && <p className="mt-1 max-w-2xl text-[13px] leading-6 text-brand-taupe">{subtitle}</p>}
+          </div>
+          {action}
+        </div>
+        {children}
+      </section>
+    );
+  }
   return (
     <section className="card p-5 sm:p-6">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

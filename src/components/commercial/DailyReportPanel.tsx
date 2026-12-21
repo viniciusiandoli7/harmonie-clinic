@@ -69,11 +69,11 @@ const weekdayDate = (value: string) => {
 
 function toForm(report: Report): Form {
   return {
-    videoPosted: report.videoPosted,
+    videoPosted: !!report.videoPosted,
     newContacts: report.newContacts || 0,
     answeredCalls: report.answeredCalls || 0,
     recoveryCalls: report.recoveryCalls || "",
-    broadcastDone: report.broadcastDone,
+    broadcastDone: !!report.broadcastDone,
     broadcastNotes: report.broadcastNotes || "",
     pending: (report.pendingJson || []).map((p) => ({ text: p.text, done: !!p.done, carried: !report.id })),
     notes: report.notes || "",
@@ -95,7 +95,7 @@ function DayNav({ day, onChange }: { day: string; onChange: (d: string) => void 
         <ChevronLeft size={18} strokeWidth={1.6} />
       </button>
       <div className="min-w-[150px] text-center">
-        <p className="font-serif text-[22px] leading-none text-brand-strong">{dayTitle(day)}</p>
+        <p className="text-[16px] font-semibold leading-none text-brand-strong">{dayTitle(day)}</p>
         <p className="mt-1 text-[11px] text-brand-taupe">{new Date(`${day}T12:00:00-03:00`).toLocaleDateString("pt-BR")}</p>
       </div>
       <button type="button" disabled={isToday} onClick={() => onChange(shiftDay(day, 1))} className="rounded p-2 text-brand-taupe hover:bg-brand-primary/5 hover:text-brand-primary disabled:opacity-30" aria-label="Próximo dia">
@@ -118,14 +118,14 @@ function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={`flex w-full items-center justify-between gap-4 rounded border px-4 py-3.5 text-left transition-colors ${
-        checked ? "border-brand-primary/40 bg-brand-primary/[0.05]" : "border-brand-champagne bg-brand-surface hover:border-brand-primary/30"
-      }`}
+ checked ?"border-brand-primary/40 bg-brand-primary/[0.05]":"border-brand-champagne bg-brand-surface hover:border-brand-primary/30"
+ }`}
     >
       <span>
         <span className="block text-[14px] font-medium text-brand-strong">{label}</span>
         {hint && <span className="mt-0.5 block text-[12px] text-brand-taupe">{hint}</span>}
       </span>
-      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors ${checked ? "border-brand-primary bg-brand-primary text-brand-background" : "border-brand-champagne text-transparent"}`}>
+      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors ${checked ?"border-brand-primary bg-brand-primary text-brand-background":"border-brand-champagne text-transparent"}`}>
         <Check size={14} strokeWidth={2.2} />
       </span>
     </button>
@@ -143,7 +143,7 @@ function Stepper({ value, onChange, label }: { value: number; onChange: (v: numb
         min={0}
         value={value}
         onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
-        className="h-12 w-full min-w-0 border-0 bg-transparent text-center font-serif text-[26px] text-brand-strong focus:shadow-none"
+        className="h-12 w-full min-w-0 border-0 bg-transparent text-center text-[20px] font-semibold tabular-nums text-brand-strong focus:shadow-none"
         aria-label={label}
       />
       <button type="button" onClick={() => onChange(value + 1)} className="grid h-12 w-12 place-items-center text-brand-taupe hover:text-brand-primary" aria-label="Aumentar">
@@ -173,12 +173,12 @@ function PendingList({ items, onChange, readOnly }: { items: Pending[]; onChange
               type="button"
               disabled={readOnly}
               onClick={() => onChange?.(items.map((it, i) => (i === index ? { ...it, done: !it.done } : it)))}
-              className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-sm border transition-colors ${item.done ? "border-brand-primary bg-brand-primary text-brand-background" : "border-brand-taupe/60 text-transparent hover:border-brand-primary"}`}
+              className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-sm border transition-colors ${item.done ?"border-brand-primary bg-brand-primary text-brand-background":"border-brand-taupe/60 text-transparent hover:border-brand-primary"}`}
               aria-label={item.done ? "Marcar como pendente" : "Marcar como feito"}
             >
               <Check size={13} strokeWidth={2.4} />
             </button>
-            <span className={`flex-1 text-[14px] leading-6 ${item.done ? "text-brand-taupe line-through" : "text-brand-strong"}`}>
+            <span className={`flex-1 text-[14px] leading-6 ${item.done ?"text-brand-taupe line-through":"text-brand-strong"}`}>
               {item.text}
               {item.carried && !item.done && <span className="ml-2 text-[11px] text-brand-taupe">veio do último fechamento</span>}
             </span>
@@ -229,8 +229,8 @@ function SystemColumn({ summary }: { summary: Summary }) {
     <div className="space-y-8">
       <section>
         <div className="flex items-baseline justify-between">
-          <h3 className="text-[22px]">Agendamentos feitos</h3>
-          <span className="font-serif text-[26px] text-brand-primary">{summary.appointments.length}</span>
+          <h3 className="font-sans text-[14px] font-semibold">Agendamentos feitos</h3>
+          <span className="text-[20px] font-semibold tabular-nums text-brand-primary">{summary.appointments.length}</span>
         </div>
         {byDay.length === 0 ? (
           <p className="mt-2 text-[13px] text-brand-taupe">Nenhum agendamento criado por você neste dia. Os que você marcar na Agenda aparecem aqui sozinhos.</p>
@@ -255,8 +255,8 @@ function SystemColumn({ summary }: { summary: Summary }) {
 
       <section>
         <div className="flex items-baseline justify-between">
-          <h3 className="text-[22px]">Vendas fechadas</h3>
-          <span className="font-serif text-[26px] text-brand-primary">{brl(summary.salesTodayTotal)}</span>
+          <h3 className="font-sans text-[14px] font-semibold">Vendas fechadas</h3>
+          <span className="text-[20px] font-semibold tabular-nums text-brand-primary">{brl(summary.salesTodayTotal)}</span>
         </div>
         {summary.salesToday.length === 0 ? (
           <p className="mt-2 text-[13px] text-brand-taupe">Nenhuma venda sua neste dia.</p>
@@ -273,16 +273,16 @@ function SystemColumn({ summary }: { summary: Summary }) {
       </section>
 
       <section>
-        <h3 className="text-[22px]">Meta do ciclo</h3>
+        <h3 className="font-sans text-[14px] font-semibold">Meta do ciclo</h3>
         <p className="text-[12px] text-brand-taupe">{shortDate(summary.cycle.start)} a {shortDate(summary.cycle.end)}</p>
         <div className="mt-4 h-[3px] bg-brand-champagne/70">
           <div className="h-full bg-brand-primary transition-[width] duration-700" style={{ width: `${pct}%` }} />
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">
-          <div><dt className="text-brand-taupe">Meta</dt><dd className="font-serif text-[20px] text-brand-strong">{brl(summary.cycle.goal)}</dd></div>
-          <div><dt className="text-brand-taupe">Vendido ({summary.cycle.salesCount})</dt><dd className="font-serif text-[20px] text-brand-strong">{brl(summary.cycle.sold)}</dd></div>
-          <div><dt className="text-brand-taupe">Faltam</dt><dd className="font-serif text-[20px] text-brand-primary">{brl(summary.cycle.missing)}</dd></div>
-          <div><dt className="text-brand-taupe">Comissão até agora</dt><dd className="font-serif text-[20px] text-brand-strong">{brl(summary.cycle.commission)}</dd></div>
+          <div><dt className="text-brand-taupe">Meta</dt><dd className="text-[16px] font-semibold tabular-nums text-brand-strong">{brl(summary.cycle.goal)}</dd></div>
+          <div><dt className="text-brand-taupe">Vendido ({summary.cycle.salesCount})</dt><dd className="text-[16px] font-semibold tabular-nums text-brand-strong">{brl(summary.cycle.sold)}</dd></div>
+          <div><dt className="text-brand-taupe">Faltam</dt><dd className="text-[16px] font-semibold tabular-nums text-brand-primary">{brl(summary.cycle.missing)}</dd></div>
+          <div><dt className="text-brand-taupe">Comissão até agora</dt><dd className="text-[16px] font-semibold tabular-nums text-brand-strong">{brl(summary.cycle.commission)}</dd></div>
         </dl>
         <p className="mt-2 text-[11px] leading-5 text-brand-taupe">
           Comissão estimada sobre o recebido no ciclo ({brl(summary.cycle.received)}, faixa de {Math.round(summary.cycle.rate * 100)}%). O valor final é validado pela Dra. Mariana.
@@ -315,8 +315,8 @@ function MyDailyReport() {
     setError("");
     const res = await fetch(`/api/commercial/daily?date=${target}`, { cache: "no-store" });
     const json = await res.json().catch(() => null);
-    if (!res.ok) {
-      setError(json?.error || "Não foi possível carregar o fechamento.");
+    if (!res.ok || !json?.report || !json?.summary) {
+      setError(json?.error || "Não foi possível carregar o fechamento. Atualize a página.");
       return;
     }
     dirty.current = false;
@@ -382,7 +382,7 @@ function MyDailyReport() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-brand-champagne/70 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-brand-champagne/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <DayNav day={day} onChange={setDay} />
         <p className="text-[12px] text-brand-taupe" aria-live="polite">
           {saving === "saving" ? "Salvando…" : submittedAt ? `Enviado às ${fmtTime(submittedAt)}${savedAt && new Date(savedAt).getTime() - new Date(submittedAt).getTime() > 5000 ? " · alterado depois" : ""}` : savedAt ? `Rascunho salvo às ${fmtTime(savedAt)}` : "Ainda não salvo"}
@@ -395,7 +395,7 @@ function MyDailyReport() {
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div className="space-y-8">
             <section>
-              <h3 className="text-[22px]">O que você fez</h3>
+              <h3 className="font-sans text-[14px] font-semibold">O que você fez</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <Toggle checked={form.videoPosted} onChange={(v) => update({ videoPosted: v })} label="Vídeo no status" hint="Postado hoje" />
                 <Toggle checked={form.broadcastDone} onChange={(v) => update({ broadcastDone: v })} label="Disparo do plano anual" hint="50 mensagens enviadas" />
@@ -425,7 +425,7 @@ function MyDailyReport() {
             )}
 
             <section>
-              <h3 className="text-[22px]">Pendências e retornos</h3>
+              <h3 className="font-sans text-[14px] font-semibold">Pendências e retornos</h3>
               <div className="mt-3">
                 <PendingList items={form.pending} onChange={(pending) => update({ pending })} />
               </div>
@@ -462,7 +462,7 @@ function MyDailyReport() {
           </div>
 
           <aside className="lg:border-l lg:border-brand-champagne/70 lg:pl-10">
-            <p className="mb-6 text-[12px] text-brand-taupe">Isto o sistema já registrou. Não precisa digitar.</p>
+            <p className="mb-5 text-[13px] text-brand-taupe">Registrado automaticamente pelo sistema</p>
             <SystemColumn summary={summary} />
           </aside>
         </div>
@@ -513,7 +513,7 @@ function TeamDailyReports() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-brand-champagne/70 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-brand-champagne/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <DayNav day={day} onChange={setDay} />
         {team && <p className="text-[13px] text-brand-text">{sent} de {team.length} fechamentos enviados</p>}
       </div>
@@ -536,7 +536,7 @@ function TeamDailyReports() {
               <li key={entry.seller.id} className="card overflow-hidden">
                 <button type="button" onClick={() => setOpen(isOpen ? null : entry.seller.id)} className="flex w-full flex-col gap-4 p-5 text-left sm:flex-row sm:items-center sm:justify-between" aria-expanded={isOpen}>
                   <div>
-                    <p className="font-serif text-[24px] leading-tight text-brand-strong">{entry.seller.name}</p>
+                    <p className="text-[16px] font-semibold text-brand-strong">{entry.seller.name}</p>
                     <p className={`text-[12px] ${status.cls}`}>{status.label}</p>
                   </div>
                   <dl className="grid grid-cols-3 gap-4 text-center sm:grid-cols-5 sm:gap-6">
@@ -549,7 +549,7 @@ function TeamDailyReports() {
                     ].map(([label, value]) => (
                       <div key={String(label)}>
                         <dt className="text-[11px] text-brand-taupe">{label}</dt>
-                        <dd className="font-serif text-[20px] tabular-nums text-brand-strong">{value}</dd>
+                        <dd className="text-[16px] font-semibold tabular-nums text-brand-strong">{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -559,8 +559,8 @@ function TeamDailyReports() {
                   <div className="grid gap-8 border-t border-brand-champagne/70 p-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
                     <div className="space-y-5 text-[14px]">
                       <div className="flex flex-wrap gap-2 text-[12px]">
-                        <span className={`rounded-full border px-3 py-1 ${entry.report.videoPosted ? "border-brand-primary/40 text-brand-primary" : "border-brand-champagne text-brand-taupe"}`}>Vídeo no status {entry.report.videoPosted ? "✓" : "—"}</span>
-                        <span className={`rounded-full border px-3 py-1 ${entry.report.broadcastDone ? "border-brand-primary/40 text-brand-primary" : "border-brand-champagne text-brand-taupe"}`}>Disparo do plano anual {entry.report.broadcastDone ? "✓" : "—"}</span>
+                        <span className={`rounded-full border px-3 py-1 ${entry.report.videoPosted ?"border-brand-primary/40 text-brand-primary":"border-brand-champagne text-brand-taupe"}`}>Vídeo no status {entry.report.videoPosted ? "✓" : "—"}</span>
+                        <span className={`rounded-full border px-3 py-1 ${entry.report.broadcastDone ?"border-brand-primary/40 text-brand-primary":"border-brand-champagne text-brand-taupe"}`}>Disparo do plano anual {entry.report.broadcastDone ? "✓" : "—"}</span>
                       </div>
                       {entry.report.recoveryCalls && <div><p className="text-[12px] text-brand-taupe">Repescagem</p><p className="whitespace-pre-line text-brand-strong">{entry.report.recoveryCalls}</p></div>}
                       {entry.report.broadcastNotes && <div><p className="text-[12px] text-brand-taupe">Responderam ao disparo</p><p className="whitespace-pre-line text-brand-strong">{entry.report.broadcastNotes}</p></div>}

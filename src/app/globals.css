@@ -74,6 +74,14 @@
     color: var(--text-strong);
     font-weight: 500;
     letter-spacing: 0;
+    font-variant-numeric: lining-nums;
+  }
+  /* Números em Cormorant sempre alinhados (os de estilo antigo descem da linha). */
+  .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   ::selection {
@@ -81,15 +89,14 @@
     color: var(--primary-dark);
   }
 
-  /* Rótulo de formulário: caixa alta com tracking, como no manual (Montserrat, +150 a +250). */
+  /* Rótulo de formulário: Montserrat 12px, texto normal (sem caixa alta), marrom. */
   label {
     display: block;
     margin-bottom: 0.4rem;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--taupe);
+    letter-spacing: 0;
+    color: var(--text-primary);
   }
   label.micro-label,
   p.micro-label {
@@ -230,9 +237,9 @@
     border-radius: 4px;
     background: var(--primary);
     padding: 0.85rem 1.4rem;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.01em;
     color: var(--background);
     transition: background-color 160ms ease;
   }
@@ -250,9 +257,9 @@
     border-radius: 4px;
     background: transparent;
     padding: 0.8rem 1.2rem;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.01em;
     color: var(--primary);
     transition: background-color 160ms ease, border-color 160ms ease;
   }
@@ -262,14 +269,13 @@
     border-color: rgba(100, 28, 44, 0.3);
   }
 
-  /* Rótulo pequeno em caixa alta (manual: tracking +150 a +250). Em <span> fica em linha. */
+  /* Rótulo pequeno: Montserrat 12px, texto normal, taupe. Em <span> fica em linha. */
   .section-title,
   .micro-label {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.4;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0;
     color: var(--taupe);
   }
   .section-title {
@@ -279,7 +285,7 @@
 
   .page-title {
     font-family: var(--font-serif);
-    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    font-size: clamp(2.25rem, 3.4vw, 3rem);
     line-height: 1;
     font-weight: 500;
     color: var(--text-strong);

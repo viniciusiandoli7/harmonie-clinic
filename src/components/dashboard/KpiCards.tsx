@@ -25,22 +25,22 @@ function KpiCard({
   highlight?: string;
 }) {
   return (
-    <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
+    <div className="border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm">
       <div className="mb-6 flex items-start justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E8DDC8] text-[#C8A35F]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-champagne text-brand-taupe">
           $
         </div>
 
         {highlight ? (
-          <span className="text-sm font-semibold text-emerald-600">{highlight}</span>
+          <span className="text-sm font-semibold text-brand-success">{highlight}</span>
         ) : null}
       </div>
 
-      <p className="text-[12px] font-semibold uppercase tracking-[0.26em] text-[#8E9AAF]">
+      <p className="text-[12px] font-semibold text-brand-taupe">
         {title}
       </p>
 
-      <h3 className="mt-4 text-5xl font-light tracking-tight text-[#111827]">{value}</h3>
+      <h3 className="mt-4 text-5xl font-normal tracking-tight text-brand-strong">{value}</h3>
     </div>
   );
 }

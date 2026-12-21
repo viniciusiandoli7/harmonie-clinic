@@ -65,7 +65,7 @@ export default function MonthlyReportPage() {
         </div>
       </header>
 
-      {loading ? <div className="mt-10 font-serif text-2xl text-brand-primary">Gerando relatório...</div> : report ? (
+      {loading ? <div className="mt-10 text-[14px] text-brand-taupe">Carregando…</div> : report ? (
         <main className="mt-8 space-y-6">
           <section className="premium-card p-5">
             <p className="micro-label text-brand-primary/70">Período conectado ao Executivo</p>
@@ -106,6 +106,6 @@ export default function MonthlyReportPage() {
   );
 }
 
-function Kpi({ label, value }: any) { return <div className="premium-card p-6"><p className="micro-label">{label}</p><p className="mt-4 font-serif text-4xl text-brand-strong">{value}</p></div>; }
+function Kpi({ label, value }: any) { return <div className="premium-card p-6"><p className="micro-label">{label}</p><p className="mt-4 font-semibold tabular-nums text-[28px] text-brand-strong">{value}</p></div>; }
 function Card({ title, children }: any) { return <section className="premium-card p-6"><h2 className="font-serif text-3xl text-brand-strong">{title}</h2><div className="mt-5 divide-y divide-brand-champagne/60">{children}</div></section>; }
 function Row({ label, value }: any) { return <div className="flex items-center justify-between gap-4 py-3 text-sm"><span className="text-brand-text/80">{label}</span><strong className="text-brand-primary">{value}</strong></div>; }

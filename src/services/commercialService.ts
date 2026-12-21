@@ -223,3 +223,53 @@ export async function getIdleBalances(days = 60, take = 100) {
     .sort((a, b) => b.idleDays - a.idleDays)
     .slice(0, take);
 }
+
+export type RankingRow = {
+  sellerName: string;
+  sellerId: string | null;
+  soldValue: number;
+  salesCount: number;
+  answeredCalls: number;
+  attendances: number;
+  conversions: number;
+};
+
+/**
+ * Ranking do mês para a competição entre as comerciais: valor vendido (vendas fechadas
+ * no mês), quantidade de vendas, ligações atendidas e comparecimentos. Não expõe comissão.
+ */
+export async function getMonthRanking(month: string): Promise<RankingRow[]> {
+  const { start, end } = monthRange(month);
+  const [sellers, stats, sales] = await Promise.all([
+    loadSellers(start, end),
+    getMonthStats(month),
+    prisma.sale.findMany({
+      where: { createdAt: { gte: start, lt: end }, OR: [{ sellerId: { not: null } }, { sellerName: { not: null } }] },
+      select: { sellerId: true, sellerName: true, finalPrice: true, price: true, discount: true },
+    }),
+  ]);
+
+  const rows = new Map<string, RankingRow>(
+    sellers.map((s) => [s.name, { sellerName: s.name, sellerId: s.id, soldValue: 0, salesCount: 0, answeredCalls: 0, attendances: 0, conversions: 0 }]),
+  );
+  const byId = new Map(sellers.filter((s) => s.id).map((s) => [s.id as string, s.name]));
+
+  for (const sale of sales) {
+    const key = (sale.sellerId && byId.get(sale.sellerId)) || sale.sellerName || "";
+    const row = rows.get(key);
+    if (!row) continue;
+    row.soldValue += sale.finalPrice || Math.max(0, (sale.price || 0) - (sale.discount || 0));
+    row.salesCount += 1;
+  }
+  for (const s of stats) {
+    const row = rows.get(s.sellerName);
+    if (!row) continue;
+    row.answeredCalls = s.answeredCalls;
+    row.attendances = s.attendances;
+    row.conversions = s.conversions;
+  }
+
+  return [...rows.values()].sort(
+    (a, b) => b.soldValue - a.soldValue || b.salesCount - a.salesCount || b.answeredCalls - a.answeredCalls,
+  );
+}

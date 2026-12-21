@@ -61,7 +61,7 @@ const formatCEP = (value: string) => {
 };
 
 const TabButton = ({ id, icon: Icon, label, activeTab, setActiveTab }: any) => (
-  <button type="button" onClick={() => setActiveTab(id)} className={`flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-widest transition-all border-b-2 ${activeTab === id ? "border-[#641C2C] text-[#641C2C] bg-[#F8F3EC]" : "border-transparent text-brand-taupe hover:text-brand-text"}`}>
+  <button type="button" onClick={() => setActiveTab(id)} className={`flex items-center gap-2 px-5 py-3 text-[11px] font-semibold transition-all border-b-2 ${activeTab === id ?"border-brand-primary text-brand-primary bg-brand-surface":"border-transparent text-brand-taupe hover:text-brand-text"}`}>
     <Icon size={14} /> {label}
   </button>
 );
@@ -75,7 +75,7 @@ const CustomInput = ({ label, field, type = "text", placeholder = "", mask, form
         if (mask === "cpf") val = formatCPF(val);
         if (mask === "cep") val = formatCEP(val);
         handleChange(field, val);
-      }} placeholder={placeholder} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong" />
+      }} placeholder={placeholder} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong" />
   </div>
 );
 
@@ -195,8 +195,8 @@ export default function PatientForm({ mode, patient }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-[#FBF8F3] border border-brand-champagne/70 shadow-sm rounded-xl overflow-hidden font-sans">
-      <div className="flex border-b border-[#E8DCCB] bg-[#F5EFE6] overflow-x-auto">
+    <form onSubmit={handleSubmit} className="bg-brand-surface border border-brand-champagne/70 shadow-sm rounded-xl overflow-hidden font-sans">
+      <div className="flex border-b border-brand-champagne/70 bg-brand-background overflow-x-auto">
         <TabButton id="GERAL" icon={User} label="Dados Pessoais" activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabButton id="ENDERECO" icon={MapPin} label="Endereço" activeTab={activeTab} setActiveTab={setActiveTab} />
         <TabButton id="CRM" icon={Megaphone} label="Relacionamento" activeTab={activeTab} setActiveTab={setActiveTab} />
@@ -204,7 +204,7 @@ export default function PatientForm({ mode, patient }: Props) {
       </div>
 
       <div className="p-8 max-h-[70vh] overflow-y-auto">
-        {error && <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600 font-light">{error}</div>}
+        {error && <div className="mb-6 rounded-lg border border-brand-ruby/20 bg-brand-ruby/5 p-4 text-sm text-brand-ruby font-normal">{error}</div>}
 
         {activeTab === "GERAL" && (
           <div className="space-y-6">
@@ -220,7 +220,7 @@ export default function PatientForm({ mode, patient }: Props) {
             </div>
             <div>
               <label className="mb-2 block text-[13px] text-brand-text">Alerta clínico importante</label>
-              <textarea value={formData.notes} onChange={(e) => handleChange("notes", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong min-h-15" />
+              <textarea value={formData.notes} onChange={(e) => handleChange("notes", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong min-h-15" />
             </div>
           </div>
         )}
@@ -248,14 +248,14 @@ export default function PatientForm({ mode, patient }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="mb-2 block text-[13px] text-brand-text">Origem da paciente</label>
-                <select value={formData.crmSource} onChange={(e) => handleChange("crmSource", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong">
+                <select value={formData.crmSource} onChange={(e) => handleChange("crmSource", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong">
                   <option value="">Selecione...</option>
                   {patientOrigins.map((origin) => <option key={origin} value={origin}>{origin}</option>)}
                 </select>
               </div>
               <div>
                 <label className="mb-2 block text-[13px] text-brand-text">Etapa no relacionamento</label>
-                <select value={formData.crmStatus} onChange={(e) => handleChange("crmStatus", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong">
+                <select value={formData.crmStatus} onChange={(e) => handleChange("crmStatus", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong">
                   {patientStatuses.map((status) => <option key={status} value={status}>{ptLabel(status)}</option>)}
                 </select>
               </div>
@@ -263,14 +263,14 @@ export default function PatientForm({ mode, patient }: Props) {
               <CustomInput label="Procedimento de Maior Interesse" field="interestProcedure" formData={formData} handleChange={handleChange} />
               <div>
                 <label className="mb-2 block text-[13px] text-brand-text">Perfil da paciente</label>
-                <select value={formData.patientProfile} onChange={(e) => handleChange("patientProfile", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong">
+                <select value={formData.patientProfile} onChange={(e) => handleChange("patientProfile", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong">
                   <option value="">Selecione...</option>
                   {patientProfiles.map((profile) => <option key={profile} value={profile}>{profile}</option>)}
                 </select>
               </div>
               <div>
                 <label className="mb-2 block text-[13px] text-brand-text">Resultado da avaliação</label>
-                <select value={formData.conversionStatus} onChange={(e) => handleChange("conversionStatus", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong">
+                <select value={formData.conversionStatus} onChange={(e) => handleChange("conversionStatus", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong">
                   <option value="">Não informado</option>
                   {conversionStatuses.map((status) => <option key={status.value} value={status.value}>{status.label}</option>)}
                 </select>
@@ -281,15 +281,15 @@ export default function PatientForm({ mode, patient }: Props) {
               <CustomInput label="Próximo contato sugerido" field="nextSuggestedAt" type="date" formData={formData} handleChange={handleChange} />
               <div className="md:col-span-2">
                 <label className="mb-2 block text-[13px] text-brand-text">Motivo de perda / objeção</label>
-                <textarea value={formData.lostReason} onChange={(e) => handleChange("lostReason", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong min-h-16" />
+                <textarea value={formData.lostReason} onChange={(e) => handleChange("lostReason", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong min-h-16" />
               </div>
               <div className="md:col-span-2">
                 <label className="mb-2 block text-[13px] text-brand-text">Observações comerciais</label>
-                <textarea value={formData.commercialNotes} onChange={(e) => handleChange("commercialNotes", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-[#641C2C] bg-brand-surface text-brand-strong min-h-20" />
+                <textarea value={formData.commercialNotes} onChange={(e) => handleChange("commercialNotes", e.target.value)} className="w-full border border-brand-champagne rounded-md py-2 px-3 text-[14px] outline-none focus:border-brand-primary bg-brand-surface text-brand-strong min-h-20" />
               </div>
-              <div className="md:col-span-2 rounded-md border border-brand-champagne/70 bg-[#F5EFE6]/70 p-4">
-                <p className="text-sm font-medium text-[#594438]">Uso de imagem para divulgação</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#594438]/70">
+              <div className="md:col-span-2 rounded-md border border-brand-champagne/70 bg-brand-background/70 p-4">
+                <p className="text-sm font-medium text-brand-text">Uso de imagem para divulgação</p>
+                <p className="mt-1 text-xs leading-relaxed text-brand-text/70">
                   O status não é alterado manualmente. A autorização passa a valer somente após a paciente assinar o termo específico na aba Contratos.
                 </p>
               </div>
@@ -299,9 +299,9 @@ export default function PatientForm({ mode, patient }: Props) {
 
         {activeTab === "ANAMNESE" && (
           <div className="space-y-7 animate-in fade-in duration-300 pb-10">
-            <div className="rounded-md border border-[#641C2C]/15 bg-[#F5EFE6]/70 p-5">
-              <p className="micro-label text-[#641C2C]">Ficha de anamnese</p>
-              <p className="mt-2 text-[13px] leading-6 text-[#594438]/70">
+            <div className="rounded-md border border-brand-primary/15 bg-brand-background/70 p-5">
+              <p className="micro-label text-brand-primary">Ficha de anamnese</p>
+              <p className="mt-2 text-[13px] leading-6 text-brand-text/70">
                 Essas respostas ficam salvas na ficha da paciente e podem ser preenchidas pela clínica ou pela paciente através do link on-line.
               </p>
             </div>
@@ -374,7 +374,7 @@ export default function PatientForm({ mode, patient }: Props) {
                 minha segurança.
               </p>
               <label className="flex items-center gap-2 text-sm text-brand-strong cursor-pointer font-medium">
-                <input type="checkbox" checked={formData.consentSigned} onChange={(e) => handleChange("consentSigned", e.target.checked)} className="h-4 w-4 rounded border-brand-champagne text-[#641C2C] focus:ring-[#C8A35F]" />
+                <input type="checkbox" checked={formData.consentSigned} onChange={(e) => handleChange("consentSigned", e.target.checked)} className="h-4 w-4 rounded border-brand-champagne text-brand-primary focus:ring-brand-champagne" />
                 Li e concordo
               </label>
             </div>
@@ -382,11 +382,11 @@ export default function PatientForm({ mode, patient }: Props) {
         )}
       </div>
 
-      <div className="bg-[#F8F3EC] border-t border-[#E8DCCB] p-6 flex justify-between items-center">
-        <p className="micro-label text-[#A18C7C] hidden md:block">Preencha as abas antes de salvar.</p>
+      <div className="bg-brand-surface border-t border-brand-champagne/70 p-6 flex justify-between items-center">
+        <p className="micro-label text-brand-taupe hidden md:block">Preencha as abas antes de salvar.</p>
         <div className="flex gap-4">
-          <button type="button" onClick={() => router.back()} className="px-6 py-3 text-[11px] font-bold uppercase tracking-widest text-[#A18C7C] hover:text-[#211C1A] transition-all">Cancelar</button>
-          <button type="submit" disabled={saving || !formData.name} className="flex items-center gap-2 bg-[#641C2C] px-8 py-3 text-[11px] font-bold uppercase tracking-widest text-[#F5EFE6] hover:bg-[#39151D] transition-all active:scale-95 disabled:opacity-60 rounded-md shadow-md">
+          <button type="button" onClick={() => router.back()} className="px-6 py-3 text-[11px] font-semibold text-brand-taupe hover:text-brand-strong transition-all">Cancelar</button>
+          <button type="submit" disabled={saving || !formData.name} className="flex items-center gap-2 bg-brand-primary px-8 py-3 text-[11px] font-semibold text-brand-background hover:bg-brand-primary-dark transition-all active:scale-95 disabled:opacity-60 rounded-md shadow-md">
             <CheckCircle size={14} />
             {saving ? "Salvando..." : "Salvar Cadastro"}
           </button>

@@ -9,10 +9,10 @@ export default function DashboardHeader({ loading, onRefresh }: Props) {
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <p className="micro-label mb-2 text-[#641C2C]">
+        <p className="micro-label mb-2 text-brand-primary">
           Mariana Thomaz Carmona
         </p>
-        <h1 className="text-5xl font-light tracking-tight text-[#211C1A]">
+        <h1 className="text-5xl font-normal tracking-tight text-brand-strong">
           Bem-vinda, Dra. Mariana
         </h1>
       </div>

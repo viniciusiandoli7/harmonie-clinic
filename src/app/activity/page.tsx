@@ -44,9 +44,9 @@ const ENTITY_LABEL: Record<string, string> = {
 };
 
 const ACTION_LABEL: Record<string, { label: string; className: string }> = {
-  CREATE: { label: "Criou", className: "bg-emerald-50 text-emerald-700" },
-  UPDATE: { label: "Alterou", className: "bg-amber-50 text-amber-700" },
-  DELETE: { label: "Excluiu", className: "bg-red-50 text-red-700" },
+  CREATE: { label: "Criou", className: "bg-brand-success/10 text-brand-success" },
+  UPDATE: { label: "Alterou", className: "bg-brand-warning/10 text-brand-warning" },
+  DELETE: { label: "Excluiu", className: "bg-brand-ruby/5 text-brand-ruby" },
 };
 
 function dayKey(value: string) {
@@ -141,7 +141,7 @@ function ActivityContent() {
             <option value={30}>Últimos 30 dias</option>
             <option value={90}>Últimos 90 dias</option>
           </select>
-          <button type="button" onClick={() => setShowPassword((v) => !v)} className="flex h-11 items-center gap-2 rounded-full border border-brand-champagne/70 px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-primary">
+          <button type="button" onClick={() => setShowPassword((v) => !v)} className="flex h-11 items-center gap-2 rounded-full border border-brand-champagne/70 px-4 text-[11px] font-semibold text-brand-primary">
             <KeyRound size={14} /> Trocar minha senha
           </button>
         </div>
@@ -157,7 +157,7 @@ function ActivityContent() {
             <span className="micro-label">Nova senha</span>
             <input type="password" required value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} className="mt-1 h-11 w-full rounded-md border border-brand-champagne/70 bg-brand-surface px-4" placeholder="mín. 8, letras e números" />
           </label>
-          <button className="h-11 rounded-full bg-brand-primary px-6 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Salvar</button>
+          <button className="h-11 rounded-full bg-brand-primary px-6 text-[11px] font-semibold text-white">Salvar</button>
           {passwordMsg && <p className="text-[12px] font-semibold text-brand-primary md:col-span-3">{passwordMsg}</p>}
         </form>
       )}
@@ -165,9 +165,9 @@ function ActivityContent() {
       {currentUser.isAdmin && perUser.length > 0 && (
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {perUser.map(([name, count]) => (
-            <button key={name} type="button" onClick={() => setUserFilter(userFilter === name ? "" : name)} className={`premium-card p-4 text-left transition ${userFilter === name ? "ring-2 ring-brand-primary" : ""}`}>
+            <button key={name} type="button" onClick={() => setUserFilter(userFilter === name ? "" : name)} className={`premium-card p-4 text-left transition ${userFilter === name ?"ring-2 ring-brand-primary":""}`}>
               <p className="micro-label mb-1">{name}</p>
-              <p className="font-serif text-3xl text-brand-primary">{count}</p>
+              <p className="font-semibold tabular-nums text-[24px] text-brand-primary">{count}</p>
               <p className="micro-label text-brand-taupe">atividades</p>
             </button>
           ))}
@@ -195,7 +195,7 @@ function ActivityContent() {
                         <span className="w-14 shrink-0 text-[11px] font-semibold text-brand-taupe">
                           {new Date(log.createdAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
                         </span>
-                        <span className={`w-fit shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] ${action.className}`}>
+                        <span className={`w-fit shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${action.className}`}>
                           {action.label}
                         </span>
                         <span className="micro-label w-fit shrink-0 text-brand-primary/70">

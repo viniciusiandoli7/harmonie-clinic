@@ -125,7 +125,7 @@ export default function TransactionModal({
 
         <form onSubmit={handleSubmit} className="space-y-5 p-6">
           {error && (
-            <div className="border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            <div className="border border-brand-ruby/20 bg-brand-ruby/5 p-3 text-sm text-brand-ruby">
               {error}
             </div>
           )}
@@ -139,7 +139,7 @@ export default function TransactionModal({
                 type="datetime-local"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 outline-none"
                 required
               />
             </div>
@@ -151,7 +151,7 @@ export default function TransactionModal({
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as TransactionType)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 outline-none"
               >
                 <option value="INCOME">Entrada</option>
                 <option value="EXPENSE">Saída</option>
@@ -166,7 +166,7 @@ export default function TransactionModal({
             <input
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="h-11 w-full border border-[#ECE7DD] px-3 outline-none"
+              className="h-11 w-full border border-brand-champagne/70 px-3 outline-none"
               required
             />
           </div>
@@ -179,7 +179,7 @@ export default function TransactionModal({
               <input
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 outline-none"
                 required
               />
             </div>
@@ -194,7 +194,7 @@ export default function TransactionModal({
                 step="0.01"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 outline-none"
                 required
               />
             </div>
@@ -207,7 +207,7 @@ export default function TransactionModal({
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="min-h-[110px] w-full border border-[#ECE7DD] p-3 outline-none"
+              className="min-h-[110px] w-full border border-brand-champagne/70 p-3 outline-none"
             />
           </div>
 
@@ -215,7 +215,7 @@ export default function TransactionModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-11 border border-[#ECE7DD] px-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#111827]"
+              className="h-11 border border-brand-champagne/70 px-5 text-sm font-semibold text-brand-strong"
             >
               Cancelar
             </button>
@@ -223,7 +223,7 @@ export default function TransactionModal({
             <button
               type="submit"
               disabled={saving}
-              className="h-11 bg-[#111111] px-5 text-sm font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-60"
+              className="h-11 bg-brand-strong px-5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {saving ? "Salvando..." : initialData ? "Salvar alterações" : "Salvar transação"}
             </button>

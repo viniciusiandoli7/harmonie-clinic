@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { withAuth } from "next-auth/middleware";
 
 /** Áreas exclusivas da administração (Dra. Mariana): financeiro e gestão. */
-const ADMIN_ONLY_PAGES = ["/finance", "/reports", "/executive", "/settings/users"];
+const ADMIN_ONLY_PAGES = ["/finance", "/reports", "/executive", "/settings/users", "/inventory"];
 const ADMIN_ONLY_APIS = [
   "/api/finance",
   "/api/financial-transactions",
@@ -13,6 +13,8 @@ const ADMIN_ONLY_APIS = [
   "/api/backups",
   "/api/system",
   "/api/users",
+  "/api/inventory-items",
+  "/api/inventory-movements",
 ];
 
 function matches(pathname: string, prefixes: string[]) {
@@ -26,7 +28,7 @@ export default withAuth(
     if (role === "ADMIN") return NextResponse.next();
 
     if (matches(pathname, ADMIN_ONLY_APIS)) {
-      return NextResponse.json({ error: "Acesso restrito à administração (financeiro)." }, { status: 403 });
+      return NextResponse.json({ error: "Acesso restrito à administração." }, { status: 403 });
     }
     if (matches(pathname, ADMIN_ONLY_PAGES)) {
       const url = req.nextUrl.clone();

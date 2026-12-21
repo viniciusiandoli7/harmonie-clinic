@@ -196,20 +196,20 @@ export default function AppointmentEditModal({
       <div className="modal-panel max-w-2xl">
         <div className="modal-head">
           <div>
-            <p className="micro-label text-[#C8A35F]">Agenda</p>
-            <h2 className="mt-2 text-[28px] text-[#111111]" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+            <p className="micro-label text-brand-taupe">Agenda</p>
+            <h2 className="mt-2 text-[28px] text-brand-strong" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
               {title}
             </h2>
           </div>
 
-          <button onClick={onClose} className="inline-flex h-10 w-10 items-center justify-center border border-[#ECE7DD] text-[#64748B] transition hover:text-[#111111]">
+          <button onClick={onClose} className="inline-flex h-10 w-10 items-center justify-center border border-brand-champagne/70 text-brand-taupe transition hover:text-brand-strong">
             <X size={16} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5 p-6">
           {error && (
-            <div className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="border border-brand-ruby/20 bg-brand-ruby/5 px-4 py-3 text-sm text-brand-ruby">
               {error}
             </div>
           )}
@@ -219,7 +219,7 @@ export default function AppointmentEditModal({
             <select
               value={patientId}
               onChange={(e) => setPatientId(e.target.value)}
-              className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none bg-brand-surface"
+              className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
               required
             >
               <option value="">Selecione...</option>
@@ -238,7 +238,7 @@ export default function AppointmentEditModal({
                 type="datetime-local"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
                 required
               />
             </div>
@@ -248,7 +248,7 @@ export default function AppointmentEditModal({
               <select
                 value={room}
                 onChange={(e) => setRoom(e.target.value as Room)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none bg-brand-surface"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
               >
                 <option value="A">Sala A</option>
                 <option value="B">Sala B</option>
@@ -262,7 +262,7 @@ export default function AppointmentEditModal({
               <select
                 value={procedureName}
                 onChange={(e) => setProcedureName(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none bg-brand-surface"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
                 required
               >
                 <option value="">Selecione...</option>
@@ -277,7 +277,7 @@ export default function AppointmentEditModal({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as AppointmentStatus)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none bg-brand-surface"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
               >
                 <option value="SCHEDULED">Agendada</option>
                 <option value="CONFIRMED">Confirmada</option>
@@ -297,7 +297,7 @@ export default function AppointmentEditModal({
               <select
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none bg-brand-surface"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
               >
                 <option value="30">30 min</option>
                 <option value="60">1 Hora</option>
@@ -315,7 +315,7 @@ export default function AppointmentEditModal({
                 placeholder="R$ 0,00"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
               />
             </div>
             
@@ -324,7 +324,7 @@ export default function AppointmentEditModal({
               <select
                 value={paymentStatus}
                 onChange={(e) => setPaymentStatus(e.target.value as PaymentStatus)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none bg-brand-surface"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none bg-brand-surface"
               >
                 <option value="PENDING">Pendente</option>
                 <option value="PAID">Pago</option>
@@ -338,7 +338,7 @@ export default function AppointmentEditModal({
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="min-h-17.5 w-full border border-[#ECE7DD] p-3 text-sm outline-none resize-none"
+              className="min-h-17.5 w-full border border-brand-champagne/70 p-3 text-sm outline-none resize-none"
             />
           </div>
 
@@ -347,7 +347,7 @@ export default function AppointmentEditModal({
               type="button"
               onClick={handleDelete}
               disabled={deleting || saving}
-              className="h-11 border border-red-200 px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-red-700 disabled:opacity-60 hover:bg-red-50 transition-colors"
+              className="h-11 border border-brand-ruby/20 px-5 text-[12px] font-semibold text-brand-ruby disabled:opacity-60 hover:bg-brand-ruby/5 transition-colors"
             >
               {deleting ? "Excluindo..." : "Excluir Agendamento"}
             </button>
@@ -356,7 +356,7 @@ export default function AppointmentEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-11 border border-[#ECE7DD] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111827] hover:bg-brand-surface-muted transition-colors"
+                className="h-11 border border-brand-champagne/70 px-5 text-[12px] font-semibold text-brand-strong hover:bg-brand-surface-muted transition-colors"
               >
                 Cancelar
               </button>
@@ -364,7 +364,7 @@ export default function AppointmentEditModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="h-11 bg-[#111111] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-60 hover:bg-[#C8A35F] transition-colors"
+                className="h-11 bg-brand-strong px-5 text-[12px] font-semibold text-white disabled:opacity-60 hover:bg-brand-champagne transition-colors"
               >
                 {saving ? "Salvando..." : "Salvar alterações"}
               </button>

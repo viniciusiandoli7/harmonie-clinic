@@ -56,8 +56,8 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen w-full bg-brand-background text-brand-text lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      {/* Painel da marca: vinho escuro, arco fino da capa do manual e a frase da Dra. */}
-      <aside className="relative hidden overflow-hidden bg-brand-primary-dark px-14 py-14 text-brand-background lg:flex lg:flex-col lg:justify-between">
+      {/* Painel da marca: vinho escuro, arco fino da capa do manual e a logo. */}
+      <aside className="relative hidden overflow-hidden bg-brand-primary-dark px-14 py-14 text-brand-background lg:flex lg:items-center lg:justify-center">
         <svg
           aria-hidden
           className="login-arc pointer-events-none absolute -right-40 top-24 h-[620px] w-[620px]"
@@ -67,27 +67,14 @@ export default function LoginPage() {
           <circle cx="310" cy="310" r="300" stroke="#D8C4AD" strokeOpacity="0.55" strokeWidth="1" />
         </svg>
 
-        <img src={brand.logoOffWhite} alt="Mariana Carmona" className="relative h-24 w-auto self-start object-contain" />
-
-        <div className="relative max-w-md">
-          <p className="micro-label font-light text-brand-champagne">Por que eu escolhi</p>
-          <p className="login-quote mt-4 font-serif text-[76px] italic leading-[0.95] text-brand-background">a naturalidade</p>
-          <span className="mt-8 block h-px w-20 bg-brand-champagne/70" />
-          <p className="mt-8 max-w-sm text-[14px] font-light leading-7 text-brand-background/75">
-            Estética autoral, acolhedora e sofisticada. Um cuidado que valoriza a individualidade, com leveza e atenção a cada detalhe.
-          </p>
-        </div>
-
-        <p className="micro-label relative font-light text-brand-champagne/80">
-          Rejuvenescimento · Harmonização · Pele
-        </p>
+        <img src={brand.logoOffWhite} alt="Mariana Carmona" className="relative m-auto h-auto w-[62%] max-w-[340px] object-contain" />
       </aside>
 
       <main className="flex items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-[400px]">
-          <img src={brand.logo} alt="Mariana Carmona" className="mx-auto h-28 w-auto object-contain lg:mx-0" />
+          <img src={brand.logo} alt="Mariana Carmona" className="mx-auto h-24 w-auto object-contain lg:hidden" />
 
-          <h1 className="mt-10 font-serif text-[44px] leading-none text-brand-strong">Entrar no sistema</h1>
+          <h1 className="mt-10 font-serif text-[40px] leading-none text-brand-strong lg:mt-0">Entrar no sistema</h1>
           <p className="mt-3 text-[13px] text-brand-text/80">{today || "\u00a0"}</p>
 
           <form onSubmit={handleSubmit} className="mt-10 space-y-6" noValidate>

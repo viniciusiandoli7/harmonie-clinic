@@ -27,8 +27,8 @@ export default function DashboardPeriodFilter({ value, onChange }: Props) {
             className={[
               "h-10 border px-4 text-xs font-semibold uppercase tracking-[0.18em] transition",
               active
-                ? "border-[#111111] bg-[#111111] text-white"
-                : "border-[#ECE7DD] bg-brand-surface text-[#111827] hover:bg-[#F8F5EE]",
+                ? "border-brand-strong bg-brand-strong text-white"
+                : "border-brand-champagne/70 bg-brand-surface text-brand-strong hover:bg-brand-background",
             ].join(" ")}
           >
             {option.label}

@@ -217,7 +217,7 @@ export default function InventoryPage() {
                 <option value="">Selecione o procedimento específico...</option>
                 {PROCEDURE_OPTIONS.map((procedure) => <option key={procedure} value={procedure}>{procedure}</option>)}
               </select>
-              <p className="mt-1 text-[10px] text-brand-taupe">Escolha o procedimento específico para evitar baixar o item errado no financeiro/agenda.</p>
+              <p className="mt-1 text-[11px] text-brand-taupe">Escolha o procedimento específico para evitar baixar o item errado no financeiro/agenda.</p>
             </label>
             <Field label="4. Quantidade de entrada" type="number" value={form.entryQuantity} onChange={(v: string) => setForm({ ...form, entryQuantity: v })} required />
             <ReadOnlyField label="5. Quantidade disponível" value={`${entryQuantity}`} hint="Automático no cadastro" />
@@ -295,7 +295,7 @@ export default function InventoryPage() {
                     "Observação",
                     "",
                   ].map((h) => (
-                    <th key={h} className="px-4 py-4 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-text/80">{h}</th>
+                    <th key={h} className="px-4 py-4 text-[11px] font-semibold text-brand-text/80">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -313,22 +313,22 @@ export default function InventoryPage() {
                       <td className="px-4 py-4 font-semibold text-brand-strong">{item.product}</td>
                       <td className="px-4 py-4 text-sm text-brand-text/65">{item.category || "—"}</td>
                       <td className="px-4 py-4 text-sm text-brand-text/65">{item.linkedProcedure || "—"}</td>
-                      <td className="px-4 py-4 text-sm font-bold text-brand-strong">{item.entryQuantity ?? item.quantity}</td>
-                      <td className="px-4 py-4 text-sm font-bold text-brand-strong">
+                      <td className="px-4 py-4 text-sm font-semibold text-brand-strong">{item.entryQuantity ?? item.quantity}</td>
+                      <td className="px-4 py-4 text-sm font-semibold text-brand-strong">
                         {item.quantity}
-                        {hasLowStock && <span className="ml-2 rounded-full bg-brand-danger/12 px-2 py-1 text-[10px] font-bold text-brand-danger">Reposição</span>}
+                        {hasLowStock && <span className="ml-2 rounded-full bg-brand-danger/12 px-2 py-1 text-[11px] font-semibold text-brand-danger">Reposição</span>}
                       </td>
                       <td className="px-4 py-4 text-sm text-brand-text/65">{formatDate(item.entryDate)}</td>
                       <td className="px-4 py-4 text-sm text-brand-text/65">{item.batch || "—"}</td>
                       <td className="px-4 py-4 text-sm">
                         {formatDate(item.expiresAt)}
-                        {hasExpiryAlert && <span className="ml-2 rounded-full bg-brand-warning/12 px-2 py-1 text-[10px] font-bold text-brand-warning">Validade</span>}
+                        {hasExpiryAlert && <span className="ml-2 rounded-full bg-brand-warning/12 px-2 py-1 text-[11px] font-semibold text-brand-warning">Validade</span>}
                       </td>
-                      <td className="px-4 py-4 font-serif text-lg text-brand-primary">{formatCurrency(item.unitValue)}</td>
-                      <td className="px-4 py-4 font-serif text-lg text-brand-primary">{formatCurrency(itemTotal)}</td>
-                      <td className="px-4 py-4 font-serif text-lg text-brand-primary">{formatCurrency(Number(item.applicationMaterialsValue || 0))}</td>
+                      <td className="px-4 py-4 font-semibold tabular-nums text-[15px] text-brand-primary">{formatCurrency(item.unitValue)}</td>
+                      <td className="px-4 py-4 font-semibold tabular-nums text-[15px] text-brand-primary">{formatCurrency(itemTotal)}</td>
+                      <td className="px-4 py-4 font-semibold tabular-nums text-[15px] text-brand-primary">{formatCurrency(Number(item.applicationMaterialsValue || 0))}</td>
                       <td className="px-4 py-4">
-                        <span className="rounded-full bg-brand-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-primary">
+                        <span className="rounded-full bg-brand-primary/10 px-3 py-1 text-[11px] font-semibold text-brand-primary">
                           {statusLabel(item.status)}
                         </span>
                       </td>
@@ -363,7 +363,7 @@ function Metric({ label, value, icon }: any) {
     <div className="premium-card flex items-center justify-between p-6">
       <div>
         <p className="micro-label">{label}</p>
-        <p className="mt-3 font-serif text-3xl text-brand-primary">{value}</p>
+        <p className="mt-3 font-semibold tabular-nums text-[24px] text-brand-primary">{value}</p>
       </div>
       <div className="rounded-md bg-brand-primary/10 p-3 text-brand-primary">{icon}</div>
     </div>
@@ -390,8 +390,8 @@ function ReadOnlyField({ label, value, hint }: any) {
   return (
     <label className="block">
       <span>{label}</span>
-      <input value={value} readOnly className="h-12 w-full border bg-brand-surface-muted/35 px-4 text-sm font-bold text-brand-primary" />
-      {hint && <p className="mt-1 text-[10px] text-brand-taupe">{hint}</p>}
+      <input value={value} readOnly className="h-12 w-full border bg-brand-surface-muted/35 px-4 text-sm font-semibold text-brand-primary" />
+      {hint && <p className="mt-1 text-[11px] text-brand-taupe">{hint}</p>}
     </label>
   );
 }

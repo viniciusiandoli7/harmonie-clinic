@@ -65,14 +65,14 @@ function ChartCard({
   rightLabel?: string;
 }) {
   return (
-    <div className="min-w-0 border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
+    <div className="min-w-0 border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-[13px] font-semibold uppercase tracking-[0.28em] text-[#8E9AAF]">
+        <h3 className="text-[13px] font-semibold text-brand-taupe">
           {title}
         </h3>
 
         {rightLabel ? (
-          <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#C8A35F]">
+          <span className="text-[12px] font-semibold text-brand-taupe">
             {rightLabel}
           </span>
         ) : null}
@@ -137,13 +137,13 @@ export default function DashboardCharts({ appointments }: Props) {
     return (
       <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
         <div className="xl:col-span-8">
-          <div className="h-[320px] border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm" />
+          <div className="h-[320px] border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm" />
         </div>
         <div className="xl:col-span-4">
-          <div className="h-[320px] border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm" />
+          <div className="h-[320px] border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm" />
         </div>
         <div className="xl:col-span-12">
-          <div className="h-[320px] border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm" />
+          <div className="h-[320px] border border-brand-champagne/70 bg-brand-surface p-8 shadow-sm" />
         </div>
       </div>
     );
@@ -233,16 +233,16 @@ export default function DashboardCharts({ appointments }: Props) {
                 {topProcedures.map((item, index) => (
                   <div
                     key={item.name}
-                    className="flex items-center justify-between border-b border-[#F3EFE7] pb-3"
+                    className="flex items-center justify-between border-b border-brand-background pb-3"
                   >
                     <div className="flex items-center gap-3">
                       <span
                         className="h-3 w-3"
                         style={{ backgroundColor: PIE_COLORS[index % PIE_COLORS.length] }}
                       />
-                      <span className="text-sm font-medium text-[#334155]">{item.name}</span>
+                      <span className="text-sm font-medium text-brand-strong">{item.name}</span>
                     </div>
-                    <span className="text-sm font-semibold text-[#111827]">{item.value}</span>
+                    <span className="text-sm font-semibold text-brand-strong">{item.value}</span>
                   </div>
                 ))}
               </div>

@@ -63,14 +63,14 @@ const PatientCard = memo(({ p, onOpenSale }: { p: any; onOpenSale: (p: any) => v
       tabIndex={0}
       onClick={handleNavigate}
       onKeyDown={(e) => e.key === "Enter" && handleNavigate()}
-      className={`card group relative flex cursor-pointer flex-col p-5 ${inactive ? "opacity-70" : ""}`}
+      className={`card group relative flex cursor-pointer flex-col p-5 ${inactive ?"opacity-70":""}`}
     >
       <div className="flex items-start gap-4">
         <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-brand-champagne bg-brand-background font-serif text-[18px] text-brand-primary">
           {initials}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-serif text-[22px] leading-tight text-brand-strong transition-colors group-hover:text-brand-primary">{p.name}</h3>
+          <h3 className="truncate font-serif text-[24px] leading-tight text-brand-strong transition-colors group-hover:text-brand-primary">{p.name}</h3>
           <p className="mt-1 flex items-center gap-1.5 text-[13px] text-brand-text">
             <Phone size={13} className="text-brand-taupe" /> {p.phone || "Sem telefone"}
           </p>

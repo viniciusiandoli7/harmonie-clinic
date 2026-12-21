@@ -126,11 +126,11 @@ export default function BlockedTimeEditModal({
       <div className="modal-panel max-w-xl">
         <div className="modal-head">
           <div>
-            <p className="micro-label text-[#C8A35F]">
+            <p className="micro-label text-brand-taupe">
               Agenda
             </p>
             <h2
-              className="mt-2 text-[28px] text-[#111111]"
+              className="mt-2 text-[28px] text-brand-strong"
               style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
             >
               Editar Bloqueio
@@ -140,7 +140,7 @@ export default function BlockedTimeEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#ECE7DD] text-[#64748B] transition hover:text-[#111111]"
+            className="inline-flex h-10 w-10 items-center justify-center border border-brand-champagne/70 text-brand-taupe transition hover:text-brand-strong"
           >
             <X size={16} />
           </button>
@@ -148,7 +148,7 @@ export default function BlockedTimeEditModal({
 
         <form onSubmit={handleSubmit} className="space-y-5 p-6">
           {error && (
-            <div className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="border border-brand-ruby/20 bg-brand-ruby/5 px-4 py-3 text-sm text-brand-ruby">
               {error}
             </div>
           )}
@@ -160,7 +160,7 @@ export default function BlockedTimeEditModal({
                 type="datetime-local"
                 value={start}
                 onChange={(e) => setStart(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
                 required
               />
             </div>
@@ -171,7 +171,7 @@ export default function BlockedTimeEditModal({
                 type="datetime-local"
                 value={end}
                 onChange={(e) => setEnd(e.target.value)}
-                className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+                className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
                 required
               />
             </div>
@@ -183,7 +183,7 @@ export default function BlockedTimeEditModal({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Ex.: Frei Caneca, Mooca, Perdizes, compromisso"
-              className="h-11 w-full border border-[#ECE7DD] px-3 text-sm outline-none"
+              className="h-11 w-full border border-brand-champagne/70 px-3 text-sm outline-none"
             />
           </div>
 
@@ -192,7 +192,7 @@ export default function BlockedTimeEditModal({
               type="button"
               onClick={handleDelete}
               disabled={deleting || saving}
-              className="h-11 border border-red-200 px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-red-700 disabled:opacity-60"
+              className="h-11 border border-brand-ruby/20 px-5 text-[12px] font-semibold text-brand-ruby disabled:opacity-60"
             >
               {deleting ? "Excluindo..." : "Excluir"}
             </button>
@@ -201,7 +201,7 @@ export default function BlockedTimeEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-11 border border-[#ECE7DD] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111827]"
+                className="h-11 border border-brand-champagne/70 px-5 text-[12px] font-semibold text-brand-strong"
               >
                 Cancelar
               </button>
@@ -209,7 +209,7 @@ export default function BlockedTimeEditModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="h-11 bg-[#111111] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-60"
+                className="h-11 bg-brand-strong px-5 text-[12px] font-semibold text-white disabled:opacity-60"
               >
                 {saving ? "Salvando..." : "Salvar alterações"}
               </button>

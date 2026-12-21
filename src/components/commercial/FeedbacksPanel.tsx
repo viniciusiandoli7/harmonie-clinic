@@ -111,13 +111,13 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
                 <div className="min-w-0">
                   <p className="text-[13px] font-semibold text-brand-strong">
                     <a href={`/patients/${row.patientId}`} className="hover:underline">{row.patientName}</a>
-                    {row.rating ? <span className="ml-2 text-amber-500">{"★".repeat(row.rating)}</span> : null}
-                    <span className={`ml-2 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${row.approved ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                    {row.rating ? <span className="ml-2 text-brand-warning">{"★".repeat(row.rating)}</span> : null}
+                    <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.approved ?"bg-brand-success/10 text-brand-success":"bg-brand-warning/10 text-brand-warning"}`}>
                       {row.approved ? "Aprovado" : "Aguardando aprovação"}
                     </span>
                   </p>
                   <p className="mt-1 whitespace-pre-line text-[12px] text-brand-text/75">{row.content}</p>
-                  <p className="mt-1 text-[10px] text-brand-taupe">{fmtDate(row.createdAt)} • {row.sellerName}</p>
+                  <p className="mt-1 text-[11px] text-brand-taupe">{fmtDate(row.createdAt)} • {row.sellerName}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {isAdmin && (
@@ -125,7 +125,7 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
                       <CheckCircle2 size={13} /> {row.approved ? "Desaprovar" : "Aprovar"}
                     </button>
                   )}
-                  <button type="button" onClick={() => remove(row)} className="text-red-300 hover:text-red-500" aria-label="Excluir">
+                  <button type="button" onClick={() => remove(row)} className="text-brand-ruby/60 hover:text-brand-ruby" aria-label="Excluir">
                     <Trash2 size={16} />
                   </button>
                 </div>

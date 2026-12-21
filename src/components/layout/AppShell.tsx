@@ -27,7 +27,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen w-full">
       {!isFullScreenPage && <Sidebar />}
 
-      <main className={`min-w-0 flex-1 ${isFullScreenPage ? "w-full" : ""}`}>
+      <main className={`min-w-0 flex-1 ${isFullScreenPage ?"w-full":""}`}>
         <div className={container}>
           {children}
         </div>

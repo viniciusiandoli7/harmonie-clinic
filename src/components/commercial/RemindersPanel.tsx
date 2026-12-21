@@ -90,11 +90,11 @@ export default function RemindersPanel() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {item.status === "CONFIRMED" ? (
-                  <span className="micro-label flex items-center gap-1 text-emerald-700">
+                  <span className="micro-label flex items-center gap-1 text-brand-success">
                     <CheckCircle2 size={13} /> Confirmada
                   </span>
                 ) : item.reminderSentAt ? (
-                  <span className="micro-label text-amber-700">Lembrete enviado {fmtTime(item.reminderSentAt)}</span>
+                  <span className="micro-label text-brand-warning">Lembrete enviado {fmtTime(item.reminderSentAt)}</span>
                 ) : null}
                 <button type="button" onClick={() => send(item)} className={buttonGhost}>
                   <MessageCircle size={13} /> {item.reminderSentAt ? "Reenviar" : "Enviar lembrete"}

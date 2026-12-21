@@ -128,10 +128,10 @@ export default function TeamUsersPage() {
           </div>
 
           {message && (
-            <p className={`rounded-md px-4 py-3 text-[12px] font-semibold ${message.type === "ok" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>{message.text}</p>
+            <p className={`rounded-md px-4 py-3 text-[12px] font-semibold ${message.type ==="ok"?"bg-brand-success/10 text-brand-success":"bg-brand-ruby/5 text-brand-ruby"}`}>{message.text}</p>
           )}
 
-          <button disabled={saving} className="h-12 w-full rounded-full bg-brand-primary text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:opacity-90 disabled:opacity-50">
+          <button disabled={saving} className="h-12 w-full rounded-full bg-brand-primary text-[11px] font-semibold text-white transition hover:opacity-90 disabled:opacity-50">
             {saving ? "Criando…" : "Criar conta"}
           </button>
         </form>
@@ -148,18 +148,18 @@ export default function TeamUsersPage() {
           ) : (
             <ul className="divide-y divide-brand-champagne/60">
               {users.map((user) => (
-                <li key={user.id} className={`flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between ${user.isActive ? "" : "opacity-55"}`}>
+                <li key={user.id} className={`flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between ${user.isActive ?"":"opacity-55"}`}>
                   <div className="flex min-w-0 items-center gap-4">
                     <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-brand-primary/10 font-serif text-xl text-brand-primary">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 truncate text-[14px] font-bold text-brand-strong">
+                      <p className="flex items-center gap-2 truncate text-[14px] font-semibold text-brand-strong">
                         {user.name}
-                        <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] ${user.role === "ADMIN" ? "bg-brand-primary text-white" : "bg-brand-background-secondary/50 text-brand-primary"}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${user.role ==="ADMIN"?"bg-brand-primary text-white":"bg-brand-background-secondary/50 text-brand-primary"}`}>
                           {user.role === "ADMIN" ? "Admin" : "Comercial"}
                         </span>
-                        {!user.isActive && <span className="micro-label text-red-600">Desativada</span>}
+                        {!user.isActive && <span className="micro-label text-brand-ruby">Desativada</span>}
                       </p>
                       <p className="truncate text-[11px] text-brand-text/80">
                         @{user.username} • {user.jobTitle || "—"} • Último acesso: {formatDateTime(user.lastLoginAt)}
@@ -167,16 +167,16 @@ export default function TeamUsersPage() {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <a href={`/activity?user=${encodeURIComponent(user.name)}`} className="rounded-full border border-brand-champagne/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
+                    <a href={`/activity?user=${encodeURIComponent(user.name)}`} className="rounded-full border border-brand-champagne/70 px-3 py-2 text-[11px] font-semibold text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
                       Atividades
                     </a>
-                    <button type="button" onClick={() => resetPassword(user)} className="flex items-center gap-1 rounded-full border border-brand-champagne/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
+                    <button type="button" onClick={() => resetPassword(user)} className="flex items-center gap-1 rounded-full border border-brand-champagne/70 px-3 py-2 text-[11px] font-semibold text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
                       <KeyRound size={12} /> Senha
                     </button>
-                    <button type="button" onClick={() => updateUser(user, { role: user.role === "ADMIN" ? "COMERCIAL" : "ADMIN" })} className="flex items-center gap-1 rounded-full border border-brand-champagne/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
+                    <button type="button" onClick={() => updateUser(user, { role: user.role === "ADMIN" ? "COMERCIAL" : "ADMIN" })} className="flex items-center gap-1 rounded-full border border-brand-champagne/70 px-3 py-2 text-[11px] font-semibold text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
                       <ShieldCheck size={12} /> {user.role === "ADMIN" ? "Tornar comercial" : "Tornar admin"}
                     </button>
-                    <button type="button" onClick={() => updateUser(user, { isActive: !user.isActive })} className="flex items-center gap-1 rounded-full border border-brand-champagne/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
+                    <button type="button" onClick={() => updateUser(user, { isActive: !user.isActive })} className="flex items-center gap-1 rounded-full border border-brand-champagne/70 px-3 py-2 text-[11px] font-semibold text-brand-primary hover:bg-[rgba(100,28,44,.06)]">
                       {user.isActive ? <><UserRoundX size={12} /> Desativar</> : <><UserRoundCheck size={12} /> Reativar</>}
                     </button>
                   </div>

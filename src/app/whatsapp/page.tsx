@@ -146,18 +146,17 @@ export default function WhatsAppPage() {
   }
 
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <header className="border-b border-[rgba(90,31,43,.12)] pb-8">
-        <p className="micro-label text-brand-primary/70">Relacionamento premium</p>
-        <h1 className="page-title mt-2">WhatsApp</h1>
-        <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/64">
+    <div className="text-brand-text">
+      <header className="mb-8 border-b border-brand-champagne/70 pb-6">
+        <h1 className="page-title">WhatsApp</h1>
+        <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
           Biblioteca de mensagens prontas para confirmação, pré e pós-procedimento, retorno, reativação, feedback e cobrança delicada.
         </p>
       </header>
 
       {(error || success) && (
         <div
-          className={`mt-6 rounded-3xl border px-5 py-4 text-[13px] leading-6 ${
+          className={`mt-6 rounded-[10px] border px-5 py-4 text-[13px] leading-6 ${
             error
               ? "border-brand-danger/20 bg-brand-danger/8 text-brand-danger"
               : "border-brand-success/20 bg-brand-success/10 text-brand-success"
@@ -250,7 +249,7 @@ export default function WhatsAppPage() {
                 onChange={(e) => setForm({ ...form, defaultTime: e.target.value })}
                 className="input-premium"
               />
-              <span className="mt-2 block text-[11px] leading-5 text-brand-text/55">
+              <span className="mt-2 block text-[11px] leading-5 text-brand-text/80">
                 Opcional. Use <strong>[horario]</strong> na mensagem para encaixar esse horário no texto.
               </span>
             </label>
@@ -266,7 +265,7 @@ export default function WhatsAppPage() {
               />
             </label>
 
-            <div className="rounded-3xl bg-brand-primary/8 p-4 text-[12px] leading-6 text-brand-text/64">
+            <div className="rounded-[10px] bg-brand-primary/8 p-4 text-[12px] leading-6 text-brand-text/80">
               <div className="flex items-center gap-2 font-semibold text-brand-primary">
                 <Plus size={13} /> Variáveis rápidas
               </div>

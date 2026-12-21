@@ -26,7 +26,7 @@ function addMinutes(date: Date, minutes: number) {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#96A4C1]">
+    <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A18C7C]">
       {children}
     </label>
   );
@@ -94,8 +94,8 @@ export default function BlockedTimeQuickModal({
 
   return (
     <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-xl border border-[#F0ECE4] bg-white shadow-[0_20px_60px_rgba(17,17,17,0.18)]">
-        <div className="flex items-center justify-between border-b border-[#F0ECE4] bg-[#FCFAF6] px-6 py-4">
+      <div className="w-full max-w-xl border border-[#F0ECE4] bg-brand-surface shadow-[0_20px_60px_rgba(17,17,17,0.18)]">
+        <div className="flex items-center justify-between border-b border-[#F0ECE4] bg-[#F8F3EC] px-6 py-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.34em] text-[#C8A35F]">
               Agenda
@@ -124,9 +124,9 @@ export default function BlockedTimeQuickModal({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#F0ECE4] bg-[#FCFAF6] px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#F0ECE4] bg-[#F8F3EC] px-4 py-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5A1F2B]">Bloqueio geral</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]">Bloqueio geral</p>
               <p className="mt-1 text-[11px] text-[#64748B]">O período fica indisponível para novas consultas nas duas salas.</p>
             </div>
             <button
@@ -139,7 +139,7 @@ export default function BlockedTimeQuickModal({
                 setStart(toLocalInputValue(base));
                 setEnd(toLocalInputValue(finish));
               }}
-              className="h-9 border border-[#DCC2C7] bg-white px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5A1F2B] transition hover:bg-[#F4E8E8]"
+              className="h-9 border border-[#DCC2C7] bg-brand-surface px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#641C2C] transition hover:bg-[#F4E8E8]"
             >
               Usar diária 08:00–20:30
             </button>

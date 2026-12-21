@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
+/*
+ * Identidade visual Mariana Carmona (Manual de Identidade Visual, dez/2026).
+ * Bordô como assinatura; tons quentes e neutros como base.
+ * Distribuição: 50% neutros naturais | 30% vinhos e marrons | 15% off-white e champagne | 5% rubi.
+ *
+ * IMPORTANTE: estilos de elemento ficam em @layer base e classes próprias em @layer components.
+ * Fora de camada, o CSS vence as classes utilitárias do Tailwind v4 (era o motivo de títulos
+ * claros aparecerem escuros e de "flex" não funcionar em <label>).
+ */
 :root {
-  --primary: #5A1F2B;
-  --primary-dark: #3F1620;
-  --background: #F7F2EA;
-  --background-secondary: #D8C4AE;
-  --surface: #FBF8F2;
-  --surface-muted: #EFE5D8;
-  --text-primary: #5B3A2E;
-  --text-strong: #1E1A18;
-  --border: rgba(90, 31, 43, 0.12);
-  --hover: rgba(90, 31, 43, 0.08);
-  --success: #6D9B73;
-  --warning: #C9A227;
-  --danger: #A13D3D;
-  --shadow-soft: 0 18px 55px rgba(63, 22, 32, 0.08);
-  --shadow-card: 0 14px 35px rgba(90, 31, 43, 0.06);
+  --primary: #641c2c; /* Bordô profundo: assinatura, CTAs e detalhes */
+  --primary-dark: #39151d; /* Vinho escuro: fundos escuros */
+  --ruby: #8c1425; /* Vermelho rubi: só pontos de destaque/alerta */
+  --brown: #594438; /* Marrom sofisticado */
+  --taupe: #a18c7c; /* Taupe: textos secundários */
+  --champagne: #d8c4ad; /* Bege champagne: linhas e detalhes */
+  --background: #f5efe6; /* Off-white */
+  --background-secondary: #d8c4ad;
+  --surface: #fbf8f3;
+  --surface-muted: #efe6da;
+  --text-primary: #594438;
+  --text-strong: #211c1a; /* Preto quente */
+  --border: rgba(161, 140, 124, 0.32);
+  --hover: rgba(100, 28, 44, 0.06);
+  --success: #5f7f5a;
+  --warning: #b0832e;
+  --danger: #8c1425;
+  --shadow-soft: 0 1px 2px rgba(57, 21, 29, 0.05);
+  --shadow-card: 0 1px 2px rgba(57, 21, 29, 0.04);
 }
 
 @theme inline {
   --color-brand-primary: var(--primary);
   --color-brand-primary-dark: var(--primary-dark);
+  --color-brand-ruby: var(--ruby);
+  --color-brand-brown: var(--brown);
+  --color-brand-taupe: var(--taupe);
+  --color-brand-champagne: var(--champagne);
   --color-brand-background: var(--background);
   --color-brand-background-secondary: var(--background-secondary);
   --color-brand-surface: var(--surface);
@@ -30,193 +47,255 @@
   --color-brand-success: var(--success);
   --color-brand-warning: var(--warning);
   --color-brand-danger: var(--danger);
+  --font-sans: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --shadow-card: 0 1px 2px rgba(57, 21, 29, 0.04);
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--text-strong);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: rgba(100, 28, 44, 0.16);
+    color: var(--primary-dark);
+  }
+
+  /* Rótulo de formulário: caixa alta com tracking, como no manual (Montserrat, +150 a +250). */
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--taupe);
+  }
+
+  input,
+  select,
+  textarea {
+    border-color: var(--border);
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: var(--text-strong);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(89, 68, 56, 0.4);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 28, 44, 0.1);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(161, 140, 124, 0.45);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--taupe);
+  }
 }
 
-body {
-  background:
-    radial-gradient(circle at top left, rgba(90, 31, 43, 0.06), transparent 34rem),
-    linear-gradient(135deg, var(--background), #F3E8DA 100%);
-  color: var(--text-primary);
-  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: geometricPrecision;
-  letter-spacing: -0.01em;
-}
+@layer components {
+  /* Superfície padrão: plana, linha fina champagne, sem vidro nem sombra pesada. */
+  .card,
+  .premium-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 160ms ease;
+  }
 
-h1, h2, h3, h4, .font-serif {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  color: var(--text-strong);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
+  .card:hover,
+  .premium-card:hover {
+    border-color: rgba(100, 28, 44, 0.28);
+  }
 
-::selection {
-  background: rgba(90, 31, 43, 0.18);
-  color: var(--primary-dark);
-}
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    background: var(--primary);
+    padding: 0.85rem 1.4rem;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--background);
+    transition: background-color 160ms ease;
+  }
 
-.card,
-.premium-card {
-  border: 1px solid var(--border);
-  background: rgba(251, 248, 242, 0.88);
-  border-radius: 24px;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px);
-  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease, background 240ms ease;
-}
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
 
-.card:hover,
-.premium-card:hover {
-  border-color: rgba(90, 31, 43, 0.24);
-  box-shadow: var(--shadow-soft);
-  transform: translateY(-1px);
-}
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: transparent;
+    padding: 0.8rem 1.2rem;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  padding: 0.95rem 1.4rem;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: #F7F2EA;
-  border-radius: 999px;
-  transition: transform 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
-  border: 1px solid rgba(90, 31, 43, 0.22);
-  box-shadow: 0 14px 30px rgba(90, 31, 43, 0.18);
-}
+  .btn-secondary:hover {
+    background: var(--hover);
+    border-color: rgba(100, 28, 44, 0.3);
+  }
 
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 18px 40px rgba(90, 31, 43, 0.24);
-}
+  .section-title,
+  .micro-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--taupe);
+  }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  border: 1px solid var(--border);
-  background: rgba(251, 248, 242, 0.72);
-  padding: 0.9rem 1.25rem;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--primary);
-  border-radius: 999px;
-  transition: all 220ms ease;
-}
+  .page-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--text-strong);
+  }
 
-.btn-secondary:hover {
-  background: rgba(90, 31, 43, 0.08);
-  border-color: rgba(90, 31, 43, 0.24);
-}
+  /* Destaque serifado em itálico (palavra de destaque do manual). */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+  }
 
-.section-title,
-label,
-.micro-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
-  color: rgba(91, 58, 46, 0.68);
-  margin-bottom: 0.5rem;
-  display: block;
-}
+  .input-premium {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 0 0.9rem;
+    font-size: 13px;
+    color: var(--text-strong);
+  }
 
-.page-title {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.65rem, 5vw, 4.85rem);
-  line-height: 0.94;
-  font-weight: 500;
-  color: var(--text-strong);
-}
+  /* Linha fina com arco orgânico (capa do manual). */
+  .brand-rule {
+    display: block;
+    width: 72px;
+    height: 1px;
+    background: var(--champagne);
+  }
 
-input,
-select,
-textarea {
-  border-color: var(--border) !important;
-  border-radius: 16px !important;
-  background: rgba(251, 248, 242, 0.72) !important;
-  color: var(--text-strong) !important;
-  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
-}
+  .animate-soft-in {
+    animation: softIn 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
 
-input::placeholder,
-textarea::placeholder {
-  color: rgba(91, 58, 46, 0.38) !important;
-}
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: rgba(90, 31, 43, 0.42) !important;
-  outline: none !important;
-  box-shadow: 0 0 0 4px rgba(90, 31, 43, 0.08) !important;
-  background: rgba(251, 248, 242, 0.94) !important;
-}
-
-button,
-a {
-  outline-color: rgba(90, 31, 43, 0.45);
-}
-
-*:focus-visible {
-  outline: 2px solid rgba(90, 31, 43, 0.42);
-  outline-offset: 3px;
-}
-
-.animate-soft-in {
-  animation: softIn 360ms ease both;
+  /* Campo de busca do dashboard: remove o "input dentro de input". */
+  .search-shell input,
+  .search-shell input:focus,
+  .patient-search-input,
+  .patient-search-input:focus {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+  }
 }
 
 @keyframes softIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: rgba(216, 196, 174, 0.22); }
-::-webkit-scrollbar-thumb { background: rgba(90, 31, 43, 0.2); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(90, 31, 43, 0.38); }
-
-.input-premium {
-  width: 100%;
-  min-height: 2.75rem;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: rgba(251, 248, 242, 0.78);
-  padding: 0 0.95rem;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-strong);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Campo de busca do dashboard: remove o “input dentro de input” criado pelo estilo global. */
-.search-shell input,
-.search-shell input:focus,
-.patient-search-input,
-.patient-search-input:focus {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-  padding: 0 !important;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* Abas e listas com rolagem horizontal sem barra visível */
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

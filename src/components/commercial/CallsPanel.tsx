@@ -111,13 +111,13 @@ export default function CallsPanel({ month, isAdmin }: { month: string; isAdmin:
         ) : calls.length === 0 ? (
           <Empty>Nenhuma ligação registrada neste mês.</Empty>
         ) : (
-          <ul className="divide-y divide-[rgba(90,31,43,.08)]">
+          <ul className="divide-y divide-brand-champagne/60">
             {calls.map((call) => (
               <li key={call.id} className="flex items-center justify-between gap-3 py-3">
                 <div className="min-w-0">
                   <p className="text-[13px] font-semibold text-brand-strong">
                     {call.patientId ? <a href={`/patients/${call.patientId}`} className="hover:underline">{call.contactName || "Paciente"}</a> : call.contactName}
-                    <span className={`ml-2 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${call.answered ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>
+                    <span className={`ml-2 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${call.answered ? "bg-emerald-50 text-emerald-700" : "bg-brand-surface-muted text-brand-text"}`}>
                       {OUTCOME_LABEL[call.outcome || ""] || call.outcome}
                     </span>
                   </p>

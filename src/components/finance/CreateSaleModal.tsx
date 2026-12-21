@@ -198,11 +198,11 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
 
   return (
     <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans">
-      <div className="w-full max-w-6xl bg-white shadow-2xl rounded-sm flex flex-col h-[90vh] overflow-hidden">
+      <div className="w-full max-w-6xl bg-brand-surface shadow-2xl rounded-sm flex flex-col h-[90vh] overflow-hidden">
         
-        <div className="bg-[#1E1A18] px-8 py-6 flex justify-between items-center border-b border-[#5A1F2B]/30">
+        <div className="bg-[#211C1A] px-8 py-6 flex justify-between items-center border-b border-[#641C2C]/30">
           <div className="flex items-center gap-4">
-            <ShoppingCart size={24} style={{ color: '#5A1F2B' }} />
+            <ShoppingCart size={24} style={{ color: '#641C2C' }} />
             <h2 
               className="text-xl font-serif font-bold uppercase tracking-[0.25em]"
               style={{ color: '#FFFFFF', margin: 0 }} 
@@ -210,70 +210,70 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
               Caixa / Ponto de Venda
             </h2>
           </div>
-          <button onClick={onClose} style={{ color: '#FFFFFF' }} className="hover:text-[#5A1F2B] transition-all">
+          <button onClick={onClose} style={{ color: '#FFFFFF' }} className="hover:text-[#641C2C] transition-all">
             <X size={32} />
           </button>
         </div>
 
         <div className="flex flex-1 overflow-hidden">
-          <div className="w-2/3 p-8 flex flex-col bg-[#FAFAFA] border-r border-gray-200 overflow-y-auto">
+          <div className="w-2/3 p-8 flex flex-col bg-[#F8F3EC] border-r border-brand-champagne/60 overflow-y-auto">
             <div className="mb-6">
-              <span className="text-[10px] font-black text-[#96A4C1] uppercase tracking-widest">Paciente Selecionado</span>
-              <h3 className="text-2xl font-serif text-[#1E1A18] mt-1">{patient?.name}</h3>
+              <span className="text-[10px] font-semibold text-[#A18C7C] uppercase tracking-widest">Paciente Selecionado</span>
+              <h3 className="text-2xl font-serif text-[#211C1A] mt-1">{patient?.name}</h3>
             </div>
 
-            <div className="bg-white border border-gray-200 p-6 rounded-sm shadow-sm mb-8">
-              <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5A1F2B] mb-6">Adicionar Serviço</h4>
+            <div className="bg-brand-surface border border-brand-champagne/60 p-6 rounded-sm shadow-sm mb-8">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#641C2C] mb-6">Adicionar Serviço</h4>
               <div className="grid grid-cols-12 gap-4 mb-4">
                 <div className="col-span-5">
-                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Tratamento</label>
-                  <select value={treatment} onChange={(e) => { setTreatment(e.target.value); setUnit(guessUnitFromName(e.target.value)); }} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
+                  <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Tratamento</label>
+                  <select value={treatment} onChange={(e) => { setTreatment(e.target.value); setUnit(guessUnitFromName(e.target.value)); }} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-[#641C2C] bg-transparent text-[#211C1A]">
                     <option value="">Selecione o procedimento...</option>
-                    {TREATMENTS.map(t => <option key={t} value={t} className="text-[#1E1A18]">{t}</option>)}
+                    {TREATMENTS.map(t => <option key={t} value={t} className="text-[#211C1A]">{t}</option>)}
                   </select>
                 </div>
                 <div className="col-span-4">
-                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Profissional</label>
-                  <select value={professional} onChange={(e) => setProfessional(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
-                    {PROFESSIONALS.map(p => <option key={p} value={p} className="text-[#1E1A18]">{p}</option>)}
+                  <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Profissional</label>
+                  <select value={professional} onChange={(e) => setProfessional(e.target.value)} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-[#641C2C] bg-transparent text-[#211C1A]">
+                    {PROFESSIONALS.map(p => <option key={p} value={p} className="text-[#211C1A]">{p}</option>)}
                   </select>
                 </div>
                 <div className="col-span-2">
-                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Preço (R$)</label>
-                  <input type="number" value={price} onChange={(e) => setPrice(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] placeholder:text-gray-400 text-[#1E1A18] font-sans font-semibold tabular-nums" placeholder="0,00" />
+                  <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Preço (R$)</label>
+                  <input type="number" value={price} onChange={(e) => setPrice(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-[#641C2C] placeholder:text-brand-taupe text-[#211C1A] font-sans font-semibold tabular-nums" placeholder="0,00" />
                 </div>
                 <div className="col-span-1">
-                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Qtd</label>
-                  <input type="number" min="1" value={qty} onChange={(e) => setQty(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-gray-300 py-2 text-sm outline-none text-center text-[#1E1A18] font-sans font-semibold tabular-nums" />
+                  <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Qtd</label>
+                  <input type="number" min="1" value={qty} onChange={(e) => setQty(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-brand-champagne py-2 text-sm outline-none text-center text-[#211C1A] font-sans font-semibold tabular-nums" />
                 </div>
               </div>
               <div className="flex gap-4 items-end">
                 <div className="w-40">
-                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Saldo em</label>
-                  <select value={unit} onChange={(e) => setUnit(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
+                  <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Saldo em</label>
+                  <select value={unit} onChange={(e) => setUnit(e.target.value)} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-[#641C2C] bg-transparent text-[#211C1A]">
                     {TREATMENT_UNITS.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
                   </select>
                 </div>
                 {unit !== "SESSAO" && (
                   <div className="w-28">
-                    <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Total ({unitShort(unit)})</label>
-                    <input type="number" min="0" step="any" value={amount} onChange={(e) => setAmount(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-gray-300 py-2 text-sm outline-none text-center text-[#1E1A18] font-sans font-semibold tabular-nums" placeholder="150" />
+                    <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Total ({unitShort(unit)})</label>
+                    <input type="number" min="0" step="any" value={amount} onChange={(e) => setAmount(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border-b border-brand-champagne py-2 text-sm outline-none text-center text-[#211C1A] font-sans font-semibold tabular-nums" placeholder="150" />
                   </div>
                 )}
                 <div className="flex-1">
-                  <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Observação (ex: Glabela, 40 unidades)</label>
-                  <input type="text" value={observation} onChange={(e) => setObservation(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] placeholder:text-gray-400 text-[#1E1A18]" placeholder="Detalhes opcionais..." />
+                  <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Observação (ex: Glabela, 40 unidades)</label>
+                  <input type="text" value={observation} onChange={(e) => setObservation(e.target.value)} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-[#641C2C] placeholder:text-brand-taupe text-[#211C1A]" placeholder="Detalhes opcionais..." />
                 </div>
-                <button onClick={handleAddItem} className="bg-[#5A1F2B] text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest rounded-sm flex items-center gap-2 hover:bg-[#b08d4f] transition-all shadow-md">
+                <button onClick={handleAddItem} className="bg-[#641C2C] text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest rounded-sm flex items-center gap-2 hover:bg-[#39151D] transition-all shadow-md">
                   <Plus size={14} /> Incluir
                 </button>
               </div>
             </div>
 
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#96A4C1] mb-4">Itens da Venda</h4>
-            <div className="flex-1 bg-white border border-gray-100 rounded-sm overflow-hidden">
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A18C7C] mb-4">Itens da Venda</h4>
+            <div className="flex-1 bg-brand-surface border border-brand-champagne/60 rounded-sm overflow-hidden">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#FAF8F3] border-b border-gray-100 text-[9px] font-black uppercase text-gray-700 tracking-widest">
+                <thead className="bg-[#F8F3EC] border-b border-brand-champagne/60 text-[9px] font-semibold uppercase text-brand-strong tracking-widest">
                   <tr>
                     <th className="p-4">Serviço / Detalhes</th>
                     <th className="p-4 text-center">Qtd</th>
@@ -281,21 +281,21 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
                     <th className="p-4 text-center">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-brand-champagne/60">
                   {cart.length === 0 ? (
-                    <tr><td colSpan={4} className="p-12 text-center text-gray-400 italic">Carrinho vazio.</td></tr>
+                    <tr><td colSpan={4} className="p-12 text-center text-brand-taupe italic">Carrinho vazio.</td></tr>
                   ) : (
                     cart.map((item, index) => (
-                      <tr key={index} className="hover:bg-[#FCFAF6] transition-colors">
+                      <tr key={index} className="hover:bg-[#F8F3EC] transition-colors">
                         <td className="p-4">
-                          <p className="font-bold text-[#1E1A18]">{item.description}</p>
-                          <p className="text-[10px] text-[#5A1F2B] font-bold uppercase tracking-tighter">{item.observation}</p>
+                          <p className="font-bold text-[#211C1A]">{item.description}</p>
+                          <p className="text-[10px] text-[#641C2C] font-bold uppercase tracking-tighter">{item.observation}</p>
                           {item.unit && item.unit !== "SESSAO" && item.amount ? (
-                            <p className="text-[10px] text-gray-500">Saldo: {item.amount} {unitShort(item.unit)}</p>
+                            <p className="text-[10px] text-brand-text">Saldo: {item.amount} {unitShort(item.unit)}</p>
                           ) : null}
                         </td>
-                        <td className="p-4 text-center text-[#1E1A18] font-sans tabular-nums">{item.quantity}</td>
-                        <td className="p-4 text-right font-sans font-semibold text-[#1E1A18] tabular-nums">R$ {(item.price * item.quantity).toFixed(2)}</td>
+                        <td className="p-4 text-center text-[#211C1A] font-sans tabular-nums">{item.quantity}</td>
+                        <td className="p-4 text-right font-sans font-semibold text-[#211C1A] tabular-nums">R$ {(item.price * item.quantity).toFixed(2)}</td>
                         <td className="p-4 text-center">
                           <button onClick={() => handleRemoveItem(index)} className="text-red-300 hover:text-red-500 transition-colors"><Trash2 size={18} /></button>
                         </td>
@@ -307,36 +307,36 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
             </div>
           </div>
 
-          <div className="w-1/3 bg-white p-8 flex flex-col justify-between border-l border-gray-100 overflow-y-auto">
+          <div className="w-1/3 bg-brand-surface p-8 flex flex-col justify-between border-l border-brand-champagne/60 overflow-y-auto">
             <div>
-              <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5A1F2B] mb-8 border-b border-gray-100 pb-3">Resumo</h4>
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#641C2C] mb-8 border-b border-brand-champagne/60 pb-3">Resumo</h4>
               <div className="mb-6">
-                <label className="text-[9px] font-bold text-gray-400 uppercase mb-1 block">Vendedor(a)</label>
-                <select value={sellerId || currentUser.id || ""} onChange={(e) => setSellerId(e.target.value)} className="w-full border-b border-gray-300 py-2 text-sm outline-none focus:border-[#5A1F2B] bg-transparent text-[#1E1A18]">
+                <label className="text-[9px] font-bold text-brand-taupe uppercase mb-1 block">Vendedor(a)</label>
+                <select value={sellerId || currentUser.id || ""} onChange={(e) => setSellerId(e.target.value)} className="w-full border-b border-brand-champagne py-2 text-sm outline-none focus:border-[#641C2C] bg-transparent text-[#211C1A]">
                   {sellers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>
-              <div className="flex justify-between items-center mb-4 text-gray-500 text-sm">
+              <div className="flex justify-between items-center mb-4 text-brand-text text-sm">
                 <span>Subtotal:</span>
-                <span className="font-sans font-semibold text-[#1E1A18] tabular-nums">R$ {subtotal.toFixed(2)}</span>
+                <span className="font-sans font-semibold text-[#211C1A] tabular-nums">R$ {subtotal.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between items-center mb-8 text-gray-500 text-sm">
+              <div className="flex justify-between items-center mb-8 text-brand-text text-sm">
                 <span>Desconto (R$):</span>
-                <input type="number" value={discount} onChange={(e) => setDiscount(e.target.value === "" ? "" : Number(e.target.value))} className="w-24 text-right border-b border-gray-300 outline-none focus:border-[#5A1F2B] font-sans font-semibold tabular-nums text-[#1E1A18]" placeholder="0,00" />
+                <input type="number" value={discount} onChange={(e) => setDiscount(e.target.value === "" ? "" : Number(e.target.value))} className="w-24 text-right border-b border-brand-champagne outline-none focus:border-[#641C2C] font-sans font-semibold tabular-nums text-[#211C1A]" placeholder="0,00" />
               </div>
               
-              <div className="bg-[#FAF8F3] p-6 border border-[#E9DEC9] rounded-sm text-center mb-8">
-                <span className="text-[9px] font-bold text-[#96A4C1] uppercase tracking-[0.2em]">Total Final</span>
-                <h2 className="text-4xl font-sans font-bold text-[#1E1A18] mt-2 tabular-nums">R$ {finalTotal.toFixed(2)}</h2>
+              <div className="bg-[#F8F3EC] p-6 border border-[#E8DCCB] rounded-sm text-center mb-8">
+                <span className="text-[9px] font-bold text-[#A18C7C] uppercase tracking-[0.2em]">Total Final</span>
+                <h2 className="text-4xl font-sans font-bold text-[#211C1A] mt-2 tabular-nums">R$ {finalTotal.toFixed(2)}</h2>
               </div>
 
               <div className="mb-8 space-y-3">
-                <h4 className="text-[9px] font-bold uppercase tracking-widest text-gray-400">Pagamentos</h4>
+                <h4 className="text-[9px] font-bold uppercase tracking-widest text-brand-taupe">Pagamentos</h4>
                 {paymentsList.map((p, i) => (
-                  <div key={i} className="flex justify-between items-center text-xs border border-gray-100 p-3 rounded-sm bg-gray-50">
-                    <span className="font-bold text-[#1E1A18] uppercase tracking-tighter">{p.method.replace('_', ' ')}</span>
+                  <div key={i} className="flex justify-between items-center text-xs border border-brand-champagne/60 p-3 rounded-sm bg-brand-surface-muted">
+                    <span className="font-bold text-[#211C1A] uppercase tracking-tighter">{p.method.replace('_', ' ')}</span>
                     <div className="flex items-center gap-3">
-                      <span className="font-sans font-semibold text-[#1E1A18] tabular-nums">R$ {p.amount.toFixed(2)}</span>
+                      <span className="font-sans font-semibold text-[#211C1A] tabular-nums">R$ {p.amount.toFixed(2)}</span>
                       <button onClick={() => handleRemovePayment(i)} className="text-red-300 hover:text-red-500"><Trash2 size={14} /></button>
                     </div>
                   </div>
@@ -351,11 +351,11 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
               </div>
 
               {remaining > 0.01 && (
-                <div className="border border-gray-200 p-5 rounded-sm bg-gray-50 mb-6 shadow-inner">
+                <div className="border border-brand-champagne/60 p-5 rounded-sm bg-brand-surface-muted mb-6 shadow-inner">
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="text-[8px] font-bold text-gray-400 uppercase block mb-1">Método</label>
-                      <select value={currentMethod} onChange={(e) => setCurrentMethod(e.target.value)} className="w-full border border-gray-300 rounded-sm p-2 text-xs outline-none focus:border-[#5A1F2B] text-[#1E1A18]">
+                      <label className="text-[8px] font-bold text-brand-taupe uppercase block mb-1">Método</label>
+                      <select value={currentMethod} onChange={(e) => setCurrentMethod(e.target.value)} className="w-full border border-brand-champagne rounded-sm p-2 text-xs outline-none focus:border-[#641C2C] text-[#211C1A]">
                         <option value="PIX">PIX</option>
                         <option value="CARTAO_CREDITO">Cartão de Crédito</option>
                         <option value="CARTAO_DEBITO">Cartão de Débito</option>
@@ -363,11 +363,11 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
                       </select>
                     </div>
                     <div>
-                      <label className="text-[8px] font-bold text-gray-400 uppercase block mb-1">Valor</label>
-                      <input type="number" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border border-gray-300 rounded-sm p-2 text-xs outline-none focus:border-[#5A1F2B] font-sans font-semibold tabular-nums text-[#1E1A18]" placeholder="0,00" />
+                      <label className="text-[8px] font-bold text-brand-taupe uppercase block mb-1">Valor</label>
+                      <input type="number" value={currentAmount} onChange={(e) => setCurrentAmount(e.target.value === "" ? "" : Number(e.target.value))} className="w-full border border-brand-champagne rounded-sm p-2 text-xs outline-none focus:border-[#641C2C] font-sans font-semibold tabular-nums text-[#211C1A]" placeholder="0,00" />
                     </div>
                   </div>
-                  <button onClick={handleAddPayment} className="w-full bg-white border border-gray-300 text-gray-600 py-2 text-[9px] font-bold uppercase tracking-widest hover:border-[#5A1F2B] hover:text-[#5A1F2B] transition-all">
+                  <button onClick={handleAddPayment} className="w-full bg-brand-surface border border-brand-champagne text-brand-text py-2 text-[9px] font-bold uppercase tracking-widest hover:border-[#641C2C] hover:text-[#641C2C] transition-all">
                     Confirmar Parcela
                   </button>
                 </div>
@@ -381,7 +381,7 @@ export default function CreateSaleModal({ open, onClose, patient }: Props) {
                 className={`w-full py-5 rounded-sm text-[11px] font-bold uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 shadow-lg active:scale-95 ${
                   canFinalize 
                     ? "bg-[#25D366] hover:bg-[#1EBE5A] text-white" 
-                    : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-brand-champagne/50 text-brand-taupe cursor-not-allowed"
                 }`}
               >
                 {loading ? "Processando..." : <><Smartphone size={20} /> Salvar Venda e Enviar Contrato</>}

@@ -3,7 +3,7 @@ export default function SettingsPage() {
     <div className="flex min-h-screen bg-[#FAF8F4]">
       <main className="flex-1 p-10">
         <h1 className="text-2xl font-semibold mb-4">Configurações</h1>
-        <p className="text-gray-600">
+        <p className="text-brand-text">
           Configurações do sistema.
         </p>
       </main>

@@ -118,15 +118,11 @@ function ActivityContent() {
   }
 
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <header className="flex flex-col gap-4 border-b border-[rgba(90,31,43,.12)] pb-8 md:flex-row md:items-end md:justify-between">
+    <div className="text-brand-text">
+      <header className="flex flex-col gap-4 mb-8 border-b border-brand-champagne/70 pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-3">
-            <span className="h-px w-8 bg-brand-primary" />
-            <span className="micro-label mb-0 text-brand-primary/70">{currentUser.isAdmin ? "Toda a equipe" : "Minha conta"}</span>
-          </div>
           <h1 className="page-title">Atividades</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/64">
+          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
             {currentUser.isAdmin
               ? "Tudo o que cada pessoa criou, alterou ou excluiu no sistema."
               : "Tudo o que você registrou no sistema com a sua conta."}
@@ -145,7 +141,7 @@ function ActivityContent() {
             <option value={30}>Últimos 30 dias</option>
             <option value={90}>Últimos 90 dias</option>
           </select>
-          <button type="button" onClick={() => setShowPassword((v) => !v)} className="flex h-11 items-center gap-2 rounded-full border border-[rgba(90,31,43,.14)] px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-primary">
+          <button type="button" onClick={() => setShowPassword((v) => !v)} className="flex h-11 items-center gap-2 rounded-full border border-brand-champagne/70 px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-primary">
             <KeyRound size={14} /> Trocar minha senha
           </button>
         </div>
@@ -155,11 +151,11 @@ function ActivityContent() {
         <form onSubmit={changePassword} className="premium-card mt-6 grid gap-3 p-6 md:grid-cols-[1fr_1fr_auto] md:items-end">
           <label>
             <span className="micro-label">Senha atual</span>
-            <input type="password" required value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} className="mt-1 h-11 w-full rounded-2xl border border-[rgba(90,31,43,.14)] bg-white px-4" />
+            <input type="password" required value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} className="mt-1 h-11 w-full rounded-md border border-brand-champagne/70 bg-brand-surface px-4" />
           </label>
           <label>
             <span className="micro-label">Nova senha</span>
-            <input type="password" required value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} className="mt-1 h-11 w-full rounded-2xl border border-[rgba(90,31,43,.14)] bg-white px-4" placeholder="mín. 8, letras e números" />
+            <input type="password" required value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} className="mt-1 h-11 w-full rounded-md border border-brand-champagne/70 bg-brand-surface px-4" placeholder="mín. 8, letras e números" />
           </label>
           <button className="h-11 rounded-full bg-brand-primary px-6 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Salvar</button>
           {passwordMsg && <p className="text-[12px] font-semibold text-brand-primary md:col-span-3">{passwordMsg}</p>}
@@ -172,7 +168,7 @@ function ActivityContent() {
             <button key={name} type="button" onClick={() => setUserFilter(userFilter === name ? "" : name)} className={`premium-card p-4 text-left transition ${userFilter === name ? "ring-2 ring-brand-primary" : ""}`}>
               <p className="micro-label mb-1">{name}</p>
               <p className="font-serif text-3xl text-brand-primary">{count}</p>
-              <p className="text-[10px] uppercase tracking-[0.12em] text-brand-text/50">atividades</p>
+              <p className="text-[10px] uppercase tracking-[0.12em] text-brand-taupe">atividades</p>
             </button>
           ))}
         </div>
@@ -180,9 +176,9 @@ function ActivityContent() {
 
       <section className="premium-card mt-6 p-6">
         {loading ? (
-          <p className="py-10 text-center text-sm text-brand-text/55">Carregando atividades…</p>
+          <p className="py-10 text-center text-sm text-brand-text/80">Carregando atividades…</p>
         ) : logs.length === 0 ? (
-          <div className="py-10 text-center text-sm text-brand-text/55">
+          <div className="py-10 text-center text-sm text-brand-text/80">
             <History className="mx-auto mb-3 text-brand-primary/40" />
             Nenhuma atividade no período.
           </div>
@@ -191,12 +187,12 @@ function ActivityContent() {
             {grouped.map(([day, items]) => (
               <div key={day}>
                 <p className="micro-label mb-3 capitalize">{day}</p>
-                <ul className="divide-y divide-[rgba(90,31,43,.06)]">
+                <ul className="divide-y divide-brand-champagne/60">
                   {items.map((log) => {
-                    const action = ACTION_LABEL[log.action] || { label: log.action, className: "bg-gray-50 text-gray-600" };
+                    const action = ACTION_LABEL[log.action] || { label: log.action, className: "bg-brand-surface-muted text-brand-text" };
                     return (
                       <li key={log.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:gap-4">
-                        <span className="w-14 shrink-0 text-[11px] font-semibold text-brand-text/50">
+                        <span className="w-14 shrink-0 text-[11px] font-semibold text-brand-taupe">
                           {new Date(log.createdAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
                         </span>
                         <span className={`w-fit shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] ${action.className}`}>

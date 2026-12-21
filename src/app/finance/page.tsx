@@ -554,7 +554,7 @@ export default function FinancePage() {
     const headers = Object.keys(exportRows[0] || { Data: "", Descrição: "", Paciente: "", Categoria: "", Tipo: "", Status: "", Forma: "", Valor: "" });
     const html = `
       <html><head><title>Financeiro Mariana Thomaz Carmona</title>
-      <style>body{font-family:Arial,sans-serif;color:#1E1A18;background:#F7F2EA;padding:32px}h1{font-family:Georgia,serif;color:#5A1F2B}table{width:100%;border-collapse:collapse;background:#FBF8F2}th,td{border:1px solid rgba(90,31,43,.18);padding:10px;font-size:12px;text-align:left}th{color:#5A1F2B;text-transform:uppercase;font-size:10px}</style>
+      <style>body{font-family:Arial,sans-serif;color:#211C1A;background:#F5EFE6;padding:32px}h1{font-family:Georgia,serif;color:#641C2C}table{width:100%;border-collapse:collapse;background:#FBF8F3}th,td{border:1px solid rgba(100,28,44,.18);padding:10px;font-size:12px;text-align:left}th{color:#641C2C;text-transform:uppercase;font-size:10px}</style>
       </head><body><h1>Financeiro Mariana Thomaz Carmona</h1><p>Exportação dos filtros aplicados.</p><table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${exportRows
       .map((row: any) => `<tr>${headers.map((h) => `<td>${row[h] ?? ""}</td>`).join("")}</tr>`)
       .join("")}</tbody></table><script>window.print()</script></body></html>`;
@@ -599,18 +599,17 @@ export default function FinancePage() {
   }
 
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <div className="flex flex-col gap-6 border-b border-[rgba(90,31,43,.12)] pb-8 xl:flex-row xl:items-end xl:justify-between">
+    <div className="text-brand-text">
+      <div className="flex flex-col gap-6 border-b border-brand-champagne/70 pb-8 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="micro-label text-brand-primary/70">Gestão financeira da clínica</p>
-          <h1 className="page-title mt-2">Financeiro</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/64">
+          <h1 className="page-title">Financeiro</h1>
+          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">
             Fechamento automático do mês, filtros reais, status financeiro e exportações para conferência de caixa.
           </p>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex h-12 min-w-70 items-center gap-3 rounded-full border border-[rgba(90,31,43,.12)] bg-brand-surface px-4 shadow-card transition focus-within:border-brand-primary/40">
+          <div className="flex h-12 min-w-70 items-center gap-3 rounded-full border border-brand-champagne/70 bg-brand-surface px-4 shadow-card transition focus-within:border-brand-primary/40">
             <Search size={16} className="text-brand-primary/55" />
             <input
               placeholder="Buscar transação, paciente ou categoria"
@@ -646,7 +645,7 @@ export default function FinancePage() {
           <div>
             <p className="micro-label text-brand-primary/70">Insight da meta ativa</p>
             <h2 className="mt-2 text-2xl">De {activeGoalStart} até {activeGoalEnd}</h2>
-            <p className="mt-2 text-[13px] leading-6 text-brand-text/62">
+            <p className="mt-2 text-[13px] leading-6 text-brand-text/80">
               Realizado: <strong>{fmtCurrency(activeGoalRevenue)}</strong>. Falta <strong>{fmtCurrency(activeGoalRemaining)}</strong> para bater a meta. Gastos pagos no período: <strong>{fmtCurrency(activeGoalExpense)}</strong>. {activeGoalDaysLeft > 0 ? `Restam ${activeGoalDaysLeft} dia(s) no período.` : "O período configurado já chegou ao fim."} A meta considera o valor final das vendas fechadas neste intervalo.
             </p>
           </div>
@@ -666,7 +665,7 @@ export default function FinancePage() {
               <p className="micro-label">Fechamento do mês-calendário</p>
               <h2 className="mt-2 text-3xl">Resumo automático</h2>
             </div>
-            <div className="h-16 w-16 rounded-full border border-[rgba(90,31,43,.12)] bg-brand-background p-1">
+            <div className="h-16 w-16 rounded-full border border-brand-champagne/70 bg-brand-background p-1">
               <div className="flex h-full w-full items-center justify-center rounded-full bg-brand-primary text-[12px] font-bold text-brand-background">
                 {activeGoalPercent}%
               </div>
@@ -685,7 +684,7 @@ export default function FinancePage() {
           <h2 className="mt-2 text-3xl">Evolução mensal</h2>
           <div className="mt-5 space-y-3">
             {Object.entries(stats?.patientOrigins || {}).length === 0 ? (
-              <p className="text-[13px] text-brand-text/55">Nenhum novo paciente com origem cadastrada neste mês.</p>
+              <p className="text-[13px] text-brand-text/80">Nenhum novo paciente com origem cadastrada neste mês.</p>
             ) : (
               Object.entries(stats.patientOrigins).map(([source, count]: any) => (
                 <div key={source}>
@@ -726,7 +725,7 @@ export default function FinancePage() {
         <div className="mb-5">
           <p className="micro-label">Resumo mensal dos lançamentos</p>
           <h2 className="mt-2 text-3xl">Entradas, saídas e divisão do lucro</h2>
-          <p className="mt-2 text-[13px] text-brand-text/55">Resumo calculado com base nos lançamentos visíveis nos filtros atuais.</p>
+          <p className="mt-2 text-[13px] text-brand-text/80">Resumo calculado com base nos lançamentos visíveis nos filtros atuais.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <MiniMetric label="Total vendido" value={fmtCurrency(launchesSummary.totalSold)} />
@@ -744,7 +743,7 @@ export default function FinancePage() {
       </section>
 
       <section className="premium-card mt-8 overflow-hidden">
-        <div className="flex flex-col gap-4 border-b border-[rgba(90,31,43,.10)] px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <div className="flex flex-col gap-4 border-b border-brand-champagne/70 px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div>
             <p className="micro-label mb-1">Movimentações</p>
             <h3 className="text-2xl">{filteredMovements.length} lançamento(s)</h3>
@@ -759,23 +758,23 @@ export default function FinancePage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[2400px] text-left">
             <thead>
-              <tr className="border-b border-[rgba(90,31,43,.10)] bg-brand-surface-muted/45">
+              <tr className="border-b border-brand-champagne/70 bg-brand-surface-muted/45">
                 {[
                   "Data", "Tipo", "Origem", "Paciente", "Procedimento/Categoria", "Descrição",
                   "Forma", "Status", "Valor cheio", "Entrou no banco", "Valor saída",
                   "Produto", "Custo produto", "Material", "Sala", "Fixo", "Comissão", "Imposto",
                   "Custo total", "Lucro líquido", "Reinvest.", "Lucro pessoal", "Ações"
                 ].map((h) => (
-                  <th key={h} className="px-4 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-text/55 last:text-right">{h}</th>
+                  <th key={h} className="px-4 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-text/80 last:text-right">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(90,31,43,.08)]">
+            <tbody className="divide-y divide-brand-champagne/60">
               {filteredMovements.map((t) => (
                 <TransactionRow key={t.id} t={t} onDelete={handleDeleteTransaction} onStatus={updateStatus} />
               ))}
               {filteredMovements.length === 0 && (
-                <tr><td colSpan={23} className="px-8 py-14 text-center text-sm text-brand-text/55">Nenhuma movimentação encontrada para os filtros aplicados.</td></tr>
+                <tr><td colSpan={23} className="px-8 py-14 text-center text-sm text-brand-text/80">Nenhuma movimentação encontrada para os filtros aplicados.</td></tr>
               )}
             </tbody>
           </table>
@@ -1119,22 +1118,22 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-primary-dark/35 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-[30px] border border-[rgba(90,31,43,.14)] bg-brand-surface p-6 shadow-[0_28px_90px_rgba(63,22,32,.22)] animate-soft-in sm:p-8">
+      <div className="max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-[10px] border border-brand-champagne/70 bg-brand-surface p-6 shadow-[0_28px_90px_rgba(57,21,29,.22)] animate-soft-in sm:p-8">
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
             <p className="micro-label">Contrato + custos da venda</p>
             <h3 className="text-4xl">Fechamento da venda</h3>
-            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-brand-text/62">
+            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-brand-text/80">
               Selecione qualquer contrato ou venda lançada da paciente, mesmo que seja de outra data. Depois vincule o agendamento apenas se fizer sentido e complete os custos para dar baixa financeira.
             </p>
           </div>
-          <button onClick={onClose} className="rounded-full border border-[rgba(90,31,43,.12)] p-2.5 text-brand-text/55 transition hover:bg-[rgba(90,31,43,.08)] hover:text-brand-primary" aria-label="Fechar modal">
+          <button onClick={onClose} className="rounded-full border border-brand-champagne/70 p-2.5 text-brand-text/80 transition hover:bg-[rgba(100,28,44,.08)] hover:text-brand-primary" aria-label="Fechar modal">
             <X size={18} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="rounded-3xl border border-dashed border-[rgba(90,31,43,.18)] bg-brand-background/70 p-5">
+          <div className="rounded-[10px] border border-dashed border-[rgba(100,28,44,.18)] bg-brand-background/70 p-5">
             <p className="micro-label mb-3">1. Contrato / lançamento de venda</p>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <SelectField
@@ -1203,7 +1202,7 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
               {selectedInventoryItems.length > 0 && (
                 <div className="mt-3 grid gap-2">
                   {selectedInventoryItems.map((item) => (
-                    <div key={item.id} className="flex flex-col gap-2 rounded-2xl border border-[rgba(90,31,43,.10)] bg-brand-background/60 px-4 py-3 text-[12px] sm:flex-row sm:items-center sm:justify-between">
+                    <div key={item.id} className="flex flex-col gap-2 rounded-md border border-brand-champagne/70 bg-brand-background/60 px-4 py-3 text-[12px] sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <strong>{item.product}</strong>
                         <span className="text-brand-text/60">
@@ -1254,11 +1253,11 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
             <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="min-h-24 w-full border p-4 text-sm" placeholder="Diferença a receber, desconto, cortesia, taxa, ajuste ou observação de conferência..." />
           </label>
 
-          <div className="rounded-3xl border border-dashed border-[rgba(90,31,43,.20)] bg-brand-background/70 p-5">
+          <div className="rounded-[10px] border border-dashed border-[rgba(100,28,44,.20)] bg-brand-background/70 p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="micro-label mb-1">Anexos</p>
-                <p className="text-[13px] text-brand-text/62">Comprovante, extrato, print da maquininha ou documento de conferência.</p>
+                <p className="text-[13px] text-brand-text/80">Comprovante, extrato, print da maquininha ou documento de conferência.</p>
               </div>
               <label className="btn-secondary cursor-pointer py-3">
                 <Paperclip size={14} /> Selecionar arquivos
@@ -1268,7 +1267,7 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
             {attachments.length > 0 && (
               <div className="mt-4 grid gap-2">
                 {attachments.map((file, index) => (
-                  <div key={`${file.name}-${index}`} className="flex items-center justify-between rounded-2xl border border-[rgba(90,31,43,.10)] bg-brand-surface px-4 py-3 text-[12px]">
+                  <div key={`${file.name}-${index}`} className="flex items-center justify-between rounded-md border border-brand-champagne/70 bg-brand-surface px-4 py-3 text-[12px]">
                     <span className="truncate">{file.name}</span>
                     <div className="flex items-center gap-3">
                       <a href={file.dataUrl} target="_blank" className="text-brand-primary underline">Visualizar</a>
@@ -1281,7 +1280,7 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
             )}
           </div>
 
-          <div className="rounded-3xl border border-[rgba(90,31,43,.14)] bg-[rgba(90,31,43,.08)] p-5">
+          <div className="rounded-[10px] border border-brand-champagne/70 bg-[rgba(100,28,44,.08)] p-5">
             <p className="micro-label text-brand-primary">Divisão do dinheiro</p>
             <p className="mt-2 text-[13px] leading-6 text-brand-text/65">
               O sistema calcula quanto sobra depois dos custos e divide automaticamente o lucro líquido em 10% para reinvestimento e 90% como lucro pessoal esperado.
@@ -1295,7 +1294,7 @@ function NewTransactionModal({ onClose, onSave, patients }: any) {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-[rgba(90,31,43,.10)] pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-3 border-t border-brand-champagne/70 pt-5 sm:flex-row sm:justify-end">
             <button type="button" onClick={onClose} className="btn-secondary">Cancelar</button>
             <button type="submit" className="btn-primary">Salvar fechamento da venda</button>
           </div>
@@ -1389,16 +1388,16 @@ function ExpenseModal({ onClose, onSave }: any) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-primary-dark/35 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[30px] border border-[rgba(90,31,43,.14)] bg-brand-surface p-6 shadow-[0_28px_90px_rgba(63,22,32,.22)] animate-soft-in sm:p-8">
+      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[10px] border border-brand-champagne/70 bg-brand-surface p-6 shadow-[0_28px_90px_rgba(57,21,29,.22)] animate-soft-in sm:p-8">
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
             <p className="micro-label">Saídas da clínica</p>
             <h3 className="text-4xl">Registrar saída</h3>
-            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-brand-text/62">
+            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-brand-text/80">
               Registre custos fixos, despesas avulsas, reembolso, compra de estoque ou qualquer saída de caixa. O lançamento aparece automaticamente em Movimentações como Saída.
             </p>
           </div>
-          <button onClick={onClose} className="rounded-full border border-[rgba(90,31,43,.12)] p-2.5 text-brand-text/55 transition hover:bg-[rgba(90,31,43,.08)] hover:text-brand-primary" aria-label="Fechar modal">
+          <button onClick={onClose} className="rounded-full border border-brand-champagne/70 p-2.5 text-brand-text/80 transition hover:bg-[rgba(100,28,44,.08)] hover:text-brand-primary" aria-label="Fechar modal">
             <X size={18} />
           </button>
         </div>
@@ -1418,7 +1417,7 @@ function ExpenseModal({ onClose, onSave }: any) {
             <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="min-h-28 w-full border p-4 text-sm" placeholder="Detalhe fornecedor, motivo, competência do mês, comprovante ou observação..." />
           </label>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-[rgba(90,31,43,.10)] pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-3 border-t border-brand-champagne/70 pt-5 sm:flex-row sm:justify-end">
             <button type="button" onClick={onClose} className="btn-secondary">Cancelar</button>
             <button type="submit" disabled={saving} className="btn-primary">{saving ? "Salvando..." : "Salvar saída"}</button>
           </div>
@@ -1460,7 +1459,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
   const personalProfit = getDetailValue(t, details, "personalProfit", Math.max(0, netProfit) * 0.9);
 
   return (
-    <tr className="group transition hover:bg-[rgba(90,31,43,.04)]">
+    <tr className="group transition hover:bg-[rgba(100,28,44,.04)]">
       <td className="px-4 py-5 text-[12px] text-brand-text/60">{new Date(t.date).toLocaleDateString("pt-BR")}</td>
       <td className="px-4 py-5">
         <span className={`rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] ${isExpense ? "bg-brand-danger/10 text-brand-danger" : "bg-brand-success/10 text-brand-success"}`}>
@@ -1474,7 +1473,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
       </td>
       <td className="px-4 py-5">
         <p className="text-[12px] font-bold text-brand-strong">{t.description}</p>
-        <p className="mt-1 max-w-[260px] truncate text-[10px] text-brand-text/45" title={t.notes || details.notes || ""}>{t.notes || details.notes || "—"}</p>
+        <p className="mt-1 max-w-[260px] truncate text-[10px] text-brand-taupe" title={t.notes || details.notes || ""}>{t.notes || details.notes || "—"}</p>
         {attachments.length > 0 && (
           <div className="mt-2 flex gap-2">
             {attachments.filter((file: AttachmentFile) => !file.name.includes("dados-")).slice(0, 2).map((file: AttachmentFile, index: number) => (
@@ -1514,7 +1513,7 @@ function TransactionRow({ t, onDelete, onStatus }: any) {
 }
 
 function IconButton({ children, label, onClick, danger }: any) {
-  return <button onClick={onClick} title={label} className={`rounded-full border border-[rgba(90,31,43,.10)] p-2 transition hover:bg-[rgba(90,31,43,.08)] ${danger ? "text-brand-danger" : "text-brand-primary"}`}>{children}</button>;
+  return <button onClick={onClick} title={label} className={`rounded-full border border-brand-champagne/70 p-2 transition hover:bg-[rgba(100,28,44,.08)] ${danger ? "text-brand-danger" : "text-brand-primary"}`}>{children}</button>;
 }
 
 function FinanceCard({ label, value, accent, isText }: any) {
@@ -1529,8 +1528,8 @@ function FinanceCard({ label, value, accent, isText }: any) {
 
 function MiniMetric({ label, value }: any) {
   return (
-    <div className="rounded-3xl border border-[rgba(90,31,43,.10)] bg-brand-background/55 p-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-text/50">{label}</p>
+    <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/55 p-4">
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-taupe">{label}</p>
       <p className="mt-3 truncate text-[14px] font-semibold text-brand-strong" title={value}>{value}</p>
     </div>
   );

@@ -108,14 +108,14 @@ function fmtMinutes(min: number) {
 
 function statusBadgeClasses(status: AppointmentStatus) {
   if (status === "COMPLETED") return "border-green-300 bg-green-50 text-green-700";
-  if (status === "CANCELED") return "border-gray-300 bg-gray-50 text-gray-600";
-  return "border-[#C5A059] bg-[#FAFAFA] text-[#1A1A1A]";
+  if (status === "CANCELED") return "border-brand-champagne bg-brand-surface-muted text-brand-text";
+  return "border-[#641C2C] bg-[#F8F3EC] text-[#211C1A]";
 }
 
 function paymentBadgeClasses(status: PaymentStatus) {
   if (status === "PAID") return "border-green-300 bg-green-50 text-green-700";
-  if (status === "CANCELED") return "border-gray-300 bg-gray-50 text-gray-600";
-  return "border-[#C5A059] bg-[#FAFAFA] text-[#1A1A1A]";
+  if (status === "CANCELED") return "border-brand-champagne bg-brand-surface-muted text-brand-text";
+  return "border-[#641C2C] bg-[#F8F3EC] text-[#211C1A]";
 }
 
 function blockedDurationInMinutes(start: string, end: string) {
@@ -260,7 +260,7 @@ export default function DashboardPage() {
   }, [appointments, blockedTimes, period]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] px-4 py-4 md:px-8 xl:px-12 xl:py-8">
+    <div className="min-h-screen bg-[#F8F3EC] px-4 py-4 md:px-8 xl:px-12 xl:py-8">
       <DashboardHeader loading={loading} onRefresh={loadDashboard} />
 
       <DashboardPeriodFilter value={period} onChange={setPeriod} />
@@ -289,49 +289,49 @@ export default function DashboardPage() {
       <DashboardFinancialCharts />
 
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-4">
-        <div className="border border-[#C5A059] bg-[#FAFAFA] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Agendadas
           </p>
-          <h2 className="mt-3 text-[28px] text-[#1A1A1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.scheduled}</h2>
+          <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.scheduled}</h2>
         </div>
 
-        <div className="border border-[#C5A059] bg-[#FAFAFA] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Concluídas
           </p>
-          <h2 className="mt-3 text-[28px] text-[#1A1A1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.completed}</h2>
+          <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.completed}</h2>
         </div>
 
-        <div className="border border-[#C5A059] bg-[#FAFAFA] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Canceladas
           </p>
-          <h2 className="mt-3 text-[28px] text-[#1A1A1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.canceled}</h2>
+          <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>{dashboard.canceled}</h2>
         </div>
 
-        <div className="border border-[#C5A059] bg-[#FAFAFA] p-5 rounded-xl shadow-md">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <div className="border border-[#641C2C] bg-[#F8F3EC] p-5 rounded-xl shadow-md">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
             Tempo bloqueado
           </p>
-          <h2 className="mt-3 text-[28px] text-[#1A1A1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>
+          <h2 className="mt-3 text-[28px] text-[#211C1A] tracking-[0.08em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.08em' }}>
             {fmtMinutes(dashboard.blockedMinutes)}
           </h2>
         </div>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className="overflow-hidden border border-[#C5A059] bg-[#FAFAFA] rounded-xl shadow-md">
-          <div className="border-b border-[#C5A059] bg-[#FAFAFA] p-4">
-            <h2 className="text-[18px] text-[#1A1A1A] tracking-[0.12em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.12em' }}>Próximas consultas</h2>
+        <div className="overflow-hidden border border-[#641C2C] bg-[#F8F3EC] rounded-xl shadow-md">
+          <div className="border-b border-[#641C2C] bg-[#F8F3EC] p-4">
+            <h2 className="text-[18px] text-[#211C1A] tracking-[0.12em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.12em' }}>Próximas consultas</h2>
           </div>
 
           {loading ? (
-            <div className="p-4 text-[12px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>Carregando...</div>
+            <div className="p-4 text-[12px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>Carregando...</div>
           ) : dashboard.nextAppointments.length === 0 ? (
-            <div className="p-4 text-[12px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>Nenhuma próxima consulta.</div>
+            <div className="p-4 text-[12px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>Nenhuma próxima consulta.</div>
           ) : (
-            <div className="divide-y divide-[#C5A059]">
+            <div className="divide-y divide-[#641C2C]">
               {dashboard.nextAppointments.map((a) => (
                 <div
                   key={a.id}
@@ -357,25 +357,25 @@ export default function DashboardPage() {
                         {a.paymentStatus ?? "PENDING"}
                       </span>
 
-                      <span className="text-[11px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                      <span className="text-[11px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
                         {fmtDateTime(a.date)} • {a.durationMinutes ?? 30}min
                       </span>
                     </div>
 
-                    <div className="mt-1 font-semibold text-[#1A1A1A]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    <div className="mt-1 font-semibold text-[#211C1A]" style={{ fontFamily: 'Inter, sans-serif' }}>
                       {a.patient?.name ?? "Paciente"}
                     </div>
 
-                    <div className="text-[11px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>{a.patient?.email ?? ""}</div>
+                    <div className="text-[11px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>{a.patient?.email ?? ""}</div>
 
                     {a.procedureName && (
-                      <div className="mt-1 text-[10px] text-[#1A1A1A]" style={{ fontFamily: 'Inter, sans-serif' }}>{a.procedureName}</div>
+                      <div className="mt-1 text-[10px] text-[#211C1A]" style={{ fontFamily: 'Inter, sans-serif' }}>{a.procedureName}</div>
                     )}
 
-                    {a.notes && <div className="mt-1 text-[10px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>{a.notes}</div>}
+                    {a.notes && <div className="mt-1 text-[10px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>{a.notes}</div>}
                   </div>
 
-                  <div className="text-right text-[12px] text-[#1A1A1A] font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <div className="text-right text-[12px] text-[#211C1A] font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
                     {fmtCurrency(a.price ?? 0)}
                   </div>
                 </div>
@@ -384,21 +384,21 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="overflow-hidden border border-[#C5A059] bg-[#FAFAFA] rounded-xl shadow-md">
-          <div className="border-b border-[#C5A059] bg-[#FAFAFA] p-4">
-            <h2 className="text-[18px] text-[#1A1A1A] tracking-[0.12em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.12em' }}>Bloqueios recentes</h2>
+        <div className="overflow-hidden border border-[#641C2C] bg-[#F8F3EC] rounded-xl shadow-md">
+          <div className="border-b border-[#641C2C] bg-[#F8F3EC] p-4">
+            <h2 className="text-[18px] text-[#211C1A] tracking-[0.12em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.12em' }}>Bloqueios recentes</h2>
           </div>
 
           {loading ? (
-            <div className="p-4 text-[12px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>Carregando...</div>
+            <div className="p-4 text-[12px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>Carregando...</div>
           ) : dashboard.recentBlockedTimes.length === 0 ? (
-            <div className="p-4 text-[12px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>Nenhum bloqueio cadastrado.</div>
+            <div className="p-4 text-[12px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>Nenhum bloqueio cadastrado.</div>
           ) : (
-            <div className="divide-y divide-[#C5A059]">
+            <div className="divide-y divide-[#641C2C]">
               {dashboard.recentBlockedTimes.map((b) => (
                 <div key={b.id} className="p-4">
-                  <div className="font-semibold text-[#1A1A1A]" style={{ fontFamily: 'Inter, sans-serif' }}>🔒 {b.reason || "Bloqueio"}</div>
-                  <div className="mt-1 text-[10px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <div className="font-semibold text-[#211C1A]" style={{ fontFamily: 'Inter, sans-serif' }}>🔒 {b.reason || "Bloqueio"}</div>
+                  <div className="mt-1 text-[10px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>
                     Duração: {fmtMinutes(blockedDurationInMinutes(b.start, b.end))}
                   </div>
                 </div>
@@ -408,21 +408,21 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="mt-8 overflow-hidden border border-[#C5A059] bg-[#FAFAFA] rounded-xl shadow-md">
-        <div className="border-b border-[#C5A059] bg-[#FAFAFA] p-4">
-          <h2 className="text-[18px] text-[#1A1A1A] tracking-[0.12em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.12em' }}>Procedimentos mais frequentes</h2>
+      <div className="mt-8 overflow-hidden border border-[#641C2C] bg-[#F8F3EC] rounded-xl shadow-md">
+        <div className="border-b border-[#641C2C] bg-[#F8F3EC] p-4">
+          <h2 className="text-[18px] text-[#211C1A] tracking-[0.12em]" style={{ fontFamily: 'Cormorant Garamond, serif', fontWeight: 700, letterSpacing: '0.12em' }}>Procedimentos mais frequentes</h2>
         </div>
 
         {loading ? (
-          <div className="p-4 text-[12px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>Carregando...</div>
+          <div className="p-4 text-[12px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>Carregando...</div>
         ) : dashboard.topProcedures.length === 0 ? (
-          <div className="p-4 text-[12px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>Nenhum procedimento cadastrado ainda.</div>
+          <div className="p-4 text-[12px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>Nenhum procedimento cadastrado ainda.</div>
         ) : (
-          <div className="divide-y divide-[#C5A059]">
+          <div className="divide-y divide-[#641C2C]">
             {dashboard.topProcedures.map(([name, count]) => (
               <div key={name} className="flex items-center justify-between p-4">
-                <div className="font-semibold text-[#1A1A1A]" style={{ fontFamily: 'Inter, sans-serif' }}>{name}</div>
-                <div className="text-[11px] text-[#C5A059]" style={{ fontFamily: 'Inter, sans-serif' }}>{count} consulta(s)</div>
+                <div className="font-semibold text-[#211C1A]" style={{ fontFamily: 'Inter, sans-serif' }}>{name}</div>
+                <div className="text-[11px] text-[#641C2C]" style={{ fontFamily: 'Inter, sans-serif' }}>{count} consulta(s)</div>
               </div>
             ))}
           </div>

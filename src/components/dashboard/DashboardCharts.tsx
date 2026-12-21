@@ -65,7 +65,7 @@ function ChartCard({
   rightLabel?: string;
 }) {
   return (
-    <div className="min-w-0 border border-[#ECE7DD] bg-white p-8 shadow-sm">
+    <div className="min-w-0 border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
         <h3 className="text-[13px] font-semibold uppercase tracking-[0.28em] text-[#8E9AAF]">
           {title}
@@ -137,13 +137,13 @@ export default function DashboardCharts({ appointments }: Props) {
     return (
       <div className="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-12">
         <div className="xl:col-span-8">
-          <div className="h-[320px] border border-[#ECE7DD] bg-white p-8 shadow-sm" />
+          <div className="h-[320px] border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm" />
         </div>
         <div className="xl:col-span-4">
-          <div className="h-[320px] border border-[#ECE7DD] bg-white p-8 shadow-sm" />
+          <div className="h-[320px] border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm" />
         </div>
         <div className="xl:col-span-12">
-          <div className="h-[320px] border border-[#ECE7DD] bg-white p-8 shadow-sm" />
+          <div className="h-[320px] border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm" />
         </div>
       </div>
     );
@@ -165,12 +165,12 @@ export default function DashboardCharts({ appointments }: Props) {
               <CartesianGrid stroke="#F3EFE7" vertical={false} />
               <XAxis
                 dataKey="month"
-                tick={{ fill: "#94A3B8", fontSize: 12 }}
+                tick={{ fill: "#A18C7C", fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                tick={{ fill: "#94A3B8", fontSize: 12 }}
+                tick={{ fill: "#A18C7C", fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />
@@ -197,7 +197,7 @@ export default function DashboardCharts({ appointments }: Props) {
       <div className="min-w-0 xl:col-span-4">
         <ChartCard title="Procedimentos mais realizados">
           {topProcedures.length === 0 ? (
-            <div className="flex h-full items-center justify-center text-sm text-gray-500">
+            <div className="flex h-full items-center justify-center text-sm text-brand-text">
               Nenhum procedimento cadastrado.
             </div>
           ) : (
@@ -261,12 +261,12 @@ export default function DashboardCharts({ appointments }: Props) {
               <CartesianGrid stroke="#F3EFE7" vertical={false} />
               <XAxis
                 dataKey="month"
-                tick={{ fill: "#94A3B8", fontSize: 12 }}
+                tick={{ fill: "#A18C7C", fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                tick={{ fill: "#94A3B8", fontSize: 12 }}
+                tick={{ fill: "#A18C7C", fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />

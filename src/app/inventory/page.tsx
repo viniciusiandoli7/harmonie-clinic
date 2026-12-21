@@ -170,16 +170,15 @@ export default function InventoryPage() {
   }
 
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <header className="flex flex-col gap-6 border-b border-[rgba(90,31,43,.12)] pb-8 xl:flex-row xl:items-end xl:justify-between">
+    <div className="text-brand-text">
+      <header className="flex flex-col gap-6 mb-8 border-b border-brand-champagne/70 pb-6 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="micro-label text-brand-primary/70">Gestão de insumos, lotes e uso clínico</p>
-          <h1 className="page-title mt-2">Estoque</h1>
-          <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/64">
+          <h1 className="page-title">Estoque</h1>
+          <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/80">
             Controle completo com produto, categoria, procedimento vinculado, entrada, disponibilidade, lote, validade, custo, status e vínculo automático pela agenda.
           </p>
         </div>
-        <div className="flex h-12 min-w-72 items-center gap-3 rounded-full border border-[rgba(90,31,43,.12)] bg-brand-surface px-4 shadow-card">
+        <div className="flex h-12 min-w-72 items-center gap-3 rounded-full border border-brand-champagne/70 bg-brand-surface px-4 shadow-card">
           <Search size={16} className="text-brand-primary/55" />
           <input
             value={search}
@@ -218,7 +217,7 @@ export default function InventoryPage() {
                 <option value="">Selecione o procedimento específico...</option>
                 {PROCEDURE_OPTIONS.map((procedure) => <option key={procedure} value={procedure}>{procedure}</option>)}
               </select>
-              <p className="mt-1 text-[10px] text-brand-text/50">Escolha o procedimento específico para evitar baixar o item errado no financeiro/agenda.</p>
+              <p className="mt-1 text-[10px] text-brand-taupe">Escolha o procedimento específico para evitar baixar o item errado no financeiro/agenda.</p>
             </label>
             <Field label="4. Quantidade de entrada" type="number" value={form.entryQuantity} onChange={(v: string) => setForm({ ...form, entryQuantity: v })} required />
             <ReadOnlyField label="5. Quantidade disponível" value={`${entryQuantity}`} hint="Automático no cadastro" />
@@ -245,9 +244,9 @@ export default function InventoryPage() {
 
             <Field label="Qtd. mínima para alerta" type="number" value={form.minimumQuantity} onChange={(v: string) => setForm({ ...form, minimumQuantity: v })} required />
 
-            <div className="sm:col-span-2 rounded-3xl border border-dashed border-[rgba(90,31,43,.16)] bg-brand-surface-muted/35 p-4">
+            <div className="sm:col-span-2 rounded-[10px] border border-dashed border-[rgba(100,28,44,.16)] bg-brand-surface-muted/35 p-4">
               <p className="micro-label text-brand-primary/70">13 e 14 automáticos</p>
-              <p className="mt-2 text-[12px] leading-6 text-brand-text/62">
+              <p className="mt-2 text-[12px] leading-6 text-brand-text/80">
                 Paciente vinculado e data de saída serão preenchidos automaticamente quando esse procedimento for selecionado em um agendamento na agenda.
               </p>
             </div>
@@ -269,7 +268,7 @@ export default function InventoryPage() {
         </form>
 
         <section className="premium-card overflow-hidden">
-          <div className="border-b border-[rgba(90,31,43,.10)] px-6 py-5">
+          <div className="border-b border-brand-champagne/70 px-6 py-5">
             <p className="micro-label mb-1">Lista de estoque</p>
             <h2 className="text-3xl">{filtered.length} item(ns)</h2>
           </div>
@@ -296,12 +295,12 @@ export default function InventoryPage() {
                     "Observação",
                     "",
                   ].map((h) => (
-                    <th key={h} className="px-4 py-4 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-text/55">{h}</th>
+                    <th key={h} className="px-4 py-4 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-text/80">{h}</th>
                   ))}
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[rgba(90,31,43,.08)]">
+              <tbody className="divide-y divide-brand-champagne/60">
                 {filtered.map((item) => {
                   const expiryDays = item.expiresAt ? daysUntil(item.expiresAt) : null;
                   const hasLowStock = item.quantity <= item.minimumQuantity && item.status !== "UTILIZADO" && item.status !== "DESCARTADO";
@@ -310,7 +309,7 @@ export default function InventoryPage() {
                   const itemTotal = (item.quantity * item.unitValue) + itemMaterialsValue;
 
                   return (
-                    <tr key={item.id} className="hover:bg-[rgba(90,31,43,.04)]">
+                    <tr key={item.id} className="hover:bg-[rgba(100,28,44,.04)]">
                       <td className="px-4 py-4 font-semibold text-brand-strong">{item.product}</td>
                       <td className="px-4 py-4 text-sm text-brand-text/65">{item.category || "—"}</td>
                       <td className="px-4 py-4 text-sm text-brand-text/65">{item.linkedProcedure || "—"}</td>
@@ -347,7 +346,7 @@ export default function InventoryPage() {
 
                 {filtered.length === 0 && (
                   <tr>
-                    <td colSpan={16} className="px-6 py-12 text-center text-sm text-brand-text/55">Nenhum item encontrado.</td>
+                    <td colSpan={16} className="px-6 py-12 text-center text-sm text-brand-text/80">Nenhum item encontrado.</td>
                   </tr>
                 )}
               </tbody>
@@ -366,7 +365,7 @@ function Metric({ label, value, icon }: any) {
         <p className="micro-label">{label}</p>
         <p className="mt-3 font-serif text-3xl text-brand-primary">{value}</p>
       </div>
-      <div className="rounded-2xl bg-brand-primary/10 p-3 text-brand-primary">{icon}</div>
+      <div className="rounded-md bg-brand-primary/10 p-3 text-brand-primary">{icon}</div>
     </div>
   );
 }
@@ -392,7 +391,7 @@ function ReadOnlyField({ label, value, hint }: any) {
     <label className="block">
       <span>{label}</span>
       <input value={value} readOnly className="h-12 w-full border bg-brand-surface-muted/35 px-4 text-sm font-bold text-brand-primary" />
-      {hint && <p className="mt-1 text-[10px] text-brand-text/50">{hint}</p>}
+      {hint && <p className="mt-1 text-[10px] text-brand-taupe">{hint}</p>}
     </label>
   );
 }

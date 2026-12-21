@@ -15,13 +15,20 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/autorizar-imagem/") ||
     pathname.startsWith("/anamnese/");
   const isFullScreenPage = isLoginPage || isPublicSignaturePage;
+  // A agenda usa a largura toda da tela (formulário + grade com rolagem própria).
+  const isWidePage = pathname.startsWith("/appointments");
+  const container = isFullScreenPage
+    ? ""
+    : isWidePage
+      ? "w-full pb-16 pt-16 lg:p-0"
+      : "mx-auto w-full max-w-[1440px] px-4 pb-24 pt-20 sm:px-6 sm:pt-24 lg:px-10 lg:pb-12 lg:pt-10";
 
   return (
     <div className="flex min-h-screen w-full">
       {!isFullScreenPage && <Sidebar />}
 
       <main className={`min-w-0 flex-1 ${isFullScreenPage ? "w-full" : ""}`}>
-        <div className={isFullScreenPage ? "" : "mx-auto w-full max-w-[1500px] p-4 pb-28 pt-24 sm:p-6 sm:pb-28 sm:pt-28 lg:p-8"}>
+        <div className={container}>
           {children}
         </div>
       </main>

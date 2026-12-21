@@ -1,4 +1,11 @@
 import type { Metadata, Viewport } from "next";
+// Tipografia do manual: Cormorant Garamond (títulos e destaques) + Montserrat (corpo, legendas, CTA).
+// Arquivos locais (@fontsource): o build não depende de internet.
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource-variable/montserrat/index.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import AppShell from "@/components/layout/AppShell";

@@ -308,6 +308,43 @@ export async function GET(req: NextRequest) {
     });
   });
 
+  // Fechamento do dia: a partir das 17h (São Paulo) avisa quem ainda não enviou.
+  const spNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  if (spNow.getHours() >= 17) {
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    const sent = await prisma.dailyReport
+      .findMany({ where: { date: today, submittedAt: { not: null } }, select: { sellerName: true } })
+      .catch(() => []);
+    const sentNames = new Set(sent.map((r) => r.sellerName));
+    if (admin) {
+      const sellers = await prisma.user.findMany({ where: { role: "COMERCIAL", isActive: true }, select: { name: true } }).catch(() => []);
+      const missing = sellers.map((u) => u.name).filter((name) => !sentNames.has(name));
+      if (missing.length) {
+        items.push({
+          id: `daily-team-${today}`,
+          type: "alert",
+          severity: "info",
+          title: "Fechamentos do dia",
+          message: `Ainda não enviaram: ${missing.join(", ")}.`,
+          href: "/commercial?tab=dia",
+          createdAt: now.toISOString(),
+          group: "Comercial",
+        });
+      }
+    } else if (guard.actor.role === "COMERCIAL" && !sentNames.has(guard.actor.name)) {
+      items.push({
+        id: `daily-mine-${today}`,
+        type: "alert",
+        severity: "warning",
+        title: "Fechamento do dia",
+        message: "Seu fechamento de hoje ainda não foi enviado.",
+        href: "/commercial?tab=dia",
+        createdAt: now.toISOString(),
+        group: "Comercial",
+      });
+    }
+  }
+
   const ordered = items
     .sort((a, b) => {
       const severityDiff = severityWeight[b.severity] - severityWeight[a.severity];

@@ -125,7 +125,7 @@ export default function MonthlyKpis() {
   }, [appointments]);
 
   if (loading) {
-    return <div className="text-sm text-gray-500">Carregando indicadores...</div>;
+    return <div className="text-sm text-brand-text">Carregando indicadores...</div>;
   }
 
   if (error) {
@@ -138,35 +138,35 @@ export default function MonthlyKpis() {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
-      <div className="rounded-2xl border bg-white p-5 shadow-sm">
-        <p className="text-sm text-gray-500">Consultas no mês</p>
+      <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
+        <p className="text-sm text-brand-text">Consultas no mês</p>
         <h2 className="mt-2 text-3xl font-bold">{summary.totalAppointments}</h2>
       </div>
 
-      <div className="rounded-2xl border bg-white p-5 shadow-sm">
-        <p className="text-sm text-gray-500">Agendadas</p>
+      <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
+        <p className="text-sm text-brand-text">Agendadas</p>
         <h2 className="mt-2 text-3xl font-bold">{summary.scheduled}</h2>
       </div>
 
-      <div className="rounded-2xl border bg-white p-5 shadow-sm">
-        <p className="text-sm text-gray-500">Concluídas</p>
+      <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
+        <p className="text-sm text-brand-text">Concluídas</p>
         <h2 className="mt-2 text-3xl font-bold">{summary.completed}</h2>
       </div>
 
-      <div className="rounded-2xl border bg-white p-5 shadow-sm">
-        <p className="text-sm text-gray-500">Canceladas</p>
+      <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
+        <p className="text-sm text-brand-text">Canceladas</p>
         <h2 className="mt-2 text-3xl font-bold">{summary.canceled}</h2>
       </div>
 
-      <div className="rounded-2xl border bg-white p-5 shadow-sm">
-        <p className="text-sm text-gray-500">Recebido no mês</p>
+      <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
+        <p className="text-sm text-brand-text">Recebido no mês</p>
         <h2 className="mt-2 text-2xl font-bold">{formatPrice(summary.revenuePaid)}</h2>
       </div>
 
-      <div className="rounded-2xl border bg-white p-5 shadow-sm">
-        <p className="text-sm text-gray-500">Ticket médio</p>
+      <div className="rounded-md border bg-brand-surface p-5 shadow-sm">
+        <p className="text-sm text-brand-text">Ticket médio</p>
         <h2 className="mt-2 text-2xl font-bold">{formatPrice(summary.avgTicket)}</h2>
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-xs text-brand-text">
           Pendente: {formatPrice(summary.revenuePending)}
         </p>
       </div>

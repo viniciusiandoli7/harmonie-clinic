@@ -116,8 +116,8 @@ export default function TransactionModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-2xl border border-[#ECE7DD] bg-white shadow-2xl">
-        <div className="border-b border-[#ECE7DD] bg-[#FCFAF6] px-6 py-4">
+      <div className="w-full max-w-2xl border border-[#ECE7DD] bg-brand-surface shadow-2xl">
+        <div className="border-b border-[#ECE7DD] bg-[#F8F3EC] px-6 py-4">
           <h2 className="text-xl font-medium text-[#111827]">
             {initialData ? "Editar transação" : "Nova transação"}
           </h2>

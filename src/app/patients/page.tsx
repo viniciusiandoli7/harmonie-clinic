@@ -6,12 +6,15 @@ import { Plus, Search } from "lucide-react";
 import PatientCard from "@/components/patients/PatientCard";
 import CreateSaleModal from "@/components/finance/CreateSaleModal";
 import NotificationBell from "@/components/notifications/NotificationBell";
+import PageHeader from "@/components/layout/PageHeader";
 
-// Separamos o conteúdo principal para o Suspense poder protegê-lo
+type Filter = "ativas" | "inativas" | "todas";
+
 function PatientsContent() {
   const [patients, setPatients] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<Filter>("ativas");
   const [selectedPatient, setSelectedPatient] = useState<any>(null);
 
   async function loadPatients() {
@@ -29,72 +32,93 @@ function PatientsContent() {
     }
   }
 
-  useEffect(() => { loadPatients(); }, []);
+  useEffect(() => {
+    loadPatients();
+  }, []);
+
+  const counts = useMemo(() => {
+    const inactive = patients.filter((p) => p.isActive === false).length;
+    return { ativas: patients.length - inactive, inativas: inactive, todas: patients.length };
+  }, [patients]);
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return patients;
-    return patients.filter((p) => [p.name, p.phone, p.cpf, p.email, p.crmSource, p.crmStatus]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase()
-      .includes(term)
-    );
-  }, [patients, search]);
+    const digits = term.replace(/\D/g, "");
+    return patients
+      .filter((p) => (filter === "todas" ? true : filter === "ativas" ? p.isActive !== false : p.isActive === false))
+      .filter((p) => {
+        if (!term) return true;
+        const text = [p.name, p.email, p.crmSource, p.crmStatus].filter(Boolean).join(" ").toLowerCase();
+        const numbers = [p.phone, p.cpf].filter(Boolean).join(" ").replace(/\D/g, "");
+        return text.includes(term) || (digits.length >= 3 && numbers.includes(digits));
+      })
+      .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"));
+  }, [patients, search, filter]);
 
   return (
-    <div className="min-h-screen bg-[#FDFDFD] px-8 py-8 md:px-12 font-sans antialiased text-[#1E1A18]">
-      <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-[#F5F5F5] pb-8 gap-6">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.4em] text-[#5A1F2B] font-bold">Mariana Executive</p>
-          <h1 className="mt-2 text-4xl font-serif text-[#1E1A18]">Pacientes CRM</h1>
-        </div>
-        <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
-          <div className="search-shell flex h-12 w-full items-center gap-3 rounded-full border border-[rgba(90,31,43,.12)] bg-brand-surface px-4 shadow-card md:w-80">
-            <Search size={15} className="shrink-0 text-brand-primary/55" />
+    <div className="text-brand-text">
+      <PageHeader
+        title="Pacientes"
+        description="Fichas, contatos e histórico de cada paciente. Clique em uma ficha para abrir evolução, contratos e vendas."
+        actions={
+          <>
+            <NotificationBell />
+            <Link href="/patients/new" className="btn-primary h-11">
+              <Plus size={15} /> Cadastrar paciente
+            </Link>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="search-shell flex h-11 w-full items-center gap-3 rounded border border-brand-champagne bg-brand-surface px-3 sm:max-w-sm">
+            <Search size={16} className="shrink-0 text-brand-taupe" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar paciente, telefone ou CPF"
-              className="patient-search-input h-full min-w-0 flex-1 border-0 bg-transparent text-[12px] font-semibold outline-none"
+              placeholder="Nome, telefone ou CPF"
+              aria-label="Buscar paciente"
+              className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-[14px] focus:shadow-none"
             />
           </div>
-          <NotificationBell />
+          <div className="flex gap-1 text-[13px]" role="group" aria-label="Filtrar pacientes">
+            {(["ativas", "inativas", "todas"] as Filter[]).map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                aria-pressed={filter === f}
+                className={`rounded px-3 py-1.5 transition-colors ${filter === f ? "bg-brand-primary text-brand-background" : "text-brand-text hover:bg-brand-primary/5"}`}
+              >
+                {f === "ativas" ? "Ativas" : f === "inativas" ? "Inativas" : "Todas"} <span className="opacity-70">{counts[f]}</span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </PageHeader>
 
-      <div className="mt-10 flex items-center justify-between">
-        <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#94A3B8]">Base de Clientes</h2>
-        <Link href="/patients/new" className="bg-[#1E1A18] text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest hover:bg-[#5A1F2B] flex items-center gap-2">
-          <Plus size={14} /> Novo Paciente
-        </Link>
-      </div>
-
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {loading ? (
-          <div className="col-span-full text-center py-20 text-gray-400 italic">Sincronizando...</div>
-        ) : (
-          filtered.map((p) => (
-            <PatientCard key={p.id} p={p} onOpenSale={(p) => setSelectedPatient(p)} />
-          ))
-        )}
-      </div>
-
-      {selectedPatient && (
-        <CreateSaleModal 
-          open={!!selectedPatient} 
-          onClose={() => setSelectedPatient(null)} 
-          patient={selectedPatient} 
-        />
+      {loading ? (
+        <p className="py-20 text-center text-[13px] text-brand-taupe">Carregando pacientes…</p>
+      ) : filtered.length === 0 ? (
+        <div className="py-20 text-center">
+          <p className="font-serif text-[24px] text-brand-strong">{search ? "Nenhuma paciente encontrada" : "Nenhuma paciente aqui"}</p>
+          <p className="mt-2 text-[13px] text-brand-taupe">{search ? "Confira a grafia ou busque pelo telefone." : "Cadastre a primeira paciente para começar."}</p>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((p) => (
+            <PatientCard key={p.id} p={p} onOpenSale={(patient) => setSelectedPatient(patient)} />
+          ))}
+        </div>
       )}
+
+      {selectedPatient && <CreateSaleModal open={!!selectedPatient} onClose={() => setSelectedPatient(null)} patient={selectedPatient} />}
     </div>
   );
 }
 
-// A página principal agora exporta o conteúdo envelopado e protegido
 export default function PatientsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-gray-400 italic">Carregando CRM...</div>}>
+    <Suspense fallback={<p className="py-20 text-center text-[13px] text-brand-taupe">Carregando pacientes…</p>}>
       <PatientsContent />
     </Suspense>
   );

@@ -93,12 +93,11 @@ export default function ProceduresPage() {
   }
 
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <header className="flex flex-col gap-6 border-b border-[rgba(90,31,43,.12)] pb-8 xl:flex-row xl:items-end xl:justify-between">
+    <div className="text-brand-text">
+      <header className="flex flex-col gap-6 mb-8 border-b border-brand-champagne/70 pb-6 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="micro-label text-brand-primary/70">Catálogo, custos e rentabilidade</p>
-          <h1 className="page-title mt-2">Procedimentos</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/64">Cadastre preço padrão, custo médio, tempo, retorno, necessidade de termo, fotos, lote e mensagens pós-procedimento.</p>
+          <h1 className="page-title">Procedimentos</h1>
+          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/80">Cadastre preço padrão, custo médio, tempo, retorno, necessidade de termo, fotos, lote e mensagens pós-procedimento.</p>
         </div>
         <button onClick={() => { setSelected(null); setForm(emptyForm); }} className="btn-primary h-12"><Plus size={15} /> Novo procedimento</button>
       </header>
@@ -106,13 +105,13 @@ export default function ProceduresPage() {
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_.9fr]">
         <section className="space-y-4">
           {treatments.length === 0 ? (
-            <div className="premium-card p-10 text-center text-sm text-brand-text/55">Nenhum procedimento cadastrado ainda.</div>
+            <div className="premium-card p-10 text-center text-sm text-brand-text/80">Nenhum procedimento cadastrado ainda.</div>
           ) : treatments.map((t) => (
-            <button key={t.id} onClick={() => edit(t)} className="premium-card w-full p-5 text-left transition hover:-translate-y-0.5 hover:shadow-[0_24px_70px_rgba(63,22,32,.10)]">
+            <button key={t.id} onClick={() => edit(t)} className="premium-card w-full p-5 text-left transition hover:-translate-y-0.5 hover:shadow-[0_24px_70px_rgba(57,21,29,.10)]">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <p className="font-serif text-2xl text-brand-strong">{t.name}</p>
-                  <p className="mt-2 text-[12px] text-brand-text/62">{t.averageDurationMinutes || 60} min • retorno {t.defaultReturnDays ? `${t.defaultReturnDays} dias` : "não definido"}</p>
+                  <p className="mt-2 text-[12px] text-brand-text/80">{t.averageDurationMinutes || 60} min • retorno {t.defaultReturnDays ? `${t.defaultReturnDays} dias` : "não definido"}</p>
                 </div>
                 <div className="grid grid-cols-3 gap-3 text-right">
                   <Mini label="Preço" value={fmtCurrency(t.standardPrice)} />
@@ -135,7 +134,7 @@ export default function ProceduresPage() {
               <p className="micro-label">{selected ? "Editar" : "Novo"}</p>
               <h2 className="mt-2 font-serif text-3xl text-brand-strong">Ficha do procedimento</h2>
             </div>
-            <button type="button" onClick={load} className="rounded-full border border-[rgba(90,31,43,.12)] p-3 text-brand-primary"><RefreshCcw size={15} /></button>
+            <button type="button" onClick={load} className="rounded-full border border-brand-champagne/70 p-3 text-brand-primary"><RefreshCcw size={15} /></button>
           </div>
 
           <div className="mt-6 space-y-4">
@@ -146,7 +145,7 @@ export default function ProceduresPage() {
             </div>
             <Field label="Retorno padrão em dias"><input type="number" value={form.defaultReturnDays} onChange={e => setForm({ ...form, defaultReturnDays: e.target.value })} className="input-premium" /></Field>
 
-            <div className="rounded-3xl border border-[rgba(90,31,43,.12)] bg-brand-background/60 p-4">
+            <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/60 p-4">
               <div className="flex items-center justify-between gap-4">
                 <p className="micro-label">Itens de custo</p>
                 <button type="button" onClick={() => setForm((prev: any) => ({ ...prev, costItems: [...prev.costItems, { name: "", type: "Produto", quantity: 1, unitCost: 0 }] }))} className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-primary">+ item</button>
@@ -164,15 +163,15 @@ export default function ProceduresPage() {
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              <label className="rounded-2xl border border-[rgba(90,31,43,.12)] bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresTerm} onChange={e => setForm({ ...form, requiresTerm: e.target.checked })} className="mr-2 accent-[#5A1F2B]"/>Termo</label>
-              <label className="rounded-2xl border border-[rgba(90,31,43,.12)] bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresPhotos} onChange={e => setForm({ ...form, requiresPhotos: e.target.checked })} className="mr-2 accent-[#5A1F2B]"/>Fotos</label>
-              <label className="rounded-2xl border border-[rgba(90,31,43,.12)] bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresBatch} onChange={e => setForm({ ...form, requiresBatch: e.target.checked })} className="mr-2 accent-[#5A1F2B]"/>Lote</label>
+              <label className="rounded-md border border-brand-champagne/70 bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresTerm} onChange={e => setForm({ ...form, requiresTerm: e.target.checked })} className="mr-2 accent-[#641C2C]"/>Termo</label>
+              <label className="rounded-md border border-brand-champagne/70 bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresPhotos} onChange={e => setForm({ ...form, requiresPhotos: e.target.checked })} className="mr-2 accent-[#641C2C]"/>Fotos</label>
+              <label className="rounded-md border border-brand-champagne/70 bg-brand-background/60 p-3 text-[11px]"><input type="checkbox" checked={form.requiresBatch} onChange={e => setForm({ ...form, requiresBatch: e.target.checked })} className="mr-2 accent-[#641C2C]"/>Lote</label>
             </div>
 
             <Field label="Orientações pós-procedimento"><textarea value={form.postCareInstructions} onChange={e => setForm({ ...form, postCareInstructions: e.target.value })} className="input-premium min-h-24 py-3" /></Field>
             <Field label="Mensagem WhatsApp padrão"><textarea value={form.defaultWhatsAppMessage} onChange={e => setForm({ ...form, defaultWhatsAppMessage: e.target.value })} className="input-premium min-h-20 py-3" /></Field>
 
-            <div className="grid grid-cols-3 gap-3 rounded-3xl bg-brand-primary/8 p-4">
+            <div className="grid grid-cols-3 gap-3 rounded-[10px] bg-brand-primary/8 p-4">
               <Mini label="Custo" value={fmtCurrency(calculatedCost)} />
               <Mini label="Lucro" value={fmtCurrency(margin)} accent />
               <Mini label="Margem" value={`${marginPercent}%`} accent />
@@ -187,10 +186,10 @@ export default function ProceduresPage() {
 }
 
 function Field({ label, children }: any) {
-  return <label className="block"><span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-text/50">{label}</span>{children}</label>;
+  return <label className="block"><span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-taupe">{label}</span>{children}</label>;
 }
 function Mini({ label, value, accent }: any) {
-  return <div><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-text/45">{label}</p><p className={`mt-1 text-[12px] font-bold ${accent ? "text-brand-primary" : "text-brand-strong"}`}>{value}</p></div>;
+  return <div><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-taupe">{label}</p><p className={`mt-1 text-[12px] font-bold ${accent ? "text-brand-primary" : "text-brand-strong"}`}>{value}</p></div>;
 }
 function Tag({ children }: any) {
   return <span className="rounded-full bg-brand-primary/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-brand-primary"><CheckCircle2 size={10} className="mr-1 inline" />{children}</span>;

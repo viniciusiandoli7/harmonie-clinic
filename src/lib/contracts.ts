@@ -923,7 +923,7 @@ export function buildContractHtml(params: {
           max-width: 172mm;
           margin: 0 auto;
           background: #FDFBF7;
-          color: #1E1A18;
+          color: #211C1A;
           font-family: Arial, Helvetica, sans-serif;
           font-size: 10.5px;
           line-height: 1.52;
@@ -938,7 +938,7 @@ export function buildContractHtml(params: {
 
         .contract-header {
           text-align: center;
-          border-bottom: 1px solid #D8C4AE;
+          border-bottom: 1px solid #D8C4AD;
           padding-bottom: 14px;
           margin-bottom: 18px;
           page-break-inside: avoid;
@@ -949,7 +949,7 @@ export function buildContractHtml(params: {
           font-size: 12px;
           letter-spacing: 0.26em;
           text-transform: uppercase;
-          color: #5A1F2B;
+          color: #641C2C;
           font-weight: 700;
           margin-bottom: 6px;
         }
@@ -959,14 +959,14 @@ export function buildContractHtml(params: {
           font-size: 17px;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #1E1A18;
+          color: #211C1A;
           font-weight: 700;
         }
 
         .contract-subtitle {
           margin-top: 6px;
           font-size: 10px;
-          color: #5B3A2E;
+          color: #594438;
         }
 
         .info-grid {
@@ -980,7 +980,7 @@ export function buildContractHtml(params: {
 
         .info-card {
           border: 1px solid #E4D8CA;
-          background: #F7F2EA;
+          background: #F5EFE6;
           padding: 12px;
           min-height: 122px;
         }
@@ -988,7 +988,7 @@ export function buildContractHtml(params: {
         .info-card h3,
         .contract-section h3 {
           margin: 0 0 8px 0;
-          color: #5A1F2B;
+          color: #641C2C;
           font-size: 10px;
           letter-spacing: 0.18em;
           text-transform: uppercase;
@@ -1015,12 +1015,12 @@ export function buildContractHtml(params: {
 
         th {
           background: #EFE5DA;
-          color: #1E1A18;
+          color: #211C1A;
           font-size: 8.5px;
           text-transform: uppercase;
           letter-spacing: 0.06em;
           padding: 7px;
-          border: 1px solid #D8C4AE;
+          border: 1px solid #D8C4AD;
           overflow-wrap: anywhere;
         }
 
@@ -1045,7 +1045,7 @@ export function buildContractHtml(params: {
         }
 
         .muted {
-          color: #5B3A2E;
+          color: #594438;
           opacity: 0.75;
         }
 
@@ -1066,7 +1066,7 @@ export function buildContractHtml(params: {
         }
 
         .totals-row.final {
-          border-top: 1px solid #D8C4AE;
+          border-top: 1px solid #D8C4AD;
           margin-top: 6px;
           padding-top: 8px;
           font-size: 13px;
@@ -1076,7 +1076,7 @@ export function buildContractHtml(params: {
         .payment-box {
           margin-top: 16px;
           border: 1px solid #E4D8CA;
-          background: #F7F2EA;
+          background: #F5EFE6;
           padding: 12px;
           page-break-inside: avoid;
           break-inside: avoid;
@@ -1092,13 +1092,13 @@ export function buildContractHtml(params: {
         }
 
         .clause-heading {
-          color: #1E1A18;
+          color: #211C1A;
           margin-top: 12px !important;
         }
 
         .term-subheading {
           margin: 14px 0 6px;
-          color: #1E1A18;
+          color: #211C1A;
           font-size: 9.5px;
           letter-spacing: 0.08em;
         }
@@ -1123,7 +1123,7 @@ export function buildContractHtml(params: {
         }
 
         .procedure-text b {
-          color: #1E1A18;
+          color: #211C1A;
         }
 
         .signature-section {
@@ -1146,7 +1146,7 @@ export function buildContractHtml(params: {
         }
 
         .signature-line {
-          border-top: 1px solid #1E1A18;
+          border-top: 1px solid #211C1A;
           padding-top: 8px;
           min-height: 42px;
         }
@@ -1162,19 +1162,19 @@ export function buildContractHtml(params: {
           font-size: 25px;
           font-style: italic;
           margin-bottom: 3px;
-          color: #1E1A18;
+          color: #211C1A;
         }
 
         .fixed-signature-rule {
-          border-top: 1px solid #1E1A18;
+          border-top: 1px solid #211C1A;
           margin: 0 auto 8px;
           max-width: 260px;
         }
 
         .acceptance-box {
           margin-top: 18px;
-          border: 1px solid #D8C4AE;
-          background: #F7F2EA;
+          border: 1px solid #D8C4AD;
+          background: #F5EFE6;
           padding: 14px;
           text-align: justify;
         }
@@ -1183,14 +1183,14 @@ export function buildContractHtml(params: {
           text-align: center;
           margin-top: 12px;
           font-size: 9.5px;
-          color: #5B3A2E;
+          color: #594438;
         }
 
         .footer-note {
           margin-top: 20px;
           text-align: center;
           font-size: 9px;
-          color: #5B3A2E;
+          color: #594438;
         }
 
         .avoid-break {

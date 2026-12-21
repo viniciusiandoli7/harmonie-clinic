@@ -14,11 +14,11 @@ export const fmtTime = (value: string | Date) =>
 
 export function Panel({ title, subtitle, action, children }: { title: string; subtitle?: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-md border border-[rgba(90,31,43,.10)] bg-white/80 p-5 shadow-sm sm:p-6">
+    <section className="card p-5 sm:p-6">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-serif text-xl text-brand-strong">{title}</h2>
-          {subtitle && <p className="mt-1 text-[13px] text-brand-text/60">{subtitle}</p>}
+          <h2 className="text-[24px] leading-tight">{title}</h2>
+          {subtitle && <p className="mt-1 max-w-2xl text-[13px] leading-6 text-brand-text/80">{subtitle}</p>}
         </div>
         {action}
       </div>
@@ -28,17 +28,16 @@ export function Panel({ title, subtitle, action, children }: { title: string; su
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="py-10 text-center text-[13px] italic text-brand-text/50">{children}</p>;
+  return <p className="py-10 text-center text-[13px] text-brand-taupe">{children}</p>;
 }
 
 export const inputClass =
-  "h-11 w-full rounded-sm border border-[rgba(90,31,43,.16)] bg-white px-3 text-[13px] text-brand-strong outline-none focus:border-brand-primary";
+  "h-11 w-full border px-3 text-[14px]";
 
-export const buttonPrimary =
-  "flex h-11 items-center justify-center gap-2 rounded-sm bg-brand-primary px-5 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-opacity hover:opacity-90 disabled:opacity-50";
+export const buttonPrimary = "btn-primary h-11 disabled:opacity-60";
 
 export const buttonGhost =
-  "flex h-9 items-center justify-center gap-1.5 rounded-sm border border-[rgba(90,31,43,.16)] px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary transition-colors hover:bg-[#F7F2EA] disabled:opacity-50";
+  "inline-flex h-9 items-center justify-center gap-1.5 rounded border border-brand-champagne px-3 text-[12px] text-brand-primary transition-colors hover:border-brand-primary/40 hover:bg-brand-primary/[0.04] disabled:opacity-50";
 
 type PatientOption = { id: string; name: string; phone?: string | null };
 

@@ -389,17 +389,17 @@ export default function PatientDetailPage() {
   const anamnesePreenchida = Boolean(anamnesis?.consentSigned || anamnesis?.mainComplaint || anamnesis?.profession);
 
   if (loading) return (
-    <div className="flex items-center justify-center min-h-screen bg-[#F7F2EA]">
-      <div className="text-center font-serif italic text-[#5A1F2B] animate-pulse">Sincronizando prontuário...</div>
+    <div className="flex items-center justify-center min-h-screen bg-[#F5EFE6]">
+      <div className="text-center font-serif italic text-[#641C2C] animate-pulse">Sincronizando prontuário...</div>
     </div>
   );
 
   if (!patient?.id) return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F7F2EA] p-6">
-      <div className="max-w-xl rounded-3xl border border-[#5A1F2B]/15 bg-white p-8 text-center shadow-sm">
-        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#5A1F2B]/70">Prontuário indisponível</p>
-        <h1 className="mt-3 font-serif text-3xl text-[#1E1A18]">Não foi possível carregar esta paciente</h1>
-        <p className="mt-4 text-sm leading-7 text-[#5B3A2E]/70">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5EFE6] p-6">
+      <div className="max-w-xl rounded-[10px] border border-[#641C2C]/15 bg-brand-surface p-8 text-center shadow-sm">
+        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#641C2C]/70">Prontuário indisponível</p>
+        <h1 className="mt-3 font-serif text-3xl text-[#211C1A]">Não foi possível carregar esta paciente</h1>
+        <p className="mt-4 text-sm leading-7 text-[#594438]/70">
           {loadError || "Atualize a página. Se o banco estava sendo preparado agora, a próxima tentativa deve carregar normalmente."}
         </p>
         <div className="mt-6 flex justify-center gap-3">
@@ -411,32 +411,32 @@ export default function PatientDetailPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F2EA] font-sans antialiased text-[#1E1A18]">
+    <div className="min-h-screen bg-[#F5EFE6] font-sans antialiased text-[#211C1A]">
       
       {/* HEADER FIXO */}
-      <div className="bg-white/90 backdrop-blur-md border-b border-[#EEE] px-4 py-4 sm:px-6 lg:px-10 lg:py-5 sticky top-0 z-40 flex justify-between items-center shadow-sm">
+      <div className="bg-white/90 backdrop-blur-md border-b border-[#E8DCCB] px-4 py-4 sm:px-6 lg:px-10 lg:py-5 sticky top-0 z-40 flex justify-between items-center shadow-sm">
         <div className="flex items-center gap-6">
-          <button onClick={() => router.push('/patients')} className="p-2 hover:bg-[#F7F2EA] rounded-full transition-all text-[#5B3A2E99] hover:text-[#1E1A18]">
+          <button onClick={() => router.push('/patients')} className="p-2 hover:bg-[#F5EFE6] rounded-full transition-all text-[#59443899] hover:text-[#211C1A]">
             <ChevronLeft size={22} />
           </button>
-          <div className="h-10 w-px bg-[#EEE]" />
+          <div className="h-10 w-px bg-[#E8DCCB]" />
           <div>
             <h1 className="text-2xl font-serif uppercase tracking-widest leading-none flex items-center gap-4">
               {patient?.name}
               <div className="relative">
-                <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-1 hover:bg-gray-100 rounded-full">
+                <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-1 hover:bg-brand-surface-muted rounded-full">
                   <MoreHorizontal size={18} className="text-[#BBB]" />
                 </button>
                 {isMenuOpen && (
-                  <div className="absolute left-0 mt-2 w-48 bg-white border border-[#EEE] rounded-sm shadow-xl z-20 animate-in fade-in zoom-in duration-200">
-                    <button onClick={() => router.push(`/patients/${id}/edit`)} className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-bold uppercase hover:bg-[#F7F2EA]">
+                  <div className="absolute left-0 mt-2 w-48 bg-brand-surface border border-[#E8DCCB] rounded-sm shadow-xl z-20 animate-in fade-in zoom-in duration-200">
+                    <button onClick={() => router.push(`/patients/${id}/edit`)} className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-bold uppercase hover:bg-[#F5EFE6]">
                       <Edit3 size={14} /> Editar Dados
                     </button>
                   </div>
                 )}
               </div>
             </h1>
-            <p className="text-[9px] font-bold text-[#5A1F2B] uppercase tracking-[0.2em] mt-1.5">
+            <p className="text-[9px] font-bold text-[#641C2C] uppercase tracking-[0.2em] mt-1.5">
               {patient?.crmStatus || insights?.status || "Novo Lead • Em Avaliação"}
             </p>
           </div>
@@ -444,7 +444,7 @@ export default function PatientDetailPage() {
       </div>
 
       {/* SUB-NAVEGAÇÃO */}
-      <div className="px-4 sm:px-6 lg:px-10 mt-8 border-b border-[#EEE] overflow-x-auto">
+      <div className="px-4 sm:px-6 lg:px-10 mt-8 border-b border-[#E8DCCB] overflow-x-auto">
         <div className="flex min-w-max gap-6 lg:gap-12">
           {[
             { id: "GERAL", label: "Informações", icon: <User size={14}/> },
@@ -460,11 +460,11 @@ export default function PatientDetailPage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`pb-4 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2 transition-all relative ${
-                activeTab === tab.id ? 'text-[#5A1F2B]' : 'text-[#5B3A2E99] hover:text-[#1E1A18]'
+                activeTab === tab.id ? 'text-[#641C2C]' : 'text-[#59443899] hover:text-[#211C1A]'
               }`}
             >
               {tab.icon} {tab.label}
-              {activeTab === tab.id && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#5A1F2B]" />}
+              {activeTab === tab.id && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#641C2C]" />}
             </button>
           ))}
         </div>
@@ -476,7 +476,7 @@ export default function PatientDetailPage() {
           {/* ABA INFORMAÇÕES */}
           {activeTab === "GERAL" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-700">
-                <div className="bg-white border border-[rgba(90,31,43,.10)] p-10 rounded-sm shadow-sm grid grid-cols-3 gap-y-10">
+                <div className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm grid grid-cols-3 gap-y-10">
                    <DataField label="WhatsApp" value={patient?.phone} highlight />
                    <DataField label="E-mail" value={patient?.email} />
                    <DataField label="Nascimento" value={patient?.birthDate ? new Date(patient.birthDate).toLocaleDateString('pt-BR') : "—"} />
@@ -487,21 +487,21 @@ export default function PatientDetailPage() {
                 </div>
                 
 
-                <div className="mt-8 bg-white border border-[rgba(90,31,43,.10)] rounded-sm shadow-sm p-8">
+                <div className="mt-8 bg-brand-surface border border-brand-champagne/70 rounded-sm shadow-sm p-8">
                   <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#5A1F2B]">Ficha de anamnese</p>
-                      <h3 className="mt-2 font-serif text-2xl text-[#1E1A18]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#641C2C]">Ficha de anamnese</p>
+                      <h3 className="mt-2 font-serif text-2xl text-[#211C1A]">
                         {anamnesePreenchida ? "Anamnese salva na ficha" : "Anamnese pendente"}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-[13px] leading-6 text-[#5B3A2E]/70">
+                      <p className="mt-2 max-w-2xl text-[13px] leading-6 text-[#594438]/70">
                         Envie a ficha on-line para a paciente preencher antes da sessão. Assim que ela salvar, as respostas ficam registradas aqui na ficha dela.
                       </p>
                     </div>
 
                     <div className="flex flex-col gap-2 sm:flex-row xl:flex-col">
                       {whatsappAnamneseLink && (
-                        <a href={whatsappAnamneseLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-xl bg-[#5A1F2B] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-sm">
+                        <a href={whatsappAnamneseLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-xl bg-[#641C2C] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-sm">
                           Enviar pelo WhatsApp
                         </a>
                       )}
@@ -512,11 +512,11 @@ export default function PatientDetailPage() {
                           navigator.clipboard?.writeText(onlineAnamneseLink);
                           alert("Link da anamnese copiado.");
                         }}
-                        className="inline-flex items-center justify-center rounded-xl border border-[#5A1F2B]/20 bg-[#F7F2EA] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5A1F2B]"
+                        className="inline-flex items-center justify-center rounded-xl border border-[#641C2C]/20 bg-[#F5EFE6] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#641C2C]"
                       >
                         Copiar link
                       </button>
-                      <Link href={`/patients/${patient.id}/edit`} className="inline-flex items-center justify-center rounded-xl border border-[#E9DEC9] bg-white px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5B3A2E]">
+                      <Link href={`/patients/${patient.id}/edit`} className="inline-flex items-center justify-center rounded-xl border border-[#E8DCCB] bg-brand-surface px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#594438]">
                         Editar ficha
                       </Link>
                     </div>
@@ -524,21 +524,21 @@ export default function PatientDetailPage() {
 
                   <div className="mt-8 grid gap-3 md:grid-cols-2">
                     {anamneseRows.slice(0, 12).map(([question, value]) => (
-                      <div key={question} className="rounded-2xl border border-[#F0E6D8] bg-[#FDFBF7] p-4">
-                        <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5A1F2B]/65">{question}</p>
-                        <p className="mt-2 text-[13px] leading-5 text-[#1E1A18]">{answerText(value)}</p>
+                      <div key={question} className="rounded-md border border-[#F0E6D8] bg-[#FDFBF7] p-4">
+                        <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#641C2C]/65">{question}</p>
+                        <p className="mt-2 text-[13px] leading-5 text-[#211C1A]">{answerText(value)}</p>
                       </div>
                     ))}
                   </div>
 
                   {anamneseRows.length > 12 && (
-                    <details className="mt-4 rounded-2xl border border-dashed border-[#5A1F2B]/20 bg-[#F7F2EA]/60 p-4">
-                      <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-[0.22em] text-[#5A1F2B]">Ver anamnese completa</summary>
+                    <details className="mt-4 rounded-md border border-dashed border-[#641C2C]/20 bg-[#F5EFE6]/60 p-4">
+                      <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-[0.22em] text-[#641C2C]">Ver anamnese completa</summary>
                       <div className="mt-4 grid gap-3 md:grid-cols-2">
                         {anamneseRows.slice(12).map(([question, value]) => (
-                          <div key={question} className="rounded-2xl border border-[#F0E6D8] bg-white p-4">
-                            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5A1F2B]/65">{question}</p>
-                            <p className="mt-2 text-[13px] leading-5 text-[#1E1A18]">{answerText(value)}</p>
+                          <div key={question} className="rounded-md border border-[#F0E6D8] bg-brand-surface p-4">
+                            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#641C2C]/65">{question}</p>
+                            <p className="mt-2 text-[13px] leading-5 text-[#211C1A]">{answerText(value)}</p>
                           </div>
                         ))}
                       </div>
@@ -546,17 +546,17 @@ export default function PatientDetailPage() {
                   )}
                 </div>
 
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.4em] text-[#5B3A2E99] mt-16 mb-8 flex items-center gap-3">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.4em] text-[#59443899] mt-16 mb-8 flex items-center gap-3">
                   <Calendar size={14} /> Histórico de Visitas
                 </h3>
-                <div className="bg-white border border-[rgba(90,31,43,.10)] rounded-sm shadow-sm overflow-hidden">
+                <div className="bg-brand-surface border border-brand-champagne/70 rounded-sm shadow-sm overflow-hidden">
                    <table className="w-full text-left">
-                      <thead className="bg-[#FCFAF6] border-b border-[#F0F0F0] text-[9px] font-bold uppercase text-[#BBB] tracking-widest">
+                      <thead className="bg-[#F8F3EC] border-b border-[#F0F0F0] text-[9px] font-bold uppercase text-[#BBB] tracking-widest">
                          <tr><th className="px-8 py-4">Data</th><th className="px-8 py-4">Procedimento</th><th className="px-8 py-4 text-right">Valor</th></tr>
                       </thead>
                       <tbody className="text-[12px] divide-y divide-[#F9F9F9]">
                          {appointments.map(app => (
-                           <tr key={app.id} className="hover:bg-[#F7F2EA]">
+                           <tr key={app.id} className="hover:bg-[#F5EFE6]">
                              <td className="px-8 py-4">{new Date(app.date).toLocaleDateString()}</td>
                              <td className="px-8 py-4 font-bold">{app.procedureName || "Consulta"}</td>
                              <td className="px-8 py-4 text-right font-serif">R$ {app.price?.toLocaleString('pt-BR')}</td>
@@ -571,22 +571,22 @@ export default function PatientDetailPage() {
 
           {/* ABA TIMELINE DO PACIENTE */}
           {activeTab === "TIMELINE" && (
-            <div className="bg-white border border-[rgba(90,31,43,.10)] p-10 rounded-sm shadow-sm animate-in fade-in duration-500">
+            <div className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm animate-in fade-in duration-500">
               <h3 className="font-serif text-xl uppercase tracking-widest mb-8">Timeline da Paciente</h3>
               <div className="space-y-5">
                 {timeline.length === 0 ? (
-                  <div className="rounded-3xl border border-dashed border-[#5A1F2B]/20 bg-[#F7F2EA]/60 p-10 text-center text-sm text-[#5B3A2E]/60">Nenhum evento registrado ainda.</div>
+                  <div className="rounded-[10px] border border-dashed border-[#641C2C]/20 bg-[#F5EFE6]/60 p-10 text-center text-sm text-[#594438]/60">Nenhum evento registrado ainda.</div>
                 ) : timeline.slice(0, 40).map((item: any, index: number) => (
-                  <div key={`${item.type}-${item.date}-${index}`} className="relative flex gap-5 border-l border-[#5A1F2B]/20 pl-6 pb-5 last:pb-0">
-                    <div className="absolute -left-2 top-0 h-4 w-4 rounded-full bg-[#5A1F2B] border-2 border-[#F7F2EA]" />
-                    <div className="flex-1 rounded-2xl border border-[rgba(90,31,43,.10)] bg-[#F7F2EA]/60 p-4">
+                  <div key={`${item.type}-${item.date}-${index}`} className="relative flex gap-5 border-l border-[#641C2C]/20 pl-6 pb-5 last:pb-0">
+                    <div className="absolute -left-2 top-0 h-4 w-4 rounded-full bg-[#641C2C] border-2 border-[#F5EFE6]" />
+                    <div className="flex-1 rounded-md border border-brand-champagne/70 bg-[#F5EFE6]/60 p-4">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#5A1F2B]">{item.type}</p>
-                          <p className="mt-1 text-sm font-bold text-[#1E1A18]">{item.title}</p>
-                          <p className="mt-1 text-[12px] text-[#5B3A2E]/70">{item.detail}</p>
+                          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#641C2C]">{item.type}</p>
+                          <p className="mt-1 text-sm font-bold text-[#211C1A]">{item.title}</p>
+                          <p className="mt-1 text-[12px] text-[#594438]/70">{item.detail}</p>
                         </div>
-                        <span className="text-[11px] text-[#5B3A2E]/55">{new Date(item.date).toLocaleDateString("pt-BR")}</span>
+                        <span className="text-[11px] text-[#594438]/55">{new Date(item.date).toLocaleDateString("pt-BR")}</span>
                       </div>
                     </div>
                   </div>
@@ -622,23 +622,23 @@ export default function PatientDetailPage() {
 
           {/* ABA PROTOCOLO LEGADO */}
           {false && activeTab === "PLANO" && (
-            <div className="bg-white border border-[rgba(90,31,43,.10)] p-10 rounded-sm shadow-sm animate-in fade-in duration-500">
+            <div className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm animate-in fade-in duration-500">
                <h3 className="font-serif text-xl uppercase tracking-widest mb-6">
                  {plan ? `Protocolo: ${plan.treatmentName}` : "Nenhum Plano Ativo"}
                </h3>
                {plan ? (
                  <div className="grid grid-cols-2 gap-10">
-                    <div className="border-l-2 border-[#5A1F2B] pl-6">
-                      <p className="text-[10px] font-bold text-[#5A1F2B] uppercase tracking-widest mb-1">Sessões</p>
+                    <div className="border-l-2 border-[#641C2C] pl-6">
+                      <p className="text-[10px] font-bold text-[#641C2C] uppercase tracking-widest mb-1">Sessões</p>
                       <p className="text-lg font-bold">{plan.totalSessions} contratadas</p>
                     </div>
-                    <div className="border-l-2 border-[#5A1F2B] pl-6">
-                      <p className="text-[10px] font-bold text-[#5A1F2B] uppercase tracking-widest mb-1">Status</p>
+                    <div className="border-l-2 border-[#641C2C] pl-6">
+                      <p className="text-[10px] font-bold text-[#641C2C] uppercase tracking-widest mb-1">Status</p>
                       <p className="text-sm font-bold uppercase text-emerald-600">{plan.status}</p>
                     </div>
                  </div>
                ) : (
-                 <p className="text-sm text-gray-400 italic font-serif">Aguardando fechamento de novo protocolo clínico.</p>
+                 <p className="text-sm text-brand-taupe italic font-serif">Aguardando fechamento de novo protocolo clínico.</p>
                )}
             </div>
           )}
@@ -646,10 +646,10 @@ export default function PatientDetailPage() {
           {/* ABA CONTRATOS */}
           {activeTab === "CONTRATOS" && (
             <div className="space-y-6 animate-in fade-in duration-500 font-sans">
-              <section className="bg-white border border-[rgba(90,31,43,.10)] p-6 md:p-10 rounded-sm shadow-sm">
+              <section className="bg-brand-surface border border-brand-champagne/70 p-6 md:p-10 rounded-sm shadow-sm">
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-7">
                   <div>
-                    <div className="flex items-center gap-2 text-[#5A1F2B]"><Camera size={16}/><span className="text-[9px] font-bold uppercase tracking-[0.2em]">Documento independente</span></div>
+                    <div className="flex items-center gap-2 text-[#641C2C]"><Camera size={16}/><span className="text-[9px] font-bold uppercase tracking-[0.2em]">Documento independente</span></div>
                     <h3 className="font-serif text-xl uppercase tracking-widest mt-2">Autorização de Uso de Imagem e Voz</h3>
                     <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#64748B]">Disponível para todas as pacientes, independentemente de compra ou contrato. Fotos clínicas do prontuário não significam autorização para divulgação.</p>
                   </div>
@@ -657,7 +657,7 @@ export default function PatientDetailPage() {
                     type="button"
                     disabled={imageAuthorizationBusy}
                     onClick={createImageAuthorization}
-                    className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#1E1A18] px-4 py-3 text-[9px] font-bold uppercase tracking-widest text-white hover:bg-[#5A1F2B] disabled:opacity-50"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#211C1A] px-4 py-3 text-[9px] font-bold uppercase tracking-widest text-white hover:bg-[#641C2C] disabled:opacity-50"
                   >
                     <PlusCircle size={14}/> Gerar autorização
                   </button>
@@ -675,16 +675,16 @@ export default function PatientDetailPage() {
                       const selectedContent = Array.isArray(authorization.contentTypesJson) ? authorization.contentTypesJson.map((key: string) => contentLabels[key] || key) : [];
                       const selectedChannels = Array.isArray(authorization.channelsJson) ? authorization.channelsJson.map((key: string) => channelLabels[key] || key) : [];
                       return (
-                        <div key={authorization.id} className="border border-[#ECE7DD] bg-[#FCFAF6] p-4 md:p-5">
+                        <div key={authorization.id} className="border border-[#ECE7DD] bg-[#F8F3EC] p-4 md:p-5">
                           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                             <div className="min-w-0">
-                              <p className="text-[9px] font-bold uppercase tracking-widest text-gray-400">{new Date(authorization.createdAt).toLocaleDateString("pt-BR")}</p>
+                              <p className="text-[9px] font-bold uppercase tracking-widest text-brand-taupe">{new Date(authorization.createdAt).toLocaleDateString("pt-BR")}</p>
                               <div className="mt-1 flex flex-wrap items-center gap-2">
-                                <p className="text-sm font-bold text-[#1E1A18]">Autorização de imagem e voz</p>
+                                <p className="text-sm font-bold text-[#211C1A]">Autorização de imagem e voz</p>
                                 {authorization.status === "SIGNED" && <span className="rounded bg-emerald-50 px-2 py-1 text-[9px] font-bold uppercase text-emerald-700">✓ Autorizado</span>}
                                 {authorization.status === "PENDING" && <span className="rounded bg-amber-50 px-2 py-1 text-[9px] font-bold uppercase text-amber-700">⏳ Pendente</span>}
                                 {authorization.status === "REVOKED" && <span className="rounded bg-red-50 px-2 py-1 text-[9px] font-bold uppercase text-red-700">Revogado</span>}
-                                {authorization.status === "CANCELED" && <span className="rounded bg-gray-100 px-2 py-1 text-[9px] font-bold uppercase text-gray-500">Cancelado</span>}
+                                {authorization.status === "CANCELED" && <span className="rounded bg-brand-surface-muted px-2 py-1 text-[9px] font-bold uppercase text-brand-text">Cancelado</span>}
                               </div>
                               {authorization.status === "SIGNED" && (
                                 <div className="mt-2 max-w-2xl text-[10px] leading-relaxed text-[#64748B]">
@@ -697,7 +697,7 @@ export default function PatientDetailPage() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
-                              <button onClick={() => downloadImageAuthorizationPdf(authorization)} className="inline-flex items-center gap-1.5 border border-[#C8A35F] bg-white px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-[#5A1F2B]"><FileText size={12}/> PDF</button>
+                              <button onClick={() => downloadImageAuthorizationPdf(authorization)} className="inline-flex items-center gap-1.5 border border-[#C8A35F] bg-brand-surface px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-[#641C2C]"><FileText size={12}/> PDF</button>
                               {authorization.status === "PENDING" && <button onClick={() => sendWhatsAppImageAuthorization(authorization)} className="inline-flex items-center gap-1.5 border border-emerald-200 bg-emerald-50 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-emerald-700"><MessageCircle size={12}/> Enviar WhatsApp</button>}
                               {authorization.status === "SIGNED" && <button disabled={imageAuthorizationBusy} onClick={() => revokeImageAuthorization(authorization)} className="inline-flex items-center gap-1.5 border border-red-200 bg-red-50 px-3 py-2 text-[9px] font-bold uppercase tracking-widest text-red-700 disabled:opacity-50"><Ban size={12}/> Revogar</button>}
                             </div>
@@ -707,18 +707,18 @@ export default function PatientDetailPage() {
                     })}
                   </div>
                 ) : (
-                  <div className="border border-dashed border-[#D8C4AE] bg-[#FCFAF6] p-6 text-center text-sm text-[#64748B]">Ainda não existe autorização de divulgação para esta paciente. O atendimento e os registros clínicos podem continuar normalmente.</div>
+                  <div className="border border-dashed border-[#D8C4AD] bg-[#F8F3EC] p-6 text-center text-sm text-[#64748B]">Ainda não existe autorização de divulgação para esta paciente. O atendimento e os registros clínicos podem continuar normalmente.</div>
                 )}
               </section>
 
-              <section className="bg-white border border-[rgba(90,31,43,.10)] p-6 md:p-10 rounded-sm shadow-sm">
+              <section className="bg-brand-surface border border-brand-champagne/70 p-6 md:p-10 rounded-sm shadow-sm">
                 <h3 className="font-serif text-xl uppercase tracking-widest mb-8">Contratos de Prestação de Serviços</h3>
                 <div className="space-y-4">
                   {contracts.length > 0 ? contracts.map(c => (
                     <div key={c.id} className="flex flex-col gap-3 md:flex-row md:justify-between md:items-center border-b pb-4 group">
                       <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase">{new Date(c.createdAt).toLocaleDateString()}</p>
-                        <p className="text-sm font-bold text-[#1E1A18]">{c.title}</p>
+                        <p className="text-[10px] font-bold text-brand-taupe uppercase">{new Date(c.createdAt).toLocaleDateString()}</p>
+                        <p className="text-sm font-bold text-[#211C1A]">{c.title}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-3 text-right">
                         <div>
@@ -726,7 +726,7 @@ export default function PatientDetailPage() {
                             {c.status === "SIGNED" ? <span className="text-emerald-600 bg-emerald-50 px-3 py-1 rounded">✅ Assinado</span> : <span className="text-amber-600 bg-amber-50 px-3 py-1 rounded">⏳ Pendente</span>}
                           </p>
                         </div>
-                        <button onClick={() => downloadContractPdf(c)} className="text-[9px] border border-[#C8A35F] bg-[#FAF8F3] text-[#5A1F2B] px-4 py-2 rounded font-bold uppercase tracking-widest hover:bg-[#F7F2EA] transition-colors flex items-center gap-2 shadow-sm"><FileText size={12}/> PDF</button>
+                        <button onClick={() => downloadContractPdf(c)} className="text-[9px] border border-[#C8A35F] bg-[#F8F3EC] text-[#641C2C] px-4 py-2 rounded font-bold uppercase tracking-widest hover:bg-[#F5EFE6] transition-colors flex items-center gap-2 shadow-sm"><FileText size={12}/> PDF</button>
                         {c.status !== "SIGNED" && <button onClick={() => sendWhatsAppContract(c)} className="text-[9px] border border-emerald-200 bg-emerald-50 text-emerald-700 px-4 py-2 rounded font-bold uppercase tracking-widest hover:bg-emerald-100 transition-colors flex items-center gap-2 shadow-sm"><FileText size={12}/> Enviar WhatsApp</button>}
                         {c.status !== "SIGNED" && (
                           <button
@@ -741,7 +741,7 @@ export default function PatientDetailPage() {
                         {c.status === "SIGNED" && c.signatureImage && <img src={c.signatureImage} alt="Visto" className="h-8 object-contain" />}
                       </div>
                     </div>
-                  )) : <p className="text-sm text-gray-400 italic">Nenhum contrato de prestação de serviços encontrado.</p>}
+                  )) : <p className="text-sm text-brand-taupe italic">Nenhum contrato de prestação de serviços encontrado.</p>}
                 </div>
               </section>
             </div>
@@ -749,30 +749,30 @@ export default function PatientDetailPage() {
 
           {/* ABA FINANCEIRO */}
           {activeTab === "FINANCEIRO" && currentUser.isAdmin && (
-            <div className="bg-white border border-[rgba(90,31,43,.10)] p-10 rounded-sm shadow-sm animate-in fade-in duration-500 font-sans">
+            <div className="bg-brand-surface border border-brand-champagne/70 p-10 rounded-sm shadow-sm animate-in fade-in duration-500 font-sans">
                <h3 className="font-serif text-xl uppercase tracking-widest mb-8">Fluxo Financeiro do Paciente</h3>
                <div className="space-y-4">
                  {sales.length > 0 ? sales.map(s => (
                    <div key={s.id} className="flex justify-between items-center border-b pb-4 group">
                      <div>
-                       <p className="text-[10px] font-bold text-gray-400 uppercase">{new Date(s.createdAt).toLocaleDateString()}</p>
-                       <p className="text-sm font-bold text-[#1E1A18]">{s.service?.name || "Venda Registrada"}</p>
+                       <p className="text-[10px] font-bold text-brand-taupe uppercase">{new Date(s.createdAt).toLocaleDateString()}</p>
+                       <p className="text-sm font-bold text-[#211C1A]">{s.service?.name || "Venda Registrada"}</p>
                      </div>
                      <div className="flex items-center gap-6 text-right">
                         <div>
-                          <p className="font-serif text-lg text-[#1E1A18]">R$ {s.finalPrice?.toLocaleString('pt-BR')}</p>
-                          <p className="text-[8px] font-bold text-[#5A1F2B] uppercase">Venda Concluída</p>
+                          <p className="font-serif text-lg text-[#211C1A]">R$ {s.finalPrice?.toLocaleString('pt-BR')}</p>
+                          <p className="text-[8px] font-bold text-[#641C2C] uppercase">Venda Concluída</p>
                         </div>
                         {currentUser.isAdmin && <button 
                           onClick={() => handleDeleteSale(s.id)}
-                          className="text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
+                          className="text-brand-taupe hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
                         >
                           <Trash2 size={16} />
                         </button>}
                      </div>
                    </div>
                  )) : (
-                   <p className="text-sm text-gray-400 italic">Nenhum registro de venda encontrado para este CPF.</p>
+                   <p className="text-sm text-brand-taupe italic">Nenhum registro de venda encontrado para este CPF.</p>
                  )}
                </div>
             </div>
@@ -781,18 +781,18 @@ export default function PatientDetailPage() {
 
         {/* SIDEBAR DE INSIGHTS */}
         <aside className="space-y-6">
-           <div className="bg-white border border-[rgba(90,31,43,.10)] p-8 shadow-lg rounded-sm sticky top-32 transition-all">
+           <div className="bg-brand-surface border border-brand-champagne/70 p-8 shadow-lg rounded-sm sticky top-32 transition-all">
               <h4 className="text-[12px] font-serif uppercase tracking-widest mb-8 border-b border-[#F0F0F0] pb-4 flex justify-between items-center">
                 Insight Clínico 
-                <div className={`w-2 h-2 rounded-full ${appointments.length > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-gray-300'}`} />
+                <div className={`w-2 h-2 rounded-full ${appointments.length > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-brand-champagne/50'}`} />
               </h4>
               
               <div className="space-y-8">
                  <SummaryBox label="Total de Visitas" value={appointments.length.toString()} />
                  <SummaryBox label="Score de Fidelidade" value={appointments.length > 2 ? "ALTO" : "BAIXO"} highlight={appointments.length > 2} />
                  
-                 <div className="mt-10 bg-[#F7F2EA] p-5 border border-[#E9DEC9] rounded-sm relative">
-                    <div className="absolute -top-3 left-4 bg-[#5A1F2B] text-white px-2 py-0.5 text-[7px] font-black uppercase tracking-widest">Atenção</div>
+                 <div className="mt-10 bg-[#F5EFE6] p-5 border border-[#E8DCCB] rounded-sm relative">
+                    <div className="absolute -top-3 left-4 bg-[#641C2C] text-white px-2 py-0.5 text-[7px] font-semibold uppercase tracking-widest">Atenção</div>
                     <p className="text-[11px] leading-relaxed italic text-[#60759B]">
                        “{patient?.notes || "Nenhuma observação crítica registrada no sistema."}”
                     </p>
@@ -811,7 +811,7 @@ function DataField({ label, value, highlight }: any) {
   return (
     <div>
       <p className="text-[8px] font-bold text-[#BBB] uppercase tracking-[0.2em] mb-1.5">{label}</p>
-      <p className={`text-[13px] ${highlight ? 'text-[#5A1F2B] font-bold' : 'text-[#1E1A18]'}`}>{value || "—"}</p>
+      <p className={`text-[13px] ${highlight ? 'text-[#641C2C] font-bold' : 'text-[#211C1A]'}`}>{value || "—"}</p>
     </div>
   );
 }
@@ -819,8 +819,8 @@ function DataField({ label, value, highlight }: any) {
 function SummaryBox({ label, value, highlight }: any) {
   return (
     <div className="flex justify-between items-end border-b border-[#F9F9F9] pb-4">
-       <span className="text-[9px] font-bold text-[#5B3A2E99] uppercase tracking-widest">{label}</span>
-       <span className={`text-[12px] font-bold ${highlight ? 'text-emerald-600' : 'text-[#1E1A18]'}`}>{value}</span>
+       <span className="text-[9px] font-bold text-[#59443899] uppercase tracking-widest">{label}</span>
+       <span className={`text-[12px] font-bold ${highlight ? 'text-emerald-600' : 'text-[#211C1A]'}`}>{value}</span>
     </div>
   );
 }

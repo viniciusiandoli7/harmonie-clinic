@@ -189,7 +189,7 @@ function entryBadgeClass(value?: string | null) {
   const type = normalizeEntryType(value);
   if (type === "FOLLOW_UP") return "bg-[#F1F5F9] text-[#52657F]";
   if (type === "RETURN") return "bg-[#F6F0E5] text-[#9B732E]";
-  return "bg-[#F7F2EA] text-[#5A1F2B]";
+  return "bg-[#F5EFE6] text-[#641C2C]";
 }
 
 function safeFilePart(value: string) {
@@ -203,7 +203,7 @@ function safeFilePart(value: string) {
 
 function FieldLabel({ children }: { children: ReactNode }) {
   return (
-    <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#5A1F2B]/65">
+    <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#641C2C]/65">
       {children}
     </label>
   );
@@ -537,24 +537,24 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
   return (
     <div className="space-y-6 font-sans">
       {/* 1. O QUE A PACIENTE TEM E O DIA QUE FECHOU */}
-      <section className="rounded-sm border border-[#ECE7DD] bg-white shadow-sm">
+      <section className="rounded-sm border border-[#ECE7DD] bg-brand-surface shadow-sm">
         <div className="flex items-start gap-4 border-b border-[#F2EEE7] p-6">
-          <div className="rounded-2xl bg-[#5A1F2B]/10 p-3 text-[#5A1F2B]">
+          <div className="rounded-md bg-[#641C2C]/10 p-3 text-[#641C2C]">
             <FileText size={20} />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#5A1F2B]/70">Prontuário clínico</p>
-            <h3 className="mt-1 font-serif text-2xl uppercase tracking-widest text-[#111]">Evolução</h3>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5B3A2E]/60">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#641C2C]/70">Prontuário clínico</p>
+            <h3 className="mt-1 font-serif text-2xl uppercase tracking-widest text-[#211C1A]">Evolução</h3>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#594438]/60">
               O que a paciente tem contratado e quanto já utilizou. Cada evolução nova entra no topo da linha do tempo.
             </p>
           </div>
         </div>
 
         {loading ? (
-          <p className="p-8 text-center text-sm text-gray-400">Carregando histórico clínico…</p>
+          <p className="p-8 text-center text-sm text-brand-taupe">Carregando histórico clínico…</p>
         ) : treatments.length === 0 ? (
-          <p className="p-8 text-center text-[11px] uppercase tracking-widest text-gray-400">
+          <p className="p-8 text-center text-[11px] uppercase tracking-widest text-brand-taupe">
             Nenhum tratamento fechado ainda. Você já pode registrar evoluções de acompanhamento abaixo.
           </p>
         ) : (
@@ -567,15 +567,15 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="font-serif text-lg uppercase text-[#111]">{plan.treatmentName}</h4>
+                        <h4 className="font-serif text-lg uppercase text-[#211C1A]">{plan.treatmentName}</h4>
                         {balance.finished && (
                           <span className="rounded bg-emerald-50 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-emerald-700">Concluído</span>
                         )}
                         {plan.status === "CANCELED" && (
-                          <span className="rounded bg-gray-100 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-gray-500">Cancelado</span>
+                          <span className="rounded bg-brand-surface-muted px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-brand-text">Cancelado</span>
                         )}
                       </div>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-brand-taupe">
                         Fechado em {formatDate(plan.createdAt)}
                         {plan.createdByName ? ` • por ${plan.createdByName}` : ""}
                         {plan.packageName && plan.packageName !== "Sessão avulsa" ? ` • ${plan.packageName}` : ""}
@@ -583,42 +583,42 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <p className="font-serif text-xl text-[#5A1F2B]">
+                        <p className="font-serif text-xl text-[#641C2C]">
                           {formatAmount(balance.used)}/{formatAmount(balance.total)} <span className="text-xs uppercase">{unitText}</span>
                         </p>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-brand-taupe">
                           {balance.remaining > 0 ? `Restam ${formatAmount(balance.remaining)} ${unitText}` : "Saldo utilizado"}
                         </p>
                       </div>
-                      <button type="button" onClick={() => startEditPlan(plan)} title="Ajustar saldo (ex.: 150 UI)" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECE7DD] text-[#5A1F2B] hover:bg-[#F7F2EA]">
+                      <button type="button" onClick={() => startEditPlan(plan)} title="Ajustar saldo (ex.: 150 UI)" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECE7DD] text-[#641C2C] hover:bg-[#F5EFE6]">
                         <Pencil size={13} />
                       </button>
-                      <button type="button" onClick={() => handleExportPDF(plan)} disabled={exportingPlanId === plan.id} title="Baixar PDF da evolução" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C8A35F]/50 text-[#C8A35F] hover:bg-[#FAF8F3] disabled:opacity-50">
+                      <button type="button" onClick={() => handleExportPDF(plan)} disabled={exportingPlanId === plan.id} title="Baixar PDF da evolução" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C8A35F]/50 text-[#C8A35F] hover:bg-[#F8F3EC] disabled:opacity-50">
                         {exportingPlanId === plan.id ? <Activity size={13} className="animate-spin" /> : <Download size={13} />}
                       </button>
                     </div>
                   </div>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#F2EEE7]">
-                    <div className="h-full rounded-full bg-[#5A1F2B] transition-all" style={{ width: `${pct}%` }} />
+                    <div className="h-full rounded-full bg-[#641C2C] transition-all" style={{ width: `${pct}%` }} />
                   </div>
 
                   {editingPlanId === plan.id && (
-                    <div className="mt-4 flex flex-col gap-3 rounded-sm border border-[#ECE7DD] bg-[#FCFAF6] p-4 sm:flex-row sm:items-end">
+                    <div className="mt-4 flex flex-col gap-3 rounded-sm border border-[#ECE7DD] bg-[#F8F3EC] p-4 sm:flex-row sm:items-end">
                       <div>
                         <FieldLabel>Unidade</FieldLabel>
-                        <select value={editUnit} onChange={(e) => setEditUnit(e.target.value)} className="h-10 border border-[#ECE7DD] bg-white px-3 text-sm">
+                        <select value={editUnit} onChange={(e) => setEditUnit(e.target.value)} className="h-10 border border-[#ECE7DD] bg-brand-surface px-3 text-sm">
                           {TREATMENT_UNITS.map((unit) => <option key={unit.value} value={unit.value}>{unit.label}</option>)}
                         </select>
                       </div>
                       <div>
                         <FieldLabel>Total contratado</FieldLabel>
-                        <input value={editTotal} onChange={(e) => setEditTotal(e.target.value)} inputMode="decimal" className="h-10 w-32 border border-[#ECE7DD] bg-white px-3 text-sm" />
+                        <input value={editTotal} onChange={(e) => setEditTotal(e.target.value)} inputMode="decimal" className="h-10 w-32 border border-[#ECE7DD] bg-brand-surface px-3 text-sm" />
                       </div>
                       <div className="flex gap-2">
-                        <button type="button" onClick={() => savePlanBalance(plan)} className="h-10 bg-[#111] px-5 text-[10px] font-bold uppercase tracking-wider text-white">Salvar</button>
-                        <button type="button" onClick={() => setEditingPlanId(null)} className="h-10 border border-[#D8D0C5] px-4 text-[10px] font-bold uppercase tracking-wider text-gray-500">Cancelar</button>
+                        <button type="button" onClick={() => savePlanBalance(plan)} className="h-10 bg-[#211C1A] px-5 text-[10px] font-bold uppercase tracking-wider text-white">Salvar</button>
+                        <button type="button" onClick={() => setEditingPlanId(null)} className="h-10 border border-[#D8D0C5] px-4 text-[10px] font-bold uppercase tracking-wider text-brand-text">Cancelar</button>
                       </div>
-                      <p className="text-[11px] text-gray-400 sm:ml-auto sm:max-w-56">Já utilizado: {formatAmount(balance.used)}. Evoluções registradas não são alteradas.</p>
+                      <p className="text-[11px] text-brand-taupe sm:ml-auto sm:max-w-56">Já utilizado: {formatAmount(balance.used)}. Evoluções registradas não são alteradas.</p>
                     </div>
                   )}
                 </li>
@@ -629,10 +629,10 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       </section>
 
       {/* 2. ADICIONAR EVOLUÇÃO — Foto • Dia • Descrição */}
-      <section className="rounded-sm border border-[#ECE7DD] bg-[#FAF8F3] p-6 shadow-sm">
+      <section className="rounded-sm border border-[#ECE7DD] bg-[#F8F3EC] p-6 shadow-sm">
         <div className="mb-5 flex items-center gap-2">
           <Sparkles size={16} className="text-[#C8A35F]" />
-          <h4 className="font-serif text-lg uppercase tracking-wider text-[#111]">Adicionar evolução</h4>
+          <h4 className="font-serif text-lg uppercase tracking-wider text-[#211C1A]">Adicionar evolução</h4>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[200px_minmax(0,1fr)]">
@@ -640,12 +640,12 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
             <div>
               <FieldLabel>Dia</FieldLabel>
               <div className="relative">
-                <CalendarDays size={16} className="pointer-events-none absolute left-3 top-3.5 text-[#5A1F2B]/50" />
+                <CalendarDays size={16} className="pointer-events-none absolute left-3 top-3.5 text-[#641C2C]/50" />
                 <input
                   type="date"
                   value={sessionDate}
                   onChange={(event) => setSessionDate(event.target.value)}
-                  className="h-11 w-full border border-[#ECE7DD] bg-white pl-10 pr-3 text-sm outline-none focus:border-[#C8A35F]"
+                  className="h-11 w-full border border-[#ECE7DD] bg-brand-surface pl-10 pr-3 text-sm outline-none focus:border-[#C8A35F]"
                 />
               </div>
             </div>
@@ -653,10 +653,10 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
             <div>
               <FieldLabel>Foto</FieldLabel>
               <label style={{ display: "flex", marginBottom: 0 }} className={`flex h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border-2 border-dashed text-center transition-all ${
-                uploadingImages ? "cursor-wait border-gray-200 bg-gray-50" : "border-[#C8A35F]/35 bg-white hover:border-[#C8A35F]"
+                uploadingImages ? "cursor-wait border-brand-champagne/60 bg-brand-surface-muted" : "border-[#C8A35F]/35 bg-brand-surface hover:border-[#C8A35F]"
               }`}>
-                {uploadingImages ? <Activity size={20} className="animate-spin text-gray-400" /> : <Camera size={20} className="text-[#C8A35F]" />}
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A1F2B]">
+                {uploadingImages ? <Activity size={20} className="animate-spin text-brand-taupe" /> : <Camera size={20} className="text-[#C8A35F]" />}
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#641C2C]">
                   {uploadingImages ? "Enviando…" : "Adicionar fotos"}
                 </span>
                 <input
@@ -681,7 +681,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Ex.: aplicados 15 UI de toxina em glabela; pele íntegra, sem intercorrências…"
-                className="min-h-28 w-full resize-y border border-[#ECE7DD] bg-white p-3 text-sm leading-6 outline-none focus:border-[#C8A35F]"
+                className="min-h-28 w-full resize-y border border-[#ECE7DD] bg-brand-surface p-3 text-sm leading-6 outline-none focus:border-[#C8A35F]"
               />
             </div>
 
@@ -691,7 +691,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                 <select
                   value={selectedPlanId}
                   onChange={(e) => choosePlan(e.target.value)}
-                  className="h-11 w-full border border-[#ECE7DD] bg-white px-3 text-sm outline-none focus:border-[#C8A35F]"
+                  className="h-11 w-full border border-[#ECE7DD] bg-brand-surface px-3 text-sm outline-none focus:border-[#C8A35F]"
                 >
                   <option value={NO_PLAN}>Não — só acompanhamento / fotos</option>
                   {availableTreatments.map(({ plan, balance }) => (
@@ -709,11 +709,11 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                     onChange={(e) => setAmountUsed(e.target.value)}
                     inputMode="decimal"
                     placeholder={selected.balance.unit === "UI" ? "Ex.: 15" : "Ex.: 1"}
-                    className="h-11 w-full border border-[#ECE7DD] bg-white px-3 text-sm outline-none focus:border-[#C8A35F]"
+                    className="h-11 w-full border border-[#ECE7DD] bg-brand-surface px-3 text-sm outline-none focus:border-[#C8A35F]"
                   />
                 </div>
               ) : (
-                <label style={{ display: "flex", letterSpacing: "0.08em" }} className="items-end gap-2 pb-3 text-[11px] font-semibold text-[#5B3A2E]/70">
+                <label style={{ display: "flex", letterSpacing: "0.08em" }} className="items-end gap-2 pb-3 text-[11px] font-semibold text-[#594438]/70">
                   <input type="checkbox" checked={isReturn} onChange={(e) => setIsReturn(e.target.checked)} />
                   Retorno presencial
                 </label>
@@ -725,7 +725,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
         {uploadedImages.length > 0 && (
           <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-8">
             {uploadedImages.map((imageUrl, index) => (
-              <div key={`${imageUrl}-${index}`} className="relative aspect-square overflow-hidden rounded-sm border border-[#ECE7DD] bg-white shadow-sm">
+              <div key={`${imageUrl}-${index}`} className="relative aspect-square overflow-hidden rounded-sm border border-[#ECE7DD] bg-brand-surface shadow-sm">
                 <img src={imageUrl} alt={`Foto ${index + 1}`} className="h-full w-full object-cover" />
                 <button
                   type="button"
@@ -741,7 +741,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
         )}
 
         <div className="mt-6 flex flex-col gap-3 border-t border-[#ECE7DD] pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] leading-5 text-gray-400">
+          <p className="text-[11px] leading-5 text-brand-taupe">
             {selected
               ? `Vai descontar ${amountUsed || "?"} ${unitShort(selected.balance.unit)} de ${selected.plan.treatmentName} (restam ${formatAmount(selected.balance.remaining)}).`
               : "Registro de acompanhamento: não desconta nenhum tratamento."}
@@ -750,7 +750,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
             type="button"
             onClick={saveEvolution}
             disabled={saving || uploadingImages}
-            className="flex h-12 items-center justify-center gap-3 bg-[#111] px-8 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-lg transition-all hover:bg-[#5A1F2B] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-12 items-center justify-center gap-3 bg-[#211C1A] px-8 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-lg transition-all hover:bg-[#641C2C] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? <Activity size={17} className="animate-spin" /> : <Plus size={17} />}
             {saving ? "Salvando…" : "Salvar evolução"}
@@ -759,13 +759,13 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       </section>
 
       {/* 3. LINHA DO TEMPO — a mais nova em cima */}
-      <section className="rounded-sm border border-[#ECE7DD] bg-white p-6 shadow-sm">
+      <section className="rounded-sm border border-[#ECE7DD] bg-brand-surface p-6 shadow-sm">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h4 className="font-serif text-lg uppercase tracking-wider text-[#111]">
-            Histórico de evoluções <span className="text-sm text-gray-400">({timeline.length})</span>
+          <h4 className="font-serif text-lg uppercase tracking-wider text-[#211C1A]">
+            Histórico de evoluções <span className="text-sm text-brand-taupe">({timeline.length})</span>
           </h4>
           {plans.length > 1 && (
-            <select value={filterPlanId} onChange={(e) => setFilterPlanId(e.target.value)} className="h-9 border border-[#ECE7DD] bg-white px-3 text-[12px]">
+            <select value={filterPlanId} onChange={(e) => setFilterPlanId(e.target.value)} className="h-9 border border-[#ECE7DD] bg-brand-surface px-3 text-[12px]">
               <option value="ALL">Todos os tratamentos</option>
               {plans.map((plan) => <option key={plan.id} value={plan.id}>{plan.treatmentName}</option>)}
             </select>
@@ -773,7 +773,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
         </div>
 
         {!loading && timeline.length === 0 ? (
-          <div className="rounded-sm border border-dashed border-[#5A1F2B]/15 bg-[#FCFAF6] p-8 text-center text-sm text-gray-400">
+          <div className="rounded-sm border border-dashed border-[#641C2C]/15 bg-[#F8F3EC] p-8 text-center text-sm text-brand-taupe">
             Nenhuma evolução registrada ainda.
           </div>
         ) : (
@@ -792,17 +792,17 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
 
               return (
                 <li key={session.id} className="relative">
-                  <span className="absolute -left-[31px] top-5 h-3 w-3 rounded-full border-2 border-white bg-[#5A1F2B] shadow" />
-                  <article className="rounded-sm border border-[#ECE7DD] bg-white p-5">
+                  <span className="absolute -left-[31px] top-5 h-3 w-3 rounded-full border-2 border-white bg-[#641C2C] shadow" />
+                  <article className="rounded-sm border border-[#ECE7DD] bg-brand-surface p-5">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span className="text-[12px] font-bold text-[#2C2724]">{formatDate(session.sessionDate)}</span>
                       {!balance.isGeneral && (
-                        <span className="rounded bg-[#F7F2EA] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-[#5A1F2B]">
+                        <span className="rounded bg-[#F5EFE6] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#641C2C]">
                           {plan.treatmentName}
                         </span>
                       )}
                       {consumed > 0 ? (
-                        <span className="rounded bg-[#5A1F2B] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-white">
+                        <span className="rounded bg-[#641C2C] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-white">
                           Utilizou {formatAmount(consumed)} {consumed === 1 && balance.unit === "SESSAO" ? "sessão" : unitShort(balance.unit)}
                         </span>
                       ) : (
@@ -811,19 +811,19 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                         </span>
                       )}
                       {session.createdByName && (
-                        <span className="text-[10px] text-gray-400">• registrado por {session.createdByName}</span>
+                        <span className="text-[10px] text-brand-taupe">• registrado por {session.createdByName}</span>
                       )}
                     </div>
 
                     <p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#2C2724]">{mainDescription}</p>
                     {hasLegacyExtra && (
-                      <p className="mt-3 whitespace-pre-line rounded-sm bg-[#FCFAF6] p-3 text-[12px] leading-6 text-gray-500">{cleanBodyMeasurements}</p>
+                      <p className="mt-3 whitespace-pre-line rounded-sm bg-[#F8F3EC] p-3 text-[12px] leading-6 text-brand-text">{cleanBodyMeasurements}</p>
                     )}
 
                     {sessionImages.length > 0 && (
                       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                         {sessionImages.map((imageUrl, index) => (
-                          <div key={`${session.id}-${index}`} className="group/image relative aspect-[4/3] overflow-hidden rounded-sm border border-[#ECE7DD] bg-[#F7F2EA]">
+                          <div key={`${session.id}-${index}`} className="group/image relative aspect-[4/3] overflow-hidden rounded-sm border border-[#ECE7DD] bg-[#F5EFE6]">
                             <img src={imageUrl} alt={`Foto da evolução de ${formatDate(session.sessionDate)}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover/image:scale-[1.03]" />
                             <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-gradient-to-t from-black/65 to-transparent p-2 pt-8">
                               <a href={imageUrl} target="_blank" rel="noreferrer" aria-label="Abrir foto em tamanho original" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#2C2724] shadow-sm">
@@ -833,7 +833,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                                 href={downloadImageHref(imageUrl, plan, session, index)}
                                 download={isLegacyDataImage(imageUrl) ? `${safeFilePart(patient.name)}-${safeFilePart(plan.treatmentName)}-${index + 1}.jpg` : undefined}
                                 aria-label="Baixar foto"
-                                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#5A1F2B] shadow-sm"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#641C2C] shadow-sm"
                               >
                                 <Download size={14} />
                               </a>
@@ -850,7 +850,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                             <CheckCircle2 size={13} /> Paciente ciente • {formatDateTime(session.signedAt)}
                           </span>
                         ) : (
-                          <button type="button" onClick={() => openAcknowledgement(session)} className="flex items-center gap-1.5 rounded-sm border border-[#5A1F2B]/20 px-3 py-2 text-[#5A1F2B] transition-colors hover:bg-[#F7F2EA]">
+                          <button type="button" onClick={() => openAcknowledgement(session)} className="flex items-center gap-1.5 rounded-sm border border-[#641C2C]/20 px-3 py-2 text-[#641C2C] transition-colors hover:bg-[#F5EFE6]">
                             <PenLine size={13} /> Paciente dar ciência / visto
                           </button>
                         )}
@@ -881,10 +881,10 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       </section>
 
       {legacyStructuredEvolutions.length > 0 && (
-        <section className="rounded-sm border border-[#ECE7DD] bg-white p-6 shadow-sm">
+        <section className="rounded-sm border border-[#ECE7DD] bg-brand-surface p-6 shadow-sm">
           <div>
-            <h4 className="font-serif text-lg uppercase tracking-wider text-[#111]">Evoluções anteriores</h4>
-            <p className="mt-1 text-[11px] leading-5 text-gray-400">
+            <h4 className="font-serif text-lg uppercase tracking-wider text-[#211C1A]">Evoluções anteriores</h4>
+            <p className="mt-1 text-[11px] leading-5 text-brand-taupe">
               Registros criados no modelo antigo foram mantidos somente para consulta; nada foi apagado.
             </p>
           </div>
@@ -902,13 +902,13 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
               ].filter(Boolean);
 
               return (
-                <article key={item.id} className="rounded-sm border border-[#ECE7DD] bg-[#FCFAF6] p-4">
+                <article key={item.id} className="rounded-sm border border-[#ECE7DD] bg-[#F8F3EC] p-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#5A1F2B]">{formatDate(item.createdAt)}</span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#641C2C]">{formatDate(item.createdAt)}</span>
                     <span className="text-sm font-semibold text-[#2C2724]">{item.procedurePerformed}</span>
                   </div>
                   {details.length > 0 && (
-                    <p className="mt-3 whitespace-pre-line text-[12px] leading-6 text-gray-500">{details.join("\n")}</p>
+                    <p className="mt-3 whitespace-pre-line text-[12px] leading-6 text-brand-text">{details.join("\n")}</p>
                   )}
                 </article>
               );
@@ -918,14 +918,14 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
       )}
 
       {legacyPhotos.length > 0 && (
-        <section className="rounded-sm border border-[#ECE7DD] bg-white p-6 shadow-sm">
+        <section className="rounded-sm border border-[#ECE7DD] bg-brand-surface p-6 shadow-sm">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-[#F7F2EA] p-2.5 text-[#5A1F2B]">
+            <div className="rounded-xl bg-[#F5EFE6] p-2.5 text-[#641C2C]">
               <ImageIcon size={18} />
             </div>
             <div>
-              <h4 className="font-serif text-lg uppercase tracking-wider text-[#111]">Fotos anteriores</h4>
-              <p className="mt-1 text-[11px] leading-5 text-gray-400">
+              <h4 className="font-serif text-lg uppercase tracking-wider text-[#211C1A]">Fotos anteriores</h4>
+              <p className="mt-1 text-[11px] leading-5 text-brand-taupe">
                 Imagens que já estavam cadastradas na antiga aba “Antes e Depois” foram preservadas aqui.
               </p>
             </div>
@@ -935,9 +935,9 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
             {legacyPhotos.filter((photo) => isReadableImageSource(photo.imageUrl)).map((photo, index) => (
               <article
                 key={photo.id}
-                className="overflow-hidden rounded-sm border border-[#ECE7DD] bg-[#FCFAF6]"
+                className="overflow-hidden rounded-sm border border-[#ECE7DD] bg-[#F8F3EC]"
               >
-                <div className="group/image relative aspect-[4/3] overflow-hidden bg-[#F7F2EA]">
+                <div className="group/image relative aspect-[4/3] overflow-hidden bg-[#F5EFE6]">
                   <img
                     src={photo.imageUrl}
                     alt={photo.title || photo.procedureName || "Foto clínica"}
@@ -959,14 +959,14 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                       href={legacyPhotoDownloadHref(photo, index)}
                       download={isLegacyDataImage(photo.imageUrl) ? `${safeFilePart(patient.name)}-foto-antiga-${index + 1}.jpg` : undefined}
                       aria-label="Baixar foto"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#5A1F2B] shadow-sm"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#641C2C] shadow-sm"
                     >
                       <Download size={14} />
                     </a>
                   </div>
                 </div>
                 <div className="p-3">
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-[#5A1F2B]">{formatDate(photo.takenAt)}</p>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-[#641C2C]">{formatDate(photo.takenAt)}</p>
                   <p className="mt-1 truncate text-[11px] text-[#2C2724]">{photo.title || photo.procedureName || "Registro clínico"}</p>
                 </div>
               </article>
@@ -977,16 +977,16 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
 
       {signingSession && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-[#F7F2EA] shadow-2xl">
-            <div className="flex items-start justify-between border-b border-[#E7DED0] bg-white px-5 py-4">
+          <div className="w-full max-w-xl overflow-hidden rounded-md bg-[#F5EFE6] shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[#E7DED0] bg-brand-surface px-5 py-4">
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#5A1F2B]/60">Ciência da evolução</p>
-                <h3 className="mt-1 font-serif text-xl text-[#1E1A18]">Visto da paciente</h3>
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#641C2C]/60">Ciência da evolução</p>
+                <h3 className="mt-1 font-serif text-xl text-[#211C1A]">Visto da paciente</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSigningSession(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECE7DD] bg-white text-gray-500"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECE7DD] bg-brand-surface text-brand-text"
                 aria-label="Fechar"
               >
                 <X size={16} />
@@ -994,25 +994,25 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
             </div>
 
             <div className="p-5 sm:p-6">
-              <div className="rounded-xl border border-[#E7DED0] bg-white p-4 text-sm leading-6 text-[#4A433F]">
+              <div className="rounded-xl border border-[#E7DED0] bg-brand-surface p-4 text-sm leading-6 text-[#4A433F]">
                 Eu, <strong>{patient.name}</strong>, declaro que visualizei este registro de evolução, incluindo a data, a descrição e as imagens clínicas vinculadas, e confirmo minha ciência sobre o acompanhamento registrado.
               </div>
 
               <div className="mt-5 flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5A1F2B]/60">Assine ou dê seu visto abaixo</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#641C2C]/60">Assine ou dê seu visto abaixo</span>
                 <button
                   type="button"
                   onClick={() => signatureRef.current?.clear()}
-                  className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-gray-500"
+                  className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-brand-text"
                 >
                   <RotateCcw size={12} /> Limpar
                 </button>
               </div>
 
-              <div className="mt-2 h-56 overflow-hidden rounded-xl border-2 border-dashed border-[#5A1F2B]/30 bg-white touch-none">
+              <div className="mt-2 h-56 overflow-hidden rounded-xl border-2 border-dashed border-[#641C2C]/30 bg-brand-surface touch-none">
                 <SignatureCanvas
                   ref={signatureRef}
-                  penColor="#1E1A18"
+                  penColor="#211C1A"
                   canvasProps={{
                     className: "h-full w-full",
                     width: 900,
@@ -1021,7 +1021,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                 />
               </div>
 
-              <p className="mt-3 text-[10px] leading-5 text-gray-500">
+              <p className="mt-3 text-[10px] leading-5 text-brand-text">
                 Este visto registra ciência deste lançamento específico do prontuário. Ele não substitui o contrato ou os termos de consentimento do procedimento.
               </p>
 
@@ -1029,7 +1029,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                 <button
                   type="button"
                   onClick={() => setSigningSession(null)}
-                  className="h-11 border border-[#D8D0C5] bg-white px-5 text-[10px] font-bold uppercase tracking-wider text-gray-600"
+                  className="h-11 border border-[#D8D0C5] bg-brand-surface px-5 text-[10px] font-bold uppercase tracking-wider text-brand-text"
                 >
                   Cancelar
                 </button>
@@ -1037,7 +1037,7 @@ export default function ClinicalEvolutionSection({ patient, contractSignature }:
                   type="button"
                   onClick={saveAcknowledgement}
                   disabled={signatureSaving}
-                  className="flex h-11 items-center justify-center gap-2 bg-[#111] px-6 text-[10px] font-bold uppercase tracking-wider text-white disabled:opacity-50"
+                  className="flex h-11 items-center justify-center gap-2 bg-[#211C1A] px-6 text-[10px] font-bold uppercase tracking-wider text-white disabled:opacity-50"
                 >
                   {signatureSaving ? <Activity size={15} className="animate-spin" /> : <CheckCircle2 size={15} />}
                   {signatureSaving ? "Registrando…" : "Confirmar ciência"}

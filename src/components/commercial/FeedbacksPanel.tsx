@@ -105,7 +105,7 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
         ) : rows.length === 0 ? (
           <Empty>Nenhum feedback neste mês.</Empty>
         ) : (
-          <ul className="divide-y divide-[rgba(90,31,43,.08)]">
+          <ul className="divide-y divide-brand-champagne/60">
             {rows.map((row) => (
               <li key={row.id} className="flex flex-col gap-3 py-3 lg:flex-row lg:items-start lg:justify-between">
                 <div className="min-w-0">
@@ -117,7 +117,7 @@ export default function FeedbacksPanel({ month, isAdmin }: { month: string; isAd
                     </span>
                   </p>
                   <p className="mt-1 whitespace-pre-line text-[12px] text-brand-text/75">{row.content}</p>
-                  <p className="mt-1 text-[10px] text-brand-text/50">{fmtDate(row.createdAt)} • {row.sellerName}</p>
+                  <p className="mt-1 text-[10px] text-brand-taupe">{fmtDate(row.createdAt)} • {row.sellerName}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {isAdmin && (

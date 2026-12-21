@@ -40,7 +40,7 @@ export default function DashboardFinancialCards() {
 
   return (
     <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-4">
-      <div className="border border-[#ECE7DD] bg-white p-8 shadow-sm">
+      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
         <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
           Receitas do mês
         </p>
@@ -49,7 +49,7 @@ export default function DashboardFinancialCards() {
         </h2>
       </div>
 
-      <div className="border border-[#ECE7DD] bg-white p-8 shadow-sm">
+      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
         <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
           Despesas do mês
         </p>
@@ -58,7 +58,7 @@ export default function DashboardFinancialCards() {
         </h2>
       </div>
 
-      <div className="border border-[#ECE7DD] bg-white p-8 shadow-sm">
+      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
         <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
           Saldo do mês
         </p>
@@ -67,7 +67,7 @@ export default function DashboardFinancialCards() {
         </h2>
       </div>
 
-      <div className="border border-[#ECE7DD] bg-white p-8 shadow-sm">
+      <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
         <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#8E9AAF]">
           Total de pacientes
         </p>

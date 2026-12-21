@@ -69,60 +69,60 @@ export default function EvolutionAcknowledgementPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F2EA] px-4 py-10 text-[#1E1A18]">
+    <main className="min-h-screen bg-[#F5EFE6] px-4 py-10 text-[#211C1A]">
       <div className="mx-auto max-w-lg">
-        <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#5A1F2B]">Mariana Thomaz Carmona</p>
+        <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#641C2C]">Mariana Thomaz Carmona</p>
         <h1 className="mt-2 text-center font-serif text-3xl">Visto da evolução</h1>
 
-        <div className="mt-8 rounded-md border border-[#E8DFD2] bg-white p-6 shadow-sm">
+        <div className="mt-8 rounded-md border border-[#E8DFD2] bg-brand-surface p-6 shadow-sm">
           {loading ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[#5B3A2E]/70">
+            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[#594438]/70">
               <Loader2 className="animate-spin" size={16} /> Carregando...
             </div>
           ) : error ? (
-            <p className="py-8 text-center text-sm text-[#5A1F2B]">{error}</p>
+            <p className="py-8 text-center text-sm text-[#641C2C]">{error}</p>
           ) : done || info?.signedAt ? (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <CheckCircle2 className="text-emerald-600" size={40} />
               <p className="font-semibold">Visto registrado. Obrigada{info?.patientFirstName ? `, ${info.patientFirstName}` : ""}!</p>
-              <p className="text-xs text-[#5B3A2E]/70">Você já pode fechar esta página.</p>
+              <p className="text-xs text-[#594438]/70">Você já pode fechar esta página.</p>
             </div>
           ) : info ? (
             <>
               <p className="text-sm">
                 Olá{info.patientFirstName ? `, ${info.patientFirstName}` : ""}! Confira o registro do seu atendimento e dê o seu visto abaixo.
               </p>
-              <dl className="mt-5 space-y-3 rounded-sm bg-[#FAF8F3] p-4 text-sm">
+              <dl className="mt-5 space-y-3 rounded-sm bg-[#F8F3EC] p-4 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-[#5B3A2E]/70">Tratamento</dt>
+                  <dt className="text-[#594438]/70">Tratamento</dt>
                   <dd className="text-right font-semibold">{info.treatmentName}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-[#5B3A2E]/70">Data</dt>
+                  <dt className="text-[#594438]/70">Data</dt>
                   <dd className="font-semibold">{formatDate(info.sessionDate)}</dd>
                 </div>
                 {info.used && (
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#5B3A2E]/70">Utilizado</dt>
+                    <dt className="text-[#594438]/70">Utilizado</dt>
                     <dd className="font-semibold">{info.used}</dd>
                   </div>
                 )}
                 {info.description && <p className="whitespace-pre-line border-t border-[#E8DFD2] pt-3 text-[13px] leading-relaxed">{info.description}</p>}
               </dl>
 
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-widest text-[#5B3A2E]/70">Seu visto</p>
-              <div className="mt-2 overflow-hidden rounded-sm border-2 border-dashed border-[#D9CBB8] bg-white">
-                <SignatureCanvas ref={sigRef} penColor="#1E1A18" canvasProps={{ className: "h-48 w-full touch-none" }} />
+              <p className="mt-6 text-[11px] font-bold uppercase tracking-widest text-[#594438]/70">Seu visto</p>
+              <div className="mt-2 overflow-hidden rounded-sm border-2 border-dashed border-[#D9CBB8] bg-brand-surface">
+                <SignatureCanvas ref={sigRef} penColor="#211C1A" canvasProps={{ className: "h-48 w-full touch-none" }} />
               </div>
               <div className="mt-4 flex gap-3">
-                <button type="button" onClick={() => sigRef.current?.clear()} className="flex items-center gap-2 rounded-sm border border-[#D9CBB8] px-4 py-3 text-xs font-bold uppercase tracking-widest text-[#5B3A2E]">
+                <button type="button" onClick={() => sigRef.current?.clear()} className="flex items-center gap-2 rounded-sm border border-[#D9CBB8] px-4 py-3 text-xs font-bold uppercase tracking-widest text-[#594438]">
                   <Eraser size={14} /> Limpar
                 </button>
-                <button type="button" disabled={saving} onClick={confirm} className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#5A1F2B] px-4 py-3 text-xs font-bold uppercase tracking-widest text-white disabled:opacity-60">
+                <button type="button" disabled={saving} onClick={confirm} className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#641C2C] px-4 py-3 text-xs font-bold uppercase tracking-widest text-white disabled:opacity-60">
                   {saving ? <Loader2 className="animate-spin" size={14} /> : <CheckCircle2 size={14} />} Confirmar visto
                 </button>
               </div>
-              <p className="mt-4 flex items-center gap-1.5 text-[10px] text-[#5B3A2E]/60">
+              <p className="mt-4 flex items-center gap-1.5 text-[10px] text-[#594438]/60">
                 <ShieldCheck size={12} /> Seu visto fica registrado com data e hora no prontuário.
               </p>
             </>

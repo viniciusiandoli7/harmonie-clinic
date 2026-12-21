@@ -3,8 +3,18 @@
 import { signIn } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, LockKeyhole, Sparkles, UserRound } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { brand } from "@/lib/brand";
+
+function todayLabel() {
+  const label = new Date().toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "America/Sao_Paulo",
+  });
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
 
 export default function LoginPage() {
   const [user, setUser] = useState("");
@@ -13,11 +23,13 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [today, setToday] = useState("");
   const router = useRouter();
 
   useEffect(() => {
     const savedUser = window.localStorage.getItem("mariana-login-user");
     if (savedUser) setUser(savedUser);
+    setToday(todayLabel());
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -29,7 +41,7 @@ export default function LoginPage() {
     else window.localStorage.removeItem("mariana-login-user");
 
     const res = await signIn("credentials", {
-      username: user,
+      username: user.trim(),
       password: pass,
       redirect: false,
     });
@@ -43,130 +55,142 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-brand-background px-6 py-10 font-sans text-brand-text">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -left-48 -top-48 h-130 w-130 rounded-full bg-brand-primary/10 blur-[110px]" />
-        <div className="absolute -bottom-56 -right-30 h-155 w-155 rounded-full bg-brand-background-secondary/40 blur-[120px]" />
-        <div className="absolute inset-0 opacity-[0.22] bg-[radial-gradient(rgba(90,31,43,.16)_1px,transparent_1px)] bg-size-[28px_28px]" />
-      </div>
+    <div className="grid min-h-screen w-full bg-brand-background text-brand-text lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* Painel da marca: vinho escuro, arco fino da capa do manual e a frase da Dra. */}
+      <aside className="relative hidden overflow-hidden bg-brand-primary-dark px-14 py-14 text-brand-background lg:flex lg:flex-col lg:justify-between">
+        <svg
+          aria-hidden
+          className="login-arc pointer-events-none absolute -right-40 top-24 h-[620px] w-[620px]"
+          viewBox="0 0 620 620"
+          fill="none"
+        >
+          <circle cx="310" cy="310" r="300" stroke="#D8C4AD" strokeOpacity="0.55" strokeWidth="1" />
+        </svg>
 
-      <section className="relative z-10 grid w-full max-w-6xl overflow-hidden rounded-[36px] border border-[rgba(90,31,43,.12)] bg-[rgba(251,248,242,.76)] shadow-[0_28px_90px_rgba(63,22,32,.13)] backdrop-blur-2xl lg:grid-cols-[1.05fr_.95fr]">
-        <div className="hidden min-h-172.5 flex-col justify-between bg-[linear-gradient(135deg,rgba(90,31,43,.95),rgba(63,22,32,.94))] p-12 text-[#F7F2EA] lg:flex">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F2EA]/18 bg-[#F7F2EA]/8 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.22em]">
-              <Sparkles size={13} /> Clínica estética premium
-            </div>
-            <h1 className="mt-14 max-w-135 font-serif text-[72px] leading-[0.9] text-[#F7F2EA]">
-              Cuidar da beleza é construir confiança, naturalidade e presença.
-            </h1>
-            <p className="mt-8 max-w-112.5 text-[14px] leading-7 text-[#F7F2EA]/72">
-              Um sistema pensado para organizar a experiência da paciente com acolhimento, precisão clínica e gestão elegante.
-            </p>
-          </div>
+        <img src={brand.logoOffWhite} alt="Mariana Carmona" className="relative h-14 w-auto self-start object-contain opacity-90" />
 
-          <div className="grid grid-cols-3 gap-3 text-[#F7F2EA]/78">
-            {["Pacientes", "Financeiro", "Agenda"].map((item) => (
-              <div key={item} className="rounded-3xl border border-[#F7F2EA]/12 bg-[#F7F2EA]/7 p-4">
-                <p className="text-[9px] font-bold uppercase tracking-[0.24em]">{item}</p>
-                <div className="mt-5 h-1.5 rounded-full bg-[#F7F2EA]/14">
-                  <div className="h-full w-2/3 rounded-full bg-[#F7F2EA]/58" />
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="relative max-w-md">
+          <p className="text-[11px] font-light uppercase tracking-[0.3em] text-brand-champagne">Por que eu escolhi</p>
+          <p className="login-quote mt-4 font-serif text-[76px] italic leading-[0.95] text-brand-background">a naturalidade</p>
+          <span className="mt-8 block h-px w-20 bg-brand-champagne/70" />
+          <p className="mt-8 max-w-sm text-[14px] font-light leading-7 text-brand-background/75">
+            Estética autoral, acolhedora e sofisticada. Um cuidado que valoriza a individualidade, com leveza e atenção a cada detalhe.
+          </p>
         </div>
 
-        <div className="flex min-h-172.5 items-center justify-center p-7 sm:p-12">
-          <div className="w-full max-w-107.5 animate-soft-in">
-            <div className="mb-10 text-center">
-              <div className="mx-auto mb-7 flex min-h-55 w-full max-w-77.5 items-center justify-center rounded-[42px] border border-[rgba(90,31,43,.12)] bg-brand-surface px-7 py-6 shadow-card">
-                <img
-                  src={brand.logo}
-                  alt="Logo Mariana Thomaz Carmona"
-                  className="h-full max-h-49 w-full object-contain"
-                />
-              </div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.36em] text-brand-primary/70">Bem-vinda</p>
-              <h2 className="mt-3 font-serif text-[40px] leading-none text-brand-strong">Painel da clínica</h2>
-              <p className="mt-4 text-[13px] leading-6 text-brand-text/62">Acesse sua rotina com segurança, clareza e sofisticação.</p>
+        <p className="relative text-[11px] font-light uppercase tracking-[0.3em] text-brand-champagne/80">
+          Rejuvenescimento · Harmonização · Pele
+        </p>
+      </aside>
+
+      <main className="flex items-center justify-center px-6 py-12 sm:px-12">
+        <div className="w-full max-w-[400px]">
+          <img src={brand.logo} alt="Mariana Carmona" className="mx-auto h-28 w-auto object-contain lg:mx-0" />
+
+          <h1 className="mt-10 font-serif text-[44px] leading-none text-brand-strong">Entrar no sistema</h1>
+          <p className="mt-3 text-[13px] text-brand-text/80">{today || "\u00a0"}</p>
+
+          <form onSubmit={handleSubmit} className="mt-10 space-y-6" noValidate>
+            <div>
+              <label htmlFor="login-user">Usuário</label>
+              <input
+                id="login-user"
+                type="text"
+                required
+                value={user}
+                placeholder="ex.: vanessa"
+                className="h-12 w-full border px-4 text-[14px]"
+                onChange={(e) => {
+                  setUser(e.target.value);
+                  setError(false);
+                }}
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
+              />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <label className="block">
-                <span className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-brand-text/58">
-                  <UserRound size={13} /> Usuário
-                </span>
+            <div>
+              <label htmlFor="login-pass">Senha</label>
+              <div className="relative">
                 <input
-                  type="text"
+                  id="login-pass"
+                  type={showPassword ? "text" : "password"}
                   required
-                  value={user}
-                  placeholder="Digite seu usuário"
-                  className="h-13 w-full border px-4 text-[14px] outline-none"
+                  value={pass}
+                  className="h-12 w-full border px-4 pr-12 text-[14px]"
                   onChange={(e) => {
-                    setUser(e.target.value);
+                    setPass(e.target.value);
                     setError(false);
                   }}
-                  autoComplete="username"
+                  autoComplete="current-password"
+                  aria-invalid={error}
+                  aria-describedby={error ? "login-error" : undefined}
                 />
-              </label>
-
-              <label className="block">
-                <span className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-brand-text/58">
-                  <LockKeyhole size={13} /> Senha
-                </span>
-                <div className="relative">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={pass}
-                    placeholder="Digite sua senha"
-                    className="h-13 w-full border px-4 pr-13 text-[14px] outline-none"
-                    onChange={(e) => {
-                      setPass(e.target.value);
-                      setError(false);
-                    }}
-                    autoComplete="current-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-2 text-brand-text/55 transition hover:bg-[rgba(90,31,43,.08)] hover:text-brand-primary"
-                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                  >
-                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-                  </button>
-                </div>
-              </label>
-
-              <div className="flex items-center justify-between pt-1">
-                <label className="mb-0 flex cursor-pointer items-center gap-2 text-[12px] font-medium normal-case tracking-normal text-brand-text/64">
-                  <input
-                    type="checkbox"
-                    checked={remember}
-                    onChange={(e) => setRemember(e.target.checked)}
-                    className="h-4 w-4 rounded-md accent-brand-primary"
-                  />
-                  Lembrar usuário
-                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-2 text-brand-taupe transition-colors hover:text-brand-primary"
+                  aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                >
+                  {showPassword ? <EyeOff size={17} strokeWidth={1.6} /> : <Eye size={17} strokeWidth={1.6} />}
+                </button>
               </div>
+            </div>
 
-              {error && (
-                <div className="rounded-2xl border border-brand-danger/18 bg-brand-danger/8 px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-brand-danger animate-soft-in">
-                  Acesso negado. Confira usuário e senha.
-                </div>
-              )}
+            <label className="mb-0 flex w-fit cursor-pointer items-center gap-2.5 text-[13px] font-normal normal-case tracking-normal text-brand-text">
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4" />
+              Lembrar meu usuário neste computador
+            </label>
 
-              <button type="submit" disabled={loading} className="btn-primary h-13 w-full disabled:cursor-not-allowed disabled:opacity-60">
-                {loading ? "Sincronizando..." : "Acessar sistema"}
-              </button>
-            </form>
+            {error && (
+              <p id="login-error" role="alert" className="border-l-2 border-brand-ruby bg-brand-ruby/5 px-4 py-3 text-[13px] text-brand-ruby">
+                Usuário ou senha incorretos. Confira e tente de novo.
+              </p>
+            )}
 
-            <p className="mt-10 text-center text-[8px] font-bold uppercase tracking-[0.28em] text-brand-text/40">
-              Mariana Thomaz Carmona • Clinic Management
-            </p>
-          </div>
+            <button type="submit" disabled={loading} className="btn-primary h-12 w-full disabled:cursor-wait disabled:opacity-70">
+              {loading ? <Loader2 size={16} className="animate-spin" /> : null}
+              {loading ? "Entrando..." : "Entrar"}
+            </button>
+          </form>
+
+          <p className="mt-10 border-t border-brand-champagne/60 pt-6 text-[13px] leading-6 text-brand-text/80">
+            Ainda não tem acesso? Cada pessoa da equipe tem o próprio login, criado pela Dra. Mariana na área{" "}
+            <span className="font-medium text-brand-primary">Equipe</span>. No primeiro acesso, troque a senha em{" "}
+            <span className="font-medium text-brand-primary">Trocar senha</span>.
+          </p>
         </div>
-      </section>
+      </main>
+
+      <style jsx>{`
+        .login-arc {
+          animation: arcIn 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        .login-quote {
+          animation: quoteIn 900ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        @keyframes arcIn {
+          from {
+            opacity: 0;
+            transform: rotate(-18deg) scale(0.96);
+          }
+          to {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+          }
+        }
+        @keyframes quoteIn {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     </div>
   );
 }

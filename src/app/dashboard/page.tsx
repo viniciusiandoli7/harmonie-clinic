@@ -2,22 +2,24 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowRight,
-  CalendarDays,
-  Gift,
-  MessageCircle,
-  Plus,
-  Search,
-  TrendingUp,
-  UserRound,
-  WalletCards,
-} from "lucide-react";
+import { Gift, MessageCircle, Plus, Search } from "lucide-react";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const fmtCurrency = (v: number) => (v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-const fmtDate = (d: string) => new Date(d).toLocaleDateString("pt-BR");
+const fmtWeekday = (d: string) => {
+  const label = new Date(d).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
+const STATUS_LABEL: Record<string, string> = {
+  SCHEDULED: "Agendada",
+  CONFIRMED: "Confirmada",
+  COMPLETED: "Atendida",
+  NO_SHOW: "Faltou",
+  RETURN: "Retorno",
+  FIT_IN: "Encaixe",
+  RESCHEDULED: "Remarcada",
+};
 const fmtTime = (d: string) => new Date(d).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 
 function daysBetween(date: Date, reference = new Date()) {
@@ -103,7 +105,7 @@ export default function DashboardPage() {
     return appointments
       .filter((a) => a.status !== "CANCELED" && new Date(a.date) >= startOfToday)
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-      .slice(0, 6);
+      .slice(0, 12);
   }, [appointments]);
 
   const birthdaysOfMonth = useMemo(() => {
@@ -152,28 +154,61 @@ export default function DashboardPage() {
     return `https://wa.me/55${phone}?text=${encodeURIComponent(message)}`;
   };
 
+  const now = Date.now();
+  const greeting = (() => {
+    const h = new Date().getHours();
+    return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  })();
+  const todayLabel = (() => {
+    const label = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  })();
+  const todayAppointments = appointments
+    .filter((a) => a.status !== "CANCELED" && new Date(a.date).toDateString() === new Date().toDateString())
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  const nextDays = upcoming.filter((a) => new Date(a.date).toDateString() !== new Date().toDateString()).slice(0, 5);
+  const maxOrigin = Math.max(1, ...Object.values(patientOrigins).map(Number));
+  const recentPatients = [...patients]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 5);
+
   if (loading) {
-    return <div className="min-h-screen p-12 font-serif text-2xl italic text-brand-primary">Sincronizando dados da clínica...</div>;
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <p className="font-serif text-2xl italic text-brand-primary/80">Carregando o seu dia…</p>
+      </div>
+    );
   }
 
+  const ledger: { label: string; value: string; tone?: "success" | "danger" }[] = [
+    ...(currentUser.isAdmin
+      ? [
+          { label: "Faturamento do mês", value: fmtCurrency(summary.income) },
+          { label: "Lucro líquido", value: fmtCurrency(summary.balance), tone: summary.balance >= 0 ? ("success" as const) : ("danger" as const) },
+          { label: "Gastos do mês", value: fmtCurrency(summary.expense) },
+          { label: "Ticket médio", value: fmtCurrency(summary.averageTicket) },
+        ]
+      : []),
+    { label: "Pacientes novas no mês", value: String(summary.newPatients) },
+    { label: "Retornaram no mês", value: String(summary.returningPatients) },
+    { label: "Consultas hoje", value: String(summary.todayCount) },
+  ];
+
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <header className="flex flex-col gap-6 border-b border-[rgba(90,31,43,.12)] pb-8 md:flex-row md:items-end md:justify-between">
+    <div className="text-brand-text">
+      <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-3">
-            <span className="h-px w-8 bg-brand-primary" />
-            <span className="micro-label mb-0 text-brand-primary/70">{currentUser.isAdmin ? "Bem-vinda, Dra. Mariana" : currentUser.firstName ? `Olá, ${currentUser.firstName}` : "Bem-vinda"}</span>
-          </div>
-          <h1 className="page-title">Dashboard</h1>
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-brand-text/64">
-            {currentUser.isAdmin ? "Visão executiva da clínica, pacientes, faturamento e oportunidades de reativação." : "Agenda, pacientes, aniversariantes e oportunidades de reativação."}
-          </p>
+          <h1 className="page-title">
+            {greeting}
+            {currentUser.isAdmin ? ", Dra. Mariana" : currentUser.firstName ? `, ${currentUser.firstName}` : ""}
+          </h1>
+          <p className="mt-3 text-[14px] text-brand-text/80">{todayLabel}</p>
         </div>
 
-        <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
-          <div className="search-shell relative w-full md:w-[360px]">
-            <div className="flex h-12 items-center gap-3 rounded-full border border-[rgba(90,31,43,.12)] bg-brand-surface px-4 shadow-card transition focus-within:border-[rgba(90,31,43,.32)] focus-within:shadow-[0_0_0_4px_rgba(90,31,43,.07)]">
-              <Search size={16} className="shrink-0 text-brand-primary/55" />
+        <div className="flex w-full items-center gap-3 md:w-auto">
+          <div className="search-shell relative w-full md:w-[340px]">
+            <div className="flex h-11 items-center gap-3 rounded border border-brand-champagne bg-brand-surface px-3.5 transition-colors focus-within:border-brand-primary">
+              <Search size={16} strokeWidth={1.6} className="shrink-0 text-brand-taupe" />
               <input
                 value={search}
                 onChange={(e) => {
@@ -188,207 +223,212 @@ export default function DashboardPage() {
                     setSearchOpen(false);
                   }
                 }}
-                placeholder="Buscar paciente, telefone ou origem"
-                className="patient-search-input h-full min-w-0 flex-1 border-0 bg-transparent text-[12px] font-semibold outline-none"
+                placeholder="Buscar paciente por nome ou telefone"
+                aria-label="Buscar paciente"
+                className="patient-search-input h-full min-w-0 flex-1 text-[13px]"
               />
               {search && (
-                <button type="button" onClick={() => setSearch("")} className="rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-primary/55 transition hover:bg-[rgba(90,31,43,.08)]">
+                <button type="button" onClick={() => setSearch("")} className="text-[12px] text-brand-taupe hover:text-brand-primary">
                   Limpar
                 </button>
               )}
             </div>
 
             {searchOpen && search.trim() && (
-              <div className="absolute left-0 right-0 top-14 z-40 overflow-hidden rounded-[24px] border border-[rgba(90,31,43,.12)] bg-brand-surface shadow-[0_20px_70px_rgba(63,22,32,.14)]">
-                <div className="border-b border-[rgba(90,31,43,.08)] px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-text/46">
-                    {filteredPatients.length ? `${filteredPatients.length} resultado${filteredPatients.length > 1 ? "s" : ""}` : "Nenhum resultado"}
-                  </p>
-                </div>
-                <div className="max-h-72 overflow-y-auto p-2">
-                  {filteredPatients.length === 0 ? (
-                    <p className="px-3 py-4 text-[13px] text-brand-text/55">Nenhuma paciente encontrada com esse termo.</p>
-                  ) : filteredPatients.map((p) => (
-                    <Link key={p.id} href={`/patients/${p.id}`} onClick={() => setSearchOpen(false)} className="flex items-center gap-3 rounded-2xl p-3 transition hover:bg-[rgba(90,31,43,.06)]">
-                      <div className="grid h-9 w-9 place-items-center rounded-2xl border border-[rgba(90,31,43,.12)] bg-brand-background font-serif text-base text-brand-primary">{p.name?.charAt(0).toUpperCase()}</div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-bold text-brand-strong">{p.name}</p>
-                        <p className="truncate text-[10px] uppercase tracking-[0.14em] text-brand-text/42">{p.phone || "Sem telefone"} • {p.crmSource || "Sem origem"}</p>
-                      </div>
+              <div className="absolute left-0 right-0 top-12 z-40 overflow-hidden rounded border border-brand-champagne bg-brand-surface shadow-[0_12px_32px_rgba(57,21,29,.10)]">
+                <p className="border-b border-brand-champagne/60 px-4 py-2.5 text-[12px] text-brand-taupe">
+                  {filteredPatients.length ? `${filteredPatients.length} resultado${filteredPatients.length > 1 ? "s" : ""} — Enter abre o primeiro` : "Nenhuma paciente com esse nome ou telefone."}
+                </p>
+                <div className="max-h-72 overflow-y-auto py-1">
+                  {filteredPatients.map((p) => (
+                    <Link key={p.id} href={`/patients/${p.id}`} onClick={() => setSearchOpen(false)} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-brand-primary/[0.04]">
+                      <span className="truncate text-[13px] font-medium text-brand-strong">{p.name}</span>
+                      <span className="shrink-0 text-[12px] text-brand-taupe">{p.phone || "sem telefone"}</span>
                     </Link>
                   ))}
                 </div>
               </div>
             )}
           </div>
-
           <NotificationBell inactiveDays={inactivityDays} />
         </div>
       </header>
 
-      {currentUser.isAdmin && (
-      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Faturamento do mês" value={fmtCurrency(summary.income)} icon={<WalletCards size={18} />} />
-        <MetricCard label="Lucro líquido" value={fmtCurrency(summary.balance)} icon={<TrendingUp size={18} />} accent={summary.balance >= 0 ? "success" : "danger"} />
-        <MetricCard label="Gastos do mês" value={fmtCurrency(summary.expense)} icon={<TrendingUp size={18} />} accent="danger" />
-        <MetricCard label="Ticket médio" value={fmtCurrency(summary.averageTicket)} icon={<UserRound size={18} />} />
-      </div>
-      )}
+      {/* Régua do mês: um só bloco com divisórias finas, em vez de vários cards iguais. */}
+      <section aria-label="Resumo do mês" className="mt-10 grid grid-cols-2 border-y border-brand-champagne sm:grid-cols-3 xl:grid-flow-col xl:auto-cols-fr xl:grid-cols-none">
+        {ledger.map((item) => (
+          <div key={item.label} className="border-brand-champagne/70 px-1 py-5 sm:px-5 xl:border-l xl:first:border-l-0 xl:first:pl-0">
+            <p className="text-[12px] text-brand-taupe">{item.label}</p>
+            <p className={`mt-1 font-serif text-[30px] leading-tight tabular-nums ${item.tone === "danger" ? "text-brand-ruby" : item.tone === "success" ? "text-brand-success" : "text-brand-strong"}`}>
+              {item.value}
+            </p>
+          </div>
+        ))}
+      </section>
 
-      <div className={`${currentUser.isAdmin ? "mt-4" : "mt-8"} grid grid-cols-1 gap-4 md:grid-cols-3`}>
-        <MiniCard label="Pacientes novos" value={summary.newPatients} />
-        <MiniCard label="Pacientes retornando" value={summary.returningPatients} />
-        <MiniCard label="Agendamentos hoje" value={summary.todayCount} />
-      </div>
-
-      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1.35fr_.85fr]">
-        <div className="space-y-6">
-          <section className="premium-card p-6">
-            <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <div className="rounded-2xl bg-brand-primary/10 p-3 text-brand-primary"><MessageCircle size={17} /></div>
-                <div>
-                  <p className="micro-label mb-1">Alerta de inatividade</p>
-                  <h3 className="text-2xl">Pacientes para reativação</h3>
-                </div>
+      <div className="mt-10 grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="space-y-10">
+          <section aria-labelledby="hoje">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 id="hoje" className="text-[28px]">Agenda de hoje</h2>
+              <Link href="/appointments" className="text-[13px] text-brand-primary hover:underline">Abrir agenda</Link>
+            </div>
+            {todayAppointments.length === 0 ? (
+              <div className="mt-4 rounded border border-dashed border-brand-champagne px-6 py-10 text-center">
+                <p className="font-serif text-xl italic text-brand-text">Nenhuma consulta marcada para hoje.</p>
+                <Link href="/appointments" className="btn-secondary mt-5">Agendar consulta</Link>
               </div>
-              <select value={inactivityDays} onChange={(e) => setInactivityDays(Number(e.target.value))} className="h-11 rounded-full border px-4 text-[12px] font-semibold">
-                {[60, 90, 120].map((days) => <option key={days} value={days}>{days} dias</option>)}
-              </select>
-            </div>
-            <div className="grid gap-3 md:grid-cols-2">
-              {reactivationPatients.length === 0 ? (
-                <p className="text-[13px] text-brand-text/55">Nenhuma paciente dentro do período de inatividade selecionado.</p>
-              ) : reactivationPatients.map((p) => (
-                <div key={p.id} className="rounded-3xl border border-[rgba(90,31,43,.10)] bg-brand-background/55 p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-brand-strong">{p.name}</p>
-                      <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-brand-text/45">{p.inactiveDays} dias sem retorno</p>
-                    </div>
-                    <a href={whatsappReactivation(p)} target="_blank" className="rounded-full bg-brand-success/12 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-success">
-                      WhatsApp
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
+            ) : (
+              <ol className="mt-5">
+                {todayAppointments.map((app, index) => {
+                  const past = new Date(app.date).getTime() + (app.durationMinutes || 30) * 60000 < now;
+                  return (
+                    <li key={app.id} className="grid grid-cols-[64px_20px_minmax(0,1fr)] gap-3">
+                      <p className={`pt-0.5 text-right font-serif text-[22px] leading-none tabular-nums ${past ? "text-brand-taupe" : "text-brand-primary"}`}>{fmtTime(app.date)}</p>
+                      <div className="flex flex-col items-center">
+                        <span className={`mt-1.5 h-2.5 w-2.5 rounded-full border ${past ? "border-brand-taupe bg-transparent" : "border-brand-primary bg-brand-primary"}`} />
+                        {index < todayAppointments.length - 1 && <span className="w-px flex-1 bg-brand-champagne" />}
+                      </div>
+                      <Link href={app.patient?.id ? `/patients/${app.patient.id}` : "/appointments"} className="group mb-5 block min-w-0 rounded px-3 py-2 -mt-1.5 transition-colors hover:bg-brand-primary/[0.04]">
+                        <p className={`truncate text-[14px] font-medium ${past ? "text-brand-text" : "text-brand-strong"} group-hover:text-brand-primary`}>{app.patient?.name || "Paciente"}</p>
+                        <p className="mt-0.5 truncate text-[12px] text-brand-taupe">
+                          {app.procedureName || "Consulta"} · Sala {app.room || "A"} · {STATUS_LABEL[app.status] || "Agendada"}
+                        </p>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+
+            {nextDays.length > 0 && (
+              <div className="mt-6">
+                <h3 className="text-[20px]">Próximos dias</h3>
+                <ul className="mt-3 divide-y divide-brand-champagne/60 border-y border-brand-champagne/60">
+                  {nextDays.map((app) => (
+                    <li key={app.id} className="flex items-center justify-between gap-4 py-3 text-[13px]">
+                      <span className="min-w-0 truncate text-brand-strong">{app.patient?.name || "Paciente"} <span className="text-brand-taupe">· {app.procedureName || "Consulta"}</span></span>
+                      <span className="shrink-0 tabular-nums text-brand-text">{fmtWeekday(app.date)} · {fmtTime(app.date)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
 
-          <section className="premium-card p-6">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="rounded-2xl bg-brand-primary/10 p-3 text-brand-primary"><Gift size={17} /></div>
-              <div>
-                <p className="micro-label mb-1">Relacionamento</p>
-                <h3 className="text-2xl">Aniversariantes do mês</h3>
-              </div>
+          <section aria-labelledby="reativacao">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 id="reativacao" className="text-[28px]">Pacientes para reativar</h2>
+              <label className="mb-0 flex items-center gap-2 text-[12px] font-normal normal-case tracking-normal text-brand-text">
+                Sem retorno há
+                <select value={inactivityDays} onChange={(e) => setInactivityDays(Number(e.target.value))} className="h-9 border px-2 text-[13px]">
+                  {[60, 90, 120].map((days) => <option key={days} value={days}>{days} dias</option>)}
+                </select>
+              </label>
             </div>
-            <div className="flex gap-3 overflow-x-auto pb-1">
-              {birthdaysOfMonth.length === 0 ? (
-                <p className="text-[13px] text-brand-text/55">Nenhum aniversariante este mês.</p>
-              ) : birthdaysOfMonth.map((p) => (
-                <div key={p.id} className="min-w-42 rounded-3xl border border-[rgba(90,31,43,.10)] bg-brand-background/55 p-4 text-center">
-                  <p className="truncate text-[13px] font-bold text-brand-strong" title={p.name}>{p.name}</p>
-                  <p className="mt-1 text-[12px] font-bold text-brand-primary">{new Date(p.birthDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}</p>
-                  <a href={`https://wa.me/55${p.phone?.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá, ${p.name.split(" ")[0]}! A Dra. Mariana deseja um feliz aniversário e um novo ciclo cheio de saúde e beleza natural.`)}`} target="_blank" className="mt-3 inline-flex rounded-full bg-brand-success/12 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-success">Enviar</a>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="premium-card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[rgba(90,31,43,.10)] px-6 py-5">
-              <div>
-                <p className="micro-label mb-1">Agenda</p>
-                <h3 className="text-2xl">Próximas consultas</h3>
-              </div>
-              <Link href="/appointments" className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-primary">Ver agenda</Link>
-            </div>
-            <div className="divide-y divide-[rgba(90,31,43,.08)]">
-              {upcoming.map((app) => (
-                <div key={app.id} className="flex flex-col gap-4 px-6 py-5 transition hover:bg-[rgba(90,31,43,.04)] sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h4 className="text-[14px] font-semibold text-brand-strong">{app.patient?.name || "Paciente não identificado"}</h4>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-brand-text/45">{app.procedureName || "Consulta geral"}</p>
-                  </div>
-                  <div className="flex items-center gap-6">
-                    <div className="text-right">
-                      <p className="text-[12px] font-semibold text-brand-strong">{fmtDate(app.date)}</p>
-                      <p className="text-[11px] font-bold text-brand-primary">{fmtTime(app.date)}</p>
-                    </div>
-                    <span className="rounded-full border border-[rgba(90,31,43,.12)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-primary">
-                      {app.status === "COMPLETED" ? "Concluído" : "Agendado"}
-                    </span>
-                  </div>
-                </div>
-              ))}
-              {upcoming.length === 0 && <div className="px-6 py-10 text-center text-sm text-brand-text/55">Nenhuma consulta futura.</div>}
-            </div>
+            {reactivationPatients.length === 0 ? (
+              <p className="mt-4 text-[13px] text-brand-taupe">Todas as pacientes voltaram dentro desse período.</p>
+            ) : (
+              <ul className="mt-4 divide-y divide-brand-champagne/60 border-y border-brand-champagne/60">
+                {reactivationPatients.map((p) => (
+                  <li key={p.id} className="flex items-center justify-between gap-4 py-3">
+                    <Link href={`/patients/${p.id}`} className="min-w-0 hover:text-brand-primary">
+                      <p className="truncate text-[14px] font-medium text-brand-strong">{p.name}</p>
+                      <p className="text-[12px] text-brand-taupe">{p.inactiveDays} dias desde a última visita</p>
+                    </Link>
+                    {p.phone ? (
+                      <a href={whatsappReactivation(p)} target="_blank" rel="noopener noreferrer" className="btn-secondary shrink-0 px-3 py-2">
+                        <MessageCircle size={14} strokeWidth={1.6} /> Chamar
+                      </a>
+                    ) : (
+                      <span className="shrink-0 text-[12px] text-brand-taupe">sem telefone</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         </div>
 
-        <aside className="space-y-6">
-          <section className="premium-card p-6">
-            <p className="micro-label">Origem dos pacientes</p>
-            <h3 className="mt-2 text-3xl">Mês atual</h3>
-            <div className="mt-6 space-y-4">
-              {Object.entries(patientOrigins).length === 0 ? (
-                <p className="text-[13px] text-brand-text/55">Cadastre a origem no CRM para acompanhar o crescimento dos canais.</p>
-              ) : Object.entries(patientOrigins).map(([source, count]: any) => (
-                <div key={source}>
-                  <div className="flex justify-between text-[12px] font-semibold text-brand-text/70"><span>{source}</span><span>{count}</span></div>
-                  <div className="mt-1 h-2 rounded-full bg-brand-background-secondary/45"><div className="h-full rounded-full bg-brand-primary" style={{ width: `${Math.min(100, count * 16)}%` }} /></div>
-                </div>
-              ))}
-            </div>
+        <aside className="space-y-10">
+          <section aria-labelledby="aniversarios" className="card p-6">
+            <h2 id="aniversarios" className="flex items-center gap-2.5 text-[24px]">
+              <Gift size={18} strokeWidth={1.5} className="text-brand-primary" /> Aniversários do mês
+            </h2>
+            {birthdaysOfMonth.length === 0 ? (
+              <p className="mt-3 text-[13px] text-brand-taupe">Nenhuma paciente faz aniversário este mês.</p>
+            ) : (
+              <ul className="mt-4 space-y-1">
+                {birthdaysOfMonth.map((p) => {
+                  const birth = new Date(p.birthDate);
+                  const isToday = birth.getUTCDate() === new Date().getDate() && birth.getUTCMonth() === new Date().getMonth();
+                  return (
+                    <li key={p.id} className={`flex items-center justify-between gap-3 rounded px-2 py-2 ${isToday ? "bg-brand-primary/[0.06]" : ""}`}>
+                      <span className="w-12 shrink-0 font-serif text-[20px] leading-none text-brand-primary tabular-nums">
+                        {String(birth.getUTCDate()).padStart(2, "0")}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-[13px] text-brand-strong">
+                        {p.name}
+                        {isToday && <span className="serif-accent ml-2 text-brand-primary">hoje</span>}
+                      </span>
+                      {p.phone && (
+                        <a
+                          href={`https://wa.me/55${p.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá, ${p.name.split(" ")[0]}! A Dra. Mariana deseja um feliz aniversário e um novo ciclo cheio de saúde e beleza natural.`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 text-[12px] text-brand-primary hover:underline"
+                        >
+                          Parabenizar
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
 
-          <section className="premium-card p-6">
-            <div className="mb-6 flex items-start justify-between">
-              <div>
-                <p className="micro-label">CRM</p>
-                <h3 className="mt-2 text-3xl">Pacientes</h3>
-              </div>
-              <div className="rounded-full border border-[rgba(90,31,43,.12)] p-3 text-brand-primary"><UserRound size={18} /></div>
-            </div>
-            <div className="space-y-3">
-              {filteredPatients.map((p) => (
-                <Link key={p.id} href={`/patients/${p.id}`} className="group flex items-center gap-4 rounded-2xl p-2 transition hover:bg-[rgba(90,31,43,.06)]">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[rgba(90,31,43,.12)] bg-brand-background font-serif text-lg text-brand-primary">{p.name?.charAt(0).toUpperCase()}</div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="truncate text-[13px] font-bold text-brand-strong group-hover:text-brand-primary">{p.name}</h4>
-                    <p className="truncate text-[10px] uppercase tracking-[0.14em] text-brand-text/45">{p.crmStatus || "Novo Lead"} • {p.crmSource || "Sem origem"}</p>
-                  </div>
-                  <ArrowRight size={14} className="text-brand-text/30 transition group-hover:translate-x-1 group-hover:text-brand-primary" />
-                </Link>
+          <section aria-labelledby="origem" className="card p-6">
+            <h2 id="origem" className="text-[24px]">De onde vieram as pacientes novas</h2>
+            {Object.entries(patientOrigins).length === 0 ? (
+              <p className="mt-3 text-[13px] text-brand-taupe">Preencha a origem no cadastro da paciente para acompanhar os canais.</p>
+            ) : (
+              <ul className="mt-5 space-y-3.5">
+                {Object.entries(patientOrigins)
+                  .sort((a, b) => Number(b[1]) - Number(a[1]))
+                  .map(([source, count]) => (
+                    <li key={source}>
+                      <div className="flex justify-between text-[13px]">
+                        <span className="text-brand-text">{source}</span>
+                        <span className="tabular-nums text-brand-strong">{count}</span>
+                      </div>
+                      <div className="mt-1.5 h-px bg-brand-champagne">
+                        <div className="h-px bg-brand-primary" style={{ width: `${(Number(count) / maxOrigin) * 100}%`, height: 2, marginTop: -0.5 }} />
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="recentes" className="card p-6">
+            <h2 id="recentes" className="text-[24px]">Cadastros recentes</h2>
+            <ul className="mt-4 space-y-0.5">
+              {recentPatients.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/patients/${p.id}`} className="flex items-center justify-between gap-3 rounded px-2 py-2 text-[13px] hover:bg-brand-primary/[0.04] hover:text-brand-primary">
+                    <span className="truncate text-brand-strong">{p.name}</span>
+                    <span className="shrink-0 text-[12px] text-brand-taupe">{p.crmSource || "sem origem"}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
-            <Link href="/patients/new" className="btn-primary mt-8 w-full"><Plus size={14} /> Novo paciente</Link>
+            </ul>
+            <Link href="/patients/new" className="btn-primary mt-6 w-full">
+              <Plus size={15} strokeWidth={1.8} /> Cadastrar paciente
+            </Link>
           </section>
         </aside>
       </div>
-    </div>
-  );
-}
-
-function MetricCard({ label, value, icon, accent }: any) {
-  const color = accent === "success" ? "text-brand-success" : accent === "danger" ? "text-brand-danger" : "text-brand-primary";
-  return (
-    <div className="premium-card p-6">
-      <div className="flex items-start justify-between">
-        <p className="micro-label max-w-[70%]">{label}</p>
-        <div className={`rounded-2xl bg-brand-primary/10 p-2.5 ${color}`}>{icon}</div>
-      </div>
-      <h2 className="mt-6 truncate text-4xl">{value}</h2>
-    </div>
-  );
-}
-
-function MiniCard({ label, value }: any) {
-  return (
-    <div className="premium-card flex items-center justify-between p-5">
-      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-text/50">{label}</span>
-      <span className="font-serif text-3xl text-brand-primary">{value}</span>
     </div>
   );
 }

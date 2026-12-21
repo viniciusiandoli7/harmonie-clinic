@@ -216,12 +216,11 @@ export default function ExecutiveDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen px-2 py-3 font-sans text-brand-text sm:px-4 lg:px-6">
-      <header className="flex flex-col gap-6 border-b border-[rgba(90,31,43,.12)] pb-8 xl:flex-row xl:items-end xl:justify-between">
+    <div className="text-brand-text">
+      <header className="flex flex-col gap-6 mb-8 border-b border-brand-champagne/70 pb-6 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="micro-label text-brand-primary/70">Indicadores gerenciais</p>
-          <h1 className="page-title mt-2">Dashboard Executivo</h1>
-          <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/64">
+          <h1 className="page-title">Visão executiva</h1>
+          <p className="mt-3 max-w-3xl text-[14px] leading-6 text-brand-text/80">
             Metas editáveis por período, acompanhamento do que falta para bater a meta e visão executiva de receita, lucro, pacientes e conversão.
           </p>
         </div>
@@ -238,11 +237,11 @@ export default function ExecutiveDashboardPage() {
           <div>
             <p className="micro-label text-brand-primary/70">Meta ativa</p>
             <h2 className="mt-2 text-3xl">De {new Date(`${goalForm.startDate}T00:00:00`).toLocaleDateString("pt-BR")} até {new Date(`${goalForm.endDate}T00:00:00`).toLocaleDateString("pt-BR")}</h2>
-            <p className="mt-2 max-w-3xl text-[13px] leading-6 text-brand-text/62">
+            <p className="mt-2 max-w-3xl text-[13px] leading-6 text-brand-text/80">
               Faltam <strong>{goalProgress.daysLeft} dia(s)</strong> para o fim do período. Para bater a meta de faturamento, ainda faltam <strong>{fmtCurrency(goalProgress.revenueRemaining)}</strong>, equivalente a <strong>{fmtCurrency(goalProgress.dailyRevenueNeeded)}</strong> por dia. A meta considera o <strong>valor final das vendas fechadas</strong> entre essas datas.
             </p>
           </div>
-          <div className="min-w-[220px] rounded-3xl bg-brand-primary/10 p-5 text-right">
+          <div className="min-w-[220px] rounded-[10px] bg-brand-primary/10 p-5 text-right">
             <p className="micro-label text-brand-primary">Meta atingida</p>
             <p className="mt-2 font-serif text-4xl text-brand-primary">{goalProgress.revenuePercent}%</p>
           </div>
@@ -261,7 +260,7 @@ export default function ExecutiveDashboardPage() {
         </div>
 
         {editingGoal && (
-          <form onSubmit={saveGoal} className="mt-6 rounded-3xl border border-dashed border-[rgba(90,31,43,.18)] bg-brand-background/60 p-5">
+          <form onSubmit={saveGoal} className="mt-6 rounded-[10px] border border-dashed border-[rgba(100,28,44,.18)] bg-brand-background/60 p-5">
             <p className="micro-label mb-4 text-brand-primary">Configurar metas e período</p>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
               <GoalField label="Data inicial" type="date" value={goalForm.startDate} onChange={(v) => setGoalForm({ ...goalForm, startDate: v })} />
@@ -311,7 +310,7 @@ export default function ExecutiveDashboardPage() {
           <div className="mt-8 h-4 overflow-hidden rounded-full bg-brand-background-secondary/45">
             <div className="h-full rounded-full bg-brand-primary" style={{ width: `${goalProgress.revenuePercent}%` }} />
           </div>
-          <div className="mt-4 flex justify-between text-[12px] font-semibold text-brand-text/62">
+          <div className="mt-4 flex justify-between text-[12px] font-semibold text-brand-text/80">
             <span>{fmtCurrency(indicators.revenue)} realizado</span>
             <span>{fmtCurrency(goalProgress.revenueGoal)} meta</span>
           </div>
@@ -327,13 +326,13 @@ export default function ExecutiveDashboardPage() {
             <div>
               <p className="micro-label">Backup</p>
               <h2 className="mt-2 text-3xl">Histórico e segurança</h2>
-              <p className="mt-3 text-[13px] text-brand-text/62">Backup local manual com registro de histórico. A estrutura já separa o destino para futura sincronização em nuvem.</p>
+              <p className="mt-3 text-[13px] text-brand-text/80">Backup local manual com registro de histórico. A estrutura já separa o destino para futura sincronização em nuvem.</p>
             </div>
             <button onClick={runBackup} disabled={loadingBackup} className="btn-primary whitespace-nowrap"><CloudUpload size={15} /> {loadingBackup ? "Gerando..." : "Backup"}</button>
           </div>
           <div className="mt-6 space-y-3">
-            {backups.length === 0 ? <p className="text-sm text-brand-text/55">Nenhum backup registrado.</p> : backups.slice(0, 5).map((backup) => (
-              <div key={backup.id} className="flex items-center justify-between rounded-2xl border border-[rgba(90,31,43,.10)] bg-brand-background/60 px-4 py-3 text-[12px]">
+            {backups.length === 0 ? <p className="text-sm text-brand-text/80">Nenhum backup registrado.</p> : backups.slice(0, 5).map((backup) => (
+              <div key={backup.id} className="flex items-center justify-between rounded-md border border-brand-champagne/70 bg-brand-background/60 px-4 py-3 text-[12px]">
                 <span>{new Date(backup.createdAt).toLocaleString("pt-BR")}</span>
                 <span className="font-bold text-brand-primary">{backup.target} • {backup.status}</span>
               </div>
@@ -350,10 +349,10 @@ function Metric({ label, value, icon, detail, progress }: any) {
     <div className="premium-card p-6">
       <div className="flex items-start justify-between">
         <p className="micro-label max-w-[70%]">{label}</p>
-        <div className="rounded-2xl bg-brand-primary/10 p-2.5 text-brand-primary">{icon}</div>
+        <div className="rounded-md bg-brand-primary/10 p-2.5 text-brand-primary">{icon}</div>
       </div>
       <p className="mt-6 font-serif text-4xl text-brand-strong">{value}</p>
-      {detail && <p className="mt-2 text-[12px] leading-5 text-brand-text/55">{detail}</p>}
+      {detail && <p className="mt-2 text-[12px] leading-5 text-brand-text/80">{detail}</p>}
       {typeof progress === "number" && (
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand-background-secondary/45">
           <div className="h-full rounded-full bg-brand-primary" style={{ width: `${progress}%` }} />
@@ -365,7 +364,7 @@ function Metric({ label, value, icon, detail, progress }: any) {
 
 function GoalMini({ label, value }: any) {
   return (
-    <div className="rounded-3xl border border-[rgba(90,31,43,.10)] bg-brand-background/60 p-4">
+    <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/60 p-4">
       <p className="micro-label">{label}</p>
       <p className="mt-2 font-serif text-2xl text-brand-strong">{value}</p>
     </div>

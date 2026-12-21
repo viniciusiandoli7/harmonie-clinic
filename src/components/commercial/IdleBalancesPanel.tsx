@@ -61,7 +61,7 @@ export default function IdleBalancesPanel() {
       ) : items.length === 0 ? (
         <Empty>Nenhum saldo parado nesse período. 🎉</Empty>
       ) : (
-        <ul className="divide-y divide-[rgba(90,31,43,.08)]">
+        <ul className="divide-y divide-brand-champagne/60">
           {items.map((item) => (
             <li key={item.planId} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">

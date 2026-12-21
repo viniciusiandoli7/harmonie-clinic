@@ -100,9 +100,9 @@ export default function SignContractPage() {
 
   if (loadingContract) {
     return (
-      <div className="min-h-screen bg-[#F7F2EA] flex items-center justify-center p-6 font-sans text-[#1E1A18]">
+      <div className="min-h-screen bg-[#F5EFE6] flex items-center justify-center p-6 font-sans text-[#211C1A]">
         <div className="text-center">
-          <ShieldCheck className="mx-auto mb-4 text-[#5A1F2B]" size={28} />
+          <ShieldCheck className="mx-auto mb-4 text-[#641C2C]" size={28} />
           <p className="text-sm font-semibold">Carregando seu contrato...</p>
         </div>
       </div>
@@ -111,8 +111,8 @@ export default function SignContractPage() {
 
   if (loadError || !contract) {
     return (
-      <div className="min-h-screen bg-[#F7F2EA] flex items-center justify-center p-6 font-sans text-[#1E1A18]">
-        <div className="w-full max-w-md border border-red-200 bg-white p-7 text-center shadow-sm">
+      <div className="min-h-screen bg-[#F5EFE6] flex items-center justify-center p-6 font-sans text-[#211C1A]">
+        <div className="w-full max-w-md border border-red-200 bg-brand-surface p-7 text-center shadow-sm">
           <p className="font-serif text-2xl">Contrato indisponível</p>
           <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
             {loadError || "Não foi possível localizar este contrato."}
@@ -124,8 +124,8 @@ export default function SignContractPage() {
 
   if (success || contract.status === "SIGNED") {
     return (
-      <div className="min-h-screen bg-[#F7F2EA] flex flex-col font-sans">
-        <div className="bg-[#1E1A18] py-6 px-6 text-center shadow-md">
+      <div className="min-h-screen bg-[#F5EFE6] flex flex-col font-sans">
+        <div className="bg-[#211C1A] py-6 px-6 text-center shadow-md">
           <h1 className="text-xl font-serif uppercase tracking-widest text-[#C8A35F]">Mariana Thomaz Carmona</h1>
           <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.2em] mt-1 flex items-center justify-center gap-1.5">
             <ShieldCheck size={12} /> Assinatura de Contrato
@@ -137,11 +137,11 @@ export default function SignContractPage() {
             <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
               <CheckCircle size={40} />
             </div>
-            <h2 className="text-3xl font-serif text-[#1E1A18] mb-2">Contrato Assinado!</h2>
+            <h2 className="text-3xl font-serif text-[#211C1A] mb-2">Contrato Assinado!</h2>
             <p className="text-[#60759B] text-sm max-w-sm leading-relaxed">
               Seu contrato foi assinado digitalmente com sucesso e já consta no nosso sistema.
             </p>
-            <div className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#96A4C1] space-y-1">
+            <div className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A18C7C] space-y-1">
               <p>Assinado por: {contract.signatureName || contract.patient?.name || "Contratante"}</p>
               {contract.signedAt && (
                 <p>Assinado em: {new Date(contract.signedAt).toLocaleString("pt-BR")}</p>
@@ -154,8 +154,8 @@ export default function SignContractPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F2EA] font-sans text-[#1E1A18]">
-      <div className="sticky top-0 z-40 bg-[#1E1A18] py-5 px-6 text-center shadow-md">
+    <div className="min-h-screen bg-[#F5EFE6] font-sans text-[#211C1A]">
+      <div className="sticky top-0 z-40 bg-[#211C1A] py-5 px-6 text-center shadow-md">
         <h1 className="text-lg md:text-xl font-serif uppercase tracking-widest text-[#C8A35F]">Mariana Thomaz Carmona</h1>
         <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.2em] mt-1 flex items-center justify-center gap-1.5">
           <ShieldCheck size={12} /> Leitura e Assinatura de Contrato
@@ -163,36 +163,36 @@ export default function SignContractPage() {
       </div>
 
       <main className="mx-auto w-full max-w-5xl px-3 py-5 md:px-6 md:py-10">
-        <div className="mb-4 border border-[#E9DEC9] bg-[#FCFAF6] px-5 py-4 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5A1F2B]">Antes de assinar</p>
+        <div className="mb-4 border border-[#E8DCCB] bg-[#F8F3EC] px-5 py-4 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#641C2C]">Antes de assinar</p>
           <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
             Leia o contrato completo abaixo. Ao final do documento, faça sua assinatura no quadro indicado.
           </p>
         </div>
 
-        <section className="overflow-hidden border border-[#ECE7DD] bg-white shadow-sm">
+        <section className="overflow-hidden border border-[#ECE7DD] bg-brand-surface shadow-sm">
           <div
             dangerouslySetInnerHTML={{ __html: contract.content }}
             className="contract-content-wrapper overflow-x-auto p-3 md:p-8"
           />
         </section>
 
-        <section className="mt-6 border border-[#ECE7DD] bg-white p-5 md:p-8 shadow-sm">
+        <section className="mt-6 border border-[#ECE7DD] bg-brand-surface p-5 md:p-8 shadow-sm">
           <div className="text-center mb-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5A1F2B]">Confirmação de Contrato</p>
-            <h2 className="mt-2 text-xl md:text-2xl font-serif text-[#1E1A18]">Assinatura da paciente</h2>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#641C2C]">Confirmação de Contrato</p>
+            <h2 className="mt-2 text-xl md:text-2xl font-serif text-[#211C1A]">Assinatura da paciente</h2>
             <p className="text-sm text-[#64748B] mt-2 leading-relaxed">
               Utilize o dedo ou uma caneta touch para assinar no quadro em branco abaixo.
             </p>
           </div>
 
           <div className="mx-auto max-w-xl">
-            <div className="mb-6 border border-[#D8C4AE] bg-[#F7F2EA] p-4 text-sm leading-relaxed text-[#3F342F]">
+            <div className="mb-6 border border-[#D8C4AD] bg-[#F5EFE6] p-4 text-sm leading-relaxed text-[#3F342F]">
               {CONTRACT_ACCEPTANCE_TEXT}
             </div>
 
             <div className="flex justify-between items-end mb-2 px-1">
-              <span className="text-[10px] font-bold text-[#96A4C1] uppercase tracking-widest">Sua Assinatura</span>
+              <span className="text-[10px] font-bold text-[#A18C7C] uppercase tracking-widest">Sua Assinatura</span>
               <button
                 type="button"
                 onClick={handleClear}
@@ -202,10 +202,10 @@ export default function SignContractPage() {
               </button>
             </div>
 
-            <div className="bg-white border-2 border-dashed border-[#5A1F2B]/50 rounded-xl shadow-inner overflow-hidden h-64 touch-none">
+            <div className="bg-brand-surface border-2 border-dashed border-[#641C2C]/50 rounded-xl shadow-inner overflow-hidden h-64 touch-none">
               <SignatureCanvas
                 ref={sigCanvas}
-                penColor="#1E1A18"
+                penColor="#211C1A"
                 canvasProps={{ className: "w-full h-full" }}
               />
             </div>
@@ -214,12 +214,12 @@ export default function SignContractPage() {
               type="button"
               onClick={handleSave}
               disabled={loading}
-              className="mt-6 w-full bg-[#1E1A18] hover:bg-[#5A1F2B] text-white py-4 rounded-xl text-[12px] font-bold uppercase tracking-widest transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-70"
+              className="mt-6 w-full bg-[#211C1A] hover:bg-[#641C2C] text-white py-4 rounded-xl text-[12px] font-bold uppercase tracking-widest transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-70"
             >
               {loading ? "Enviando de forma segura..." : <><CheckCircle size={18} /> Confirmar Assinatura</>}
             </button>
 
-            <p className="mt-4 text-center text-[10px] leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 text-center text-[10px] leading-relaxed text-[#A18C7C]">
               Ao confirmar, a assinatura será vinculada a este contrato e registrada no sistema.
             </p>
           </div>

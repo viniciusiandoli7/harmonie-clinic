@@ -43,7 +43,7 @@ function severityClass(severity: NotificationItem["severity"]) {
   if (severity === "warning") return "border-brand-warning/25 bg-brand-warning/[.12] text-brand-warning";
   if (severity === "success") return "border-brand-success/20 bg-brand-success/10 text-brand-success";
   if (severity === "info") return "border-brand-primary/15 bg-brand-primary/[.08] text-brand-primary";
-  return "border-[rgba(90,31,43,.10)] bg-brand-background-secondary/25 text-brand-text/60";
+  return "border-brand-champagne/70 bg-brand-background-secondary/25 text-brand-text/60";
 }
 
 function IconForNotification({ item }: { item: NotificationItem }) {
@@ -133,59 +133,59 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="relative grid h-12 w-12 place-items-center rounded-full border border-[rgba(90,31,43,.12)] bg-brand-surface text-brand-primary shadow-card transition hover:bg-[rgba(90,31,43,.08)]"
+        className="relative grid h-12 w-12 place-items-center rounded-full border border-brand-champagne/70 bg-brand-surface text-brand-primary shadow-card transition hover:bg-[rgba(100,28,44,.08)]"
         aria-label={unreadCount > 0 ? `${unreadCount} notificações não lidas` : "Notificações"}
       >
         <Bell size={19} strokeWidth={1.7} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-danger px-1.5 text-[10px] font-black text-brand-background ring-2 ring-brand-background">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-danger px-1.5 text-[10px] font-semibold text-brand-background ring-2 ring-brand-background">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-3 w-[min(92vw,430px)] overflow-hidden rounded-[28px] border border-[rgba(90,31,43,.14)] bg-brand-surface shadow-[0_24px_80px_rgba(63,22,32,.18)]">
-          <div className="flex items-start justify-between gap-4 border-b border-[rgba(90,31,43,.10)] px-5 py-4">
+        <div className="absolute right-0 z-50 mt-3 w-[min(92vw,430px)] overflow-hidden rounded-[10px] border border-brand-champagne/70 bg-brand-surface shadow-[0_24px_80px_rgba(57,21,29,.18)]">
+          <div className="flex items-start justify-between gap-4 border-b border-brand-champagne/70 px-5 py-4">
             <div>
               <p className="micro-label mb-1">Central da clínica</p>
               <h3 className="text-[26px] leading-none">Notificações</h3>
-              <p className="mt-2 text-[12px] leading-5 text-brand-text/58">
+              <p className="mt-2 text-[12px] leading-5 text-brand-text/80">
                 Atividades recentes, retornos, financeiro e alertas operacionais.
               </p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-full p-2 text-brand-text/45 transition hover:bg-[rgba(90,31,43,.08)] hover:text-brand-primary" aria-label="Fechar notificações">
+            <button type="button" onClick={() => setOpen(false)} className="rounded-full p-2 text-brand-taupe transition hover:bg-[rgba(100,28,44,.08)] hover:text-brand-primary" aria-label="Fechar notificações">
               <X size={16} />
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-b border-[rgba(90,31,43,.08)] px-5 py-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-text/48">
+          <div className="flex items-center justify-between gap-3 border-b border-brand-champagne/70 px-5 py-3">
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-taupe">
               {unreadCount > 0 ? `${unreadCount} não lida${unreadCount > 1 ? "s" : ""}` : "Tudo em dia"}
             </span>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={loadNotifications} className="rounded-full p-2 text-brand-primary transition hover:bg-[rgba(90,31,43,.08)]" title="Atualizar notificações">
+              <button type="button" onClick={loadNotifications} className="rounded-full p-2 text-brand-primary transition hover:bg-[rgba(100,28,44,.08)]" title="Atualizar notificações">
                 <RefreshCcw size={14} className={loading ? "animate-spin" : ""} />
               </button>
-              <button type="button" onClick={markAllAsRead} className="inline-flex items-center gap-2 rounded-full border border-[rgba(90,31,43,.12)] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-primary transition hover:bg-[rgba(90,31,43,.08)]">
+              <button type="button" onClick={markAllAsRead} className="inline-flex items-center gap-2 rounded-full border border-brand-champagne/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-primary transition hover:bg-[rgba(100,28,44,.08)]">
                 <CheckCheck size={13} /> Marcar lidas
               </button>
             </div>
           </div>
 
           <div className="max-h-[520px] overflow-y-auto p-3">
-            {error && <div className="rounded-2xl border border-brand-danger/18 bg-brand-danger/[.08] p-4 text-[13px] text-brand-danger">{error}</div>}
+            {error && <div className="rounded-md border border-brand-danger/18 bg-brand-danger/[.08] p-4 text-[13px] text-brand-danger">{error}</div>}
 
             {!error && items.length === 0 && !loading && (
-              <div className="rounded-3xl border border-[rgba(90,31,43,.10)] bg-brand-background/55 p-6 text-center">
+              <div className="rounded-[10px] border border-brand-champagne/70 bg-brand-background/55 p-6 text-center">
                 <p className="font-serif text-2xl text-brand-strong">Nenhuma notificação agora.</p>
-                <p className="mt-2 text-[13px] leading-5 text-brand-text/58">Quando houver atividade, retorno, parcela vencida ou alerta de estoque, aparecerá aqui.</p>
+                <p className="mt-2 text-[13px] leading-5 text-brand-text/80">Quando houver atividade, retorno, parcela vencida ou alerta de estoque, aparecerá aqui.</p>
               </div>
             )}
 
             {loading && items.length === 0 && (
               <div className="space-y-3">
-                {[1, 2, 3].map((item) => <div key={item} className="h-20 animate-pulse rounded-3xl bg-brand-background-secondary/30" />)}
+                {[1, 2, 3].map((item) => <div key={item} className="h-20 animate-pulse rounded-[10px] bg-brand-background-secondary/30" />)}
               </div>
             )}
 
@@ -193,8 +193,8 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
               {items.map((item) => {
                 const unread = !readIds.includes(item.id);
                 const content = (
-                  <div className={`group flex gap-3 rounded-3xl border p-3 transition hover:bg-[rgba(90,31,43,.045)] ${unread ? "border-[rgba(90,31,43,.18)] bg-brand-background/78" : "border-transparent bg-transparent"}`}>
-                    <div className={`mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-2xl border ${severityClass(item.severity)}`}>
+                  <div className={`group flex gap-3 rounded-[10px] border p-3 transition hover:bg-[rgba(100,28,44,.045)] ${unread ? "border-[rgba(100,28,44,.18)] bg-brand-background/78" : "border-transparent bg-transparent"}`}>
+                    <div className={`mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-md border ${severityClass(item.severity)}`}>
                       <IconForNotification item={item} />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -205,7 +205,7 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
                         </div>
                         {unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-danger" />}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-brand-text/62">{item.message}</p>
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-brand-text/80">{item.message}</p>
                       <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/38">{formatRelative(item.dueAt || item.createdAt)}</p>
                     </div>
                   </div>

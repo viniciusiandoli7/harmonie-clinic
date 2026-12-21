@@ -44,7 +44,7 @@ function GoalBar({ value, goals }: { value: number; goals: Goal[] }) {
       <div className="relative h-2.5 overflow-hidden rounded-full bg-[#F1EBE2]">
         <div className="h-full rounded-full bg-brand-primary transition-all" style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
       </div>
-      <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-semibold text-brand-text/55">
+      <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-semibold text-brand-text/80">
         {goals.map((g) => (
           <span key={g.key} className={value >= g.value ? "text-emerald-700" : ""}>
             {value >= g.value ? "✓ " : ""}
@@ -58,29 +58,29 @@ function GoalBar({ value, goals }: { value: number; goals: Goal[] }) {
 
 function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: Seller; goals: Goal[]; adjustment?: { amount: string; notes: string }; onAdjust?: (v: { amount: string; notes: string }) => void; isAdmin: boolean }) {
   return (
-    <div className="rounded-md border border-[rgba(90,31,43,.10)] bg-[#FDFBF8] p-5">
+    <div className="rounded-md border border-brand-champagne/70 bg-[#FDFBF8] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-primary/70">Vendedora</p>
           <h3 className="font-serif text-2xl text-brand-strong">{seller.sellerName}</h3>
         </div>
         <div className="text-right">
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-text/55">Total estimado</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-text/80">Total estimado</p>
           <p className="font-serif text-3xl text-brand-primary">{brl(seller.total)}</p>
         </div>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/55">Faturamento elegível</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/80">Faturamento elegível</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{brl(seller.eligible)}</p>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/55">Comissão ({pct(seller.rate)})</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/80">Comissão ({pct(seller.rate)})</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{brl(seller.commission)}</p>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/55">Bônus</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-text/80">Bônus</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{brl(seller.bonusTotal)}</p>
         </div>
       </div>
@@ -102,8 +102,8 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
           ["Consultas pagantes", seller.paidConsultations],
           ["Feedbacks válidos", seller.feedbacks],
         ].map(([label, value]) => (
-          <div key={String(label)} className="rounded-sm bg-white p-3">
-            <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-brand-text/50">{label}</p>
+          <div key={String(label)} className="rounded-sm bg-brand-surface p-3">
+            <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-brand-taupe">{label}</p>
             <p className="mt-1 text-base font-semibold tabular-nums">{value}</p>
           </div>
         ))}
@@ -124,7 +124,7 @@ function SellerCard({ seller, goals, adjustment, onAdjust, isAdmin }: { seller: 
       )}
 
       {isAdmin && onAdjust && (
-        <div className="mt-4 grid gap-3 border-t border-[rgba(90,31,43,.08)] pt-4 sm:grid-cols-[160px_1fr]">
+        <div className="mt-4 grid gap-3 border-t border-brand-champagne/70 pt-4 sm:grid-cols-[160px_1fr]">
           <div>
             <label>Ajuste (R$)</label>
             <input type="number" step="0.01" value={adjustment?.amount ?? ""} onChange={(e) => onAdjust({ amount: e.target.value, notes: adjustment?.notes ?? "" })} className={inputClass} placeholder="-150,00" />
@@ -215,7 +215,7 @@ export default function CommissionPanel({ month }: { month: string }) {
             <div className="relative h-2.5 overflow-hidden rounded-full bg-[#F1EBE2]">
               <div className="h-full rounded-full bg-brand-primary" style={{ width: `${data.collectivePct || 0}%` }} />
             </div>
-            <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-semibold text-brand-text/55">
+            <div className="mt-2 flex flex-wrap justify-between gap-2 text-[10px] font-semibold text-brand-text/80">
               {data.goals.collective.map((g) => (
                 <span key={g.key} className={g.reached ? "text-emerald-700" : ""}>
                   {g.reached ? "✓ " : ""}
@@ -264,7 +264,7 @@ export default function CommissionPanel({ month }: { month: string }) {
           <button type="button" disabled={saving} onClick={closeMonth} className={buttonPrimary}>
             <CheckCircle2 size={14} /> {closed ? "Validar novamente" : "Validar comissões do mês"}
           </button>
-          <p className="max-w-xl text-right text-[11px] text-brand-text/55">
+          <p className="max-w-xl text-right text-[11px] text-brand-text/80">
             Base: parcelas pagas no mês das vendas de cada vendedora (valor após desconto, antes de taxas). Estornos de meses anteriores entram como ajuste.
           </p>
         </div>

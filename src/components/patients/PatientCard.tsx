@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useCallback, memo } from "react";
-import { MoreHorizontal, Phone, Mail, CalendarDays, Edit3, MessageCircle, Trash2 } from "lucide-react";
+import { MoreHorizontal, Phone, Edit3, MessageCircle, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-// Removi o import do Modal daqui para evitar conflito de CSS
-const PatientCard = memo(({ p, onOpenSale }: { p: any, onOpenSale: (p: any) => void }) => {
+const PatientCard = memo(({ p, onOpenSale }: { p: any; onOpenSale: (p: any) => void }) => {
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const inactive = p.isActive === false;
 
   const handleNavigate = useCallback(() => {
     router.push(`/patients/${p.id}`);
@@ -19,107 +19,117 @@ const PatientCard = memo(({ p, onOpenSale }: { p: any, onOpenSale: (p: any) => v
     setIsMenuOpen((prev) => !prev);
   }, []);
 
-  const handleEdit = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    router.push(`/patients/${p.id}/edit`);
-  }, [router, p.id]);
+  const handleEdit = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      router.push(`/patients/${p.id}/edit`);
+    },
+    [router, p.id],
+  );
 
-  const handleWhatsApp = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!p.phone) return alert("Paciente sem telefone.");
-    const cleanPhone = p.phone.replace(/\D/g, "");
-    window.open(`https://api.whatsapp.com/send?phone=55${cleanPhone}`, "_blank");
-  }, [p.phone]);
+  const handleWhatsApp = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (!p.phone) return alert("Paciente sem telefone.");
+      const cleanPhone = p.phone.replace(/\D/g, "");
+      window.open(`https://api.whatsapp.com/send?phone=55${cleanPhone}`, "_blank");
+    },
+    [p.phone],
+  );
 
-  const handleDelete = useCallback(async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (confirm(`Excluir ficha de ${p.name}?`)) {
-      const res = await fetch(`/api/patients/${p.id}`, { method: "DELETE" });
-      if (res.ok) window.location.reload();
-    }
-  }, [p.id, p.name]);
+  const handleDelete = useCallback(
+    async (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (confirm(`Excluir ficha de ${p.name}?`)) {
+        const res = await fetch(`/api/patients/${p.id}`, { method: "DELETE" });
+        if (res.ok) window.location.reload();
+      }
+    },
+    [p.id, p.name],
+  );
+
+  const initials = String(p.name || "?")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w: string) => w[0])
+    .join("")
+    .toUpperCase();
+  const since = p.createdAt ? new Date(p.createdAt).toLocaleDateString("pt-BR", { month: "short", year: "numeric" }) : null;
 
   return (
-    <div 
+    <div
+      role="link"
+      tabIndex={0}
       onClick={handleNavigate}
-      className="group bg-white border border-[#EEECE7] p-7 transition-all duration-200 hover:border-[#C5A059]/40 hover:shadow-md rounded-sm relative cursor-pointer will-change-transform"
+      onKeyDown={(e) => e.key === "Enter" && handleNavigate()}
+      className={`card group relative flex cursor-pointer flex-col p-5 ${inactive ? "opacity-70" : ""}`}
     >
-      <div className="flex justify-between items-start mb-6">
-        <div className="h-14 w-14 flex items-center justify-center border border-[#EEECE7] bg-[#FCFAF6] text-2xl font-serif text-[#C5A059] rounded-none shadow-sm transition-colors group-hover:border-[#C5A059]">
-          {p.name[0]}
+      <div className="flex items-start gap-4">
+        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-brand-champagne bg-brand-background font-serif text-[18px] text-brand-primary">
+          {initials}
         </div>
-        
-        <div className="flex flex-col items-end gap-2">
-          <span className={`px-2.5 py-1 text-[8px] font-bold uppercase tracking-widest border ${p.isActive === false ? 'text-gray-400 border-[#EEECE7]' : 'text-[#C5A059] border-[#C5A059] bg-[#FCFAF6]'}`}>
-            {p.isActive === false ? "Inativo" : "Ativo"}
-          </span>
-
-          <div className="relative">
-            <button 
-              onClick={handleMenuToggle}
-              className="text-gray-300 hover:text-[#1A1A1A] p-1 transition-colors"
-            >
-              <MoreHorizontal size={18}/>
-            </button>
-
-            {isMenuOpen && (
-              <>
-                <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setIsMenuOpen(false)} />
-                <div className="absolute right-0 mt-2 w-44 bg-white border border-[#EEECE7] shadow-xl z-50 py-2 animate-in fade-in zoom-in duration-100">
-                  <button onClick={handleEdit} className="flex items-center gap-3 w-full px-4 py-2 text-[9px] font-bold uppercase tracking-widest text-gray-600 hover:bg-[#FCFAF6]">
-                    <Edit3 size={12} className="text-[#C5A059]" /> Editar Dados
-                  </button>
-                  <button onClick={handleWhatsApp} className="flex items-center gap-3 w-full px-4 py-2 text-[9px] font-bold uppercase tracking-widest text-gray-600 hover:bg-[#FCFAF6]">
-                    <MessageCircle size={12} className="text-green-500" /> WhatsApp
-                  </button>
-                  <div className="h-px bg-[#F5F5F5] my-1" />
-                  <button onClick={handleDelete} className="flex items-center gap-3 w-full px-4 py-2 text-[9px] font-bold uppercase tracking-widest text-red-500 hover:bg-red-50">
-                    <Trash2 size={12} /> Excluir
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate font-serif text-[22px] leading-tight text-brand-strong transition-colors group-hover:text-brand-primary">{p.name}</h3>
+          <p className="mt-1 flex items-center gap-1.5 text-[13px] text-brand-text">
+            <Phone size={13} className="text-brand-taupe" /> {p.phone || "Sem telefone"}
+          </p>
         </div>
-      </div>
-
-      <h3 className="text-[20px] font-serif mb-1 text-[#1A1A1A] group-hover:text-[#C5A059] transition-colors uppercase tracking-tight">{p.name}</h3>
-      
-      <div className="text-[11px] text-[#94A3B8] font-semibold mb-6 flex items-center gap-2">
-        <Phone size={12} className="text-[#C5A059]" /> {p.phone || "N/A"}
-      </div>
-
-      <div className="grid grid-cols-2 gap-4 pt-5 border-t border-[#F5F5F5]">
-        <div className="flex items-center gap-3 overflow-hidden">
-           <Mail size={14} className="text-[#C5A059] shrink-0" />
-           <div className="min-w-0">
-              <p className="text-[8px] font-bold text-[#BBB] uppercase mb-1">E-mail</p>
-              <p className="text-[10px] font-medium text-[#1A1A1A] truncate">{p.email || "—"}</p>
-           </div>
-        </div>
-        <div className="flex items-center gap-3 justify-end text-right">
-           <CalendarDays size={14} className="text-[#C5A059] shrink-0" />
-           <div>
-              <p className="text-[8px] font-bold text-[#BBB] uppercase mb-1">Desde</p>
-              <p className="text-[10px] font-medium text-[#1A1A1A]">
-                {p.createdAt ? new Date(p.createdAt).toLocaleDateString('pt-BR', {month: 'short', year: 'numeric'}) : "—"}
-              </p>
-           </div>
+        <div className="relative">
+          <button onClick={handleMenuToggle} className="rounded p-1.5 text-brand-taupe transition-colors hover:bg-brand-primary/5 hover:text-brand-primary" aria-label={`Mais ações para ${p.name}`}>
+            <MoreHorizontal size={18} />
+          </button>
+          {isMenuOpen && (
+            <>
+              <div
+                className="fixed inset-0 z-40"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsMenuOpen(false);
+                }}
+              />
+              <div className="absolute right-0 z-50 mt-1 w-44 rounded-md border border-brand-champagne bg-brand-surface py-1 text-[13px] shadow-[0_8px_24px_rgba(57,21,29,.10)]">
+                <button onClick={handleEdit} className="flex w-full items-center gap-2.5 px-3 py-2 text-brand-strong hover:bg-brand-primary/5">
+                  <Edit3 size={14} className="text-brand-taupe" /> Editar dados
+                </button>
+                <button onClick={handleWhatsApp} className="flex w-full items-center gap-2.5 px-3 py-2 text-brand-strong hover:bg-brand-primary/5">
+                  <MessageCircle size={14} className="text-brand-taupe" /> WhatsApp
+                </button>
+                <div className="my-1 h-px bg-brand-champagne/60" />
+                <button onClick={handleDelete} className="flex w-full items-center gap-2.5 px-3 py-2 text-brand-ruby hover:bg-brand-ruby/5">
+                  <Trash2 size={14} /> Excluir ficha
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
-      <div className="mt-8 flex gap-2 pt-6 border-t border-[#F5F5F5] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-        <button 
-          onClick={(e) => { e.stopPropagation(); handleNavigate(); }}
-          className="flex-1 bg-white text-[#1A1A1A] py-2.5 text-[9px] font-bold uppercase tracking-widest border border-[#EEECE7] hover:bg-[#1A1A1A] hover:text-white transition-colors"
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-brand-taupe">
+        {inactive && <span className="text-brand-ruby">Inativa</span>}
+        {p.crmSource && <span>Veio por {p.crmSource}</span>}
+        {since && <span>Desde {since}</span>}
+        {p.email && <span className="min-w-0 truncate">{p.email}</span>}
+      </div>
+
+      <div className="mt-5 flex gap-2 border-t border-brand-champagne/60 pt-4">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            handleNavigate();
+          }}
+          className="btn-secondary h-9 flex-1 px-3"
         >
-          Abrir Ficha
+          Abrir ficha
         </button>
-        <button 
-          onClick={(e) => { e.stopPropagation(); onOpenSale(p); }}
-          className="flex-1 bg-[#C5A059] text-white py-2.5 text-[9px] font-bold uppercase tracking-widest shadow-sm hover:bg-[#1A1A1A] transition-colors"
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenSale(p);
+          }}
+          className="btn-primary h-9 flex-1 px-3"
         >
-          Fechar Venda
+          Fechar venda
         </button>
       </div>
     </div>

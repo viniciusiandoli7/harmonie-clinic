@@ -94,24 +94,24 @@ export default function MarketingStudioPage() {
   }, [layers, selectedId]);
 
   return (
-    <div className="flex h-screen bg-[#F0F0F0] overflow-hidden font-sans antialiased text-[#1E1A18]"
+    <div className="flex h-screen bg-[#F0F0F0] overflow-hidden font-sans antialiased text-[#211C1A]"
          onMouseMove={handleMouseMove}
          onMouseUp={() => setDraggingId(null)}>
       
       {/* 1. SIDEBAR DE CONTROLE (MARIANA STYLE) */}
-      <aside className="w-[360px] bg-white border-r border-[#EEECE7] flex flex-col z-20 shadow-xl">
-        <div className="p-8 border-b border-[#F7F2EA]">
-          <p className="text-[10px] font-bold tracking-[0.4em] text-[#5A1F2B] uppercase italic">Creative Studio</p>
+      <aside className="w-[360px] bg-brand-surface border-r border-[#E8DCCB] flex flex-col z-20 shadow-xl">
+        <div className="p-8 border-b border-[#F5EFE6]">
+          <p className="text-[10px] font-bold tracking-[0.4em] text-[#641C2C] uppercase italic">Creative Studio</p>
           <h1 className="text-3xl font-serif mt-1italic">Marketing</h1>
         </div>
 
         <div className="flex-1 overflow-y-auto p-8 space-y-10 scrollbar-thin">
-          <section className="rounded-3xl border border-[rgba(90,31,43,.12)] bg-[#F7F2EA]/70 p-5">
-            <HeaderField icon={<Focus size={14} className="text-[#5A1F2B]" />} label="Indicadores Mensais" />
+          <section className="rounded-[10px] border border-brand-champagne/70 bg-[#F5EFE6]/70 p-5">
+            <HeaderField icon={<Focus size={14} className="text-[#641C2C]" />} label="Indicadores Mensais" />
             <div className="grid grid-cols-2 gap-3">
               {Object.entries(monthlyIndicators).map(([key, value]) => (
                 <label key={key} className="block">
-                  <span className="mb-1 block text-[8px] font-bold uppercase tracking-[0.16em] text-[#5B3A2E]/55">{key.replace(/([A-Z])/g, " $1")}</span>
+                  <span className="mb-1 block text-[8px] font-bold uppercase tracking-[0.16em] text-[#594438]/55">{key.replace(/([A-Z])/g, " $1")}</span>
                   <input
                     type="number"
                     value={value}
@@ -121,21 +121,21 @@ export default function MarketingStudioPage() {
                 </label>
               ))}
             </div>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#D8C4AE]/45">
-              <div className="h-full rounded-full bg-[#5A1F2B]" style={{ width: `${Math.min(100, monthlyIndicators.fechamentos * 10)}%` }} />
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#D8C4AD]/45">
+              <div className="h-full rounded-full bg-[#641C2C]" style={{ width: `${Math.min(100, monthlyIndicators.fechamentos * 10)}%` }} />
             </div>
           </section>
 
           {/* Gerador de Imagem */}
           <section>
-            <HeaderField icon={<Sparkles size={14} className="text-[#5A1F2B]" />} label="AI Visual Engine" />
+            <HeaderField icon={<Sparkles size={14} className="text-[#641C2C]" />} label="AI Visual Engine" />
             <textarea 
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Descreva a estética da imagem... (Ex: Luxo minimalista, luz dourada, tons pastéis)"
-              className="w-full p-4 bg-[#F7F2EA] border border-[#E9DEC9] text-[12px] outline-none min-h-[110px] focus:border-[#5A1F2B] transition-colors resize-none italic"
+              className="w-full p-4 bg-[#F5EFE6] border border-[#E8DCCB] text-[12px] outline-none min-h-[110px] focus:border-[#641C2C] transition-colors resize-none italic"
             />
-            <button className="w-full mt-4 bg-[#1E1A18] text-white py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-[#5A1F2B] transition-all flex items-center justify-center gap-2 group shadow-md">
+            <button className="w-full mt-4 bg-[#211C1A] text-white py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-[#641C2C] transition-all flex items-center justify-center gap-2 group shadow-md">
               <Wand2 size={14} className="group-hover:animate-pulse" /> Gerar Arte com IA
             </button>
           </section>
@@ -151,16 +151,16 @@ export default function MarketingStudioPage() {
 
           {/* PROPRIEDADES CONTEXTUAIS (SÓ APARECE SE ALGO FOR SELECIONADO) */}
           {selectedLayer && (
-             <section className="pt-8 border-t border-[#F7F2EA] space-y-6 animate-in fade-in slide-in-from-top-4 duration-300">
+             <section className="pt-8 border-t border-[#F5EFE6] space-y-6 animate-in fade-in slide-in-from-top-4 duration-300">
                 <HeaderField icon={<Palette size={14} />} label="Propriedades do Elemento" />
                 
                 {selectedLayer.type === 'image' && (
                   <div className="space-y-4">
                      <div className="space-y-2">
-                        <label className="text-[9px] font-bold uppercase text-gray-400">Escala da Foto</label>
+                        <label className="text-[9px] font-bold uppercase text-brand-taupe">Escala da Foto</label>
                         <div className="flex items-center gap-4">
-                           <input type="range" min="50" max="250" value={selectedLayer.scale} onChange={(e) => updateLayer(selectedLayer.id, { scale: Number(e.target.value) })} className="w-full accent-[#5A1F2B] h-1" />
-                           <span className="text-xs font-mono text-[#5A1F2B]">{selectedLayer.scale}%</span>
+                           <input type="range" min="50" max="250" value={selectedLayer.scale} onChange={(e) => updateLayer(selectedLayer.id, { scale: Number(e.target.value) })} className="w-full accent-[#641C2C] h-1" />
+                           <span className="text-xs font-mono text-[#641C2C]">{selectedLayer.scale}%</span>
                         </div>
                      </div>
                      <button onClick={() => updateLayer(selectedLayer.id, { src: null })} className="w-full flex items-center justify-center gap-2 py-3 border border-red-200 text-red-500 text-[9px] font-bold uppercase tracking-widest hover:bg-red-50 rounded-sm">
@@ -171,23 +171,23 @@ export default function MarketingStudioPage() {
 
                 {selectedLayer.text !== undefined && (
                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold uppercase text-gray-400">Conteúdo do Texto</label>
-                      <input type="text" value={selectedLayer.text} onChange={(e) => updateLayer(selectedLayer.id, { text: e.target.value })} className="w-full border-b border-[#EEE] py-2 text-sm outline-none focus:border-[#5A1F2B]" />
+                      <label className="text-[9px] font-bold uppercase text-brand-taupe">Conteúdo do Texto</label>
+                      <input type="text" value={selectedLayer.text} onChange={(e) => updateLayer(selectedLayer.id, { text: e.target.value })} className="w-full border-b border-[#E8DCCB] py-2 text-sm outline-none focus:border-[#641C2C]" />
                    </div>
                 )}
              </section>
           )}
         </div>
 
-        <div className="p-8 border-t border-[#F7F2EA]">
-          <button onClick={handleExport} className="w-full bg-[#5A1F2B] text-white py-4 text-[11px] font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-lg">
+        <div className="p-8 border-t border-[#F5EFE6]">
+          <button onClick={handleExport} className="w-full bg-[#641C2C] text-white py-4 text-[11px] font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-lg">
             <Download size={15} /> Exportar Ficha de Marketing
           </button>
         </div>
       </aside>
 
       {/* ÁREA CENTRAL: WORKSPACE (MESA DE LUZ SOFISTICADA) */}
-      <main className="flex-1 relative flex flex-col items-center justify-center p-12 bg-[#EAEAEA] bg-[radial-gradient(#5A1F2B_0.5px,transparent_0.5px)] [background-size:24px_24px] [background-opacity:0.05]"
+      <main className="flex-1 relative flex flex-col items-center justify-center p-12 bg-[#EAEAEA] bg-[radial-gradient(#641C2C_0.5px,transparent_0.5px)] [background-size:24px_24px] [background-opacity:0.05]"
             onClick={() => setSelectedId(null)}>
         
         {/* ARTBOARD (O CANVAS) */}
@@ -210,7 +210,7 @@ export default function MarketingStudioPage() {
             if (layer.type === 'image') {
               return (
                 <div key={layer.id}
-                     className={`absolute cursor-move overflow-hidden transition-all duration-300 flex items-center justify-center ${isSelected ? 'ring-2 ring-[#5A1F2B] z-20 shadow-2xl' : 'hover:ring-1 hover:ring-white/10 z-0'}`}
+                     className={`absolute cursor-move overflow-hidden transition-all duration-300 flex items-center justify-center ${isSelected ? 'ring-2 ring-[#641C2C] z-20 shadow-2xl' : 'hover:ring-1 hover:ring-white/10 z-0'}`}
                      style={{ 
                        left: `${layer.x}%`, top: `${layer.y}%`, 
                        transform: 'translate(-50%, -50%)',
@@ -235,7 +235,7 @@ export default function MarketingStudioPage() {
             // --- RENDER TEXTO ---
             return (
               <div key={layer.id}
-                   className={`absolute cursor-move select-none p-3 group transition-all duration-300 ${isSelected ? 'ring-1 ring-[#5A1F2B] bg-black/20' : 'hover:ring-1 hover:ring-white/10'}`}
+                   className={`absolute cursor-move select-none p-3 group transition-all duration-300 ${isSelected ? 'ring-1 ring-[#641C2C] bg-black/20' : 'hover:ring-1 hover:ring-white/10'}`}
                    style={{ 
                      left: `${layer.x}%`, top: `${layer.y}%`, 
                      transform: 'translate(-50%, -50%)',
@@ -252,12 +252,12 @@ export default function MarketingStudioPage() {
                   style={{
                     fontFamily: layer.italic ? 'Georgia, serif' : 'sans-serif',
                     fontSize: `${layer.fontSize}px`,
-                    color: layer.type === 'cta' ? '#5A1F2B' : 'white',
+                    color: layer.type === 'cta' ? '#641C2C' : 'white',
                     fontWeight: layer.type === 'logo' || layer.type === 'cta' ? '600' : 'normal',
                     letterSpacing: layer.type === 'logo' || layer.type === 'cta' ? '0.4em' : 'normal',
                     textTransform: layer.type === 'logo' || layer.type === 'cta' ? 'uppercase' : 'none',
                     fontStyle: layer.italic ? 'italic' : 'normal',
-                    border: layer.type === 'cta' ? '1px solid #5A1F2B' : 'none',
+                    border: layer.type === 'cta' ? '1px solid #641C2C' : 'none',
                     padding: layer.type === 'cta' ? '10px 20px' : '0',
                   }}
                 >
@@ -269,7 +269,7 @@ export default function MarketingStudioPage() {
         </div>
         
         {/* INSTRUÇÃO PREMIUM */}
-        <div className="mt-12 flex items-center gap-3 text-[10px] text-[#96A4C1] uppercase tracking-[0.3em] font-bold opacity-70">
+        <div className="mt-12 flex items-center gap-3 text-[10px] text-[#A18C7C] uppercase tracking-[0.3em] font-bold opacity-70">
            <MousePointer2 size={12} /> Clique nos elementos para editar • Arraste para compor
         </div>
       </main>
@@ -281,7 +281,7 @@ export default function MarketingStudioPage() {
 
 function HeaderField({ icon, label }: any) {
   return (
-    <div className="flex items-center gap-2 mb-4 text-[#96A4C1]">
+    <div className="flex items-center gap-2 mb-4 text-[#A18C7C]">
       {icon}
       <h3 className="text-[10px] font-bold uppercase tracking-[0.2em]">{label}</h3>
     </div>
@@ -290,14 +290,14 @@ function HeaderField({ icon, label }: any) {
 
 function FormatBtn({ active, label, onClick }: any) {
   return (
-    <button onClick={onClick} className={`py-3 text-[10px] font-black uppercase tracking-widest border transition-all rounded-sm ${active ? 'bg-[#1E1A18] text-white border-[#1E1A18]' : 'bg-white text-[#96A4C1] border-[#EEE] hover:border-[#5A1F2B]'}`}>
+    <button onClick={onClick} className={`py-3 text-[10px] font-semibold uppercase tracking-widest border transition-all rounded-sm ${active ? 'bg-[#211C1A] text-white border-[#211C1A]' : 'bg-brand-surface text-[#A18C7C] border-[#E8DCCB] hover:border-[#641C2C]'}`}>
       {label}
     </button>
   );
 }
 
 function SelectionHandles() {
-  const handleStyle = "absolute w-2 h-2 bg-[#5A1F2B] z-30";
+  const handleStyle = "absolute w-2 h-2 bg-[#641C2C] z-30";
   return (
     <>
       <div className={`${handleStyle} -top-1 -left-1`} />

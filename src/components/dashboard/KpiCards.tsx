@@ -25,7 +25,7 @@ function KpiCard({
   highlight?: string;
 }) {
   return (
-    <div className="border border-[#ECE7DD] bg-white p-8 shadow-sm">
+    <div className="border border-[#ECE7DD] bg-brand-surface p-8 shadow-sm">
       <div className="mb-6 flex items-start justify-between">
         <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E8DDC8] text-[#C8A35F]">
           $

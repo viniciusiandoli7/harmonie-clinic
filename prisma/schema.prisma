@@ -955,6 +955,31 @@ model CommissionClosing {
   @@index([month])
 }
 
+/// Fechamento diário da comercial (substitui a mensagem de "fechamento do dia" no WhatsApp).
+model DailyReport {
+  id             String    @id @default(uuid())
+  sellerId       String?
+  sellerName     String
+  date           String // YYYY-MM-DD (dia do relatório, fuso de São Paulo)
+  cycleStart     DateTime?
+  cycleEnd       DateTime?
+  cycleGoal      Float?
+  videoPosted    Boolean   @default(false)
+  newContacts    Int       @default(0)
+  recoveryCalls  String?   @db.Text // ligações de repescagem
+  broadcastDone  Boolean   @default(false) // disparo de mensagens do plano anual
+  broadcastNotes String?   @db.Text // quem respondeu ao disparo
+  pendingJson    Json? // [{ text, done }]
+  notes          String?   @db.Text // recados para o grupo / observações
+  summaryJson    Json? // retrato automático do dia (agendamentos, vendas, meta)
+  submittedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
+
+  @@unique([sellerName, date])
+  @@index([date])
+}
+
 // -----------------------------------------
 // ENUMS (PADRONIZAÇÃO)
 // -----------------------------------------

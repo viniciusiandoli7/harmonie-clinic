@@ -176,10 +176,15 @@ export default function PatientForm({ mode, patient }: Props) {
       const url = mode === "create" ? "/api/patients" : `/api/patients/${patient?.id}`;
       const method = mode === "create" ? "POST" : "PATCH";
 
+      // No editar, o status (ativa/inativa) é controlado só pelo botão
+      // "Inativar/Reativar"; enviar o valor do formulário desfaria a inativação.
+      const { isActive, ...rest } = formData;
+      const payload = mode === "create" ? formData : rest;
+
       const response = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();

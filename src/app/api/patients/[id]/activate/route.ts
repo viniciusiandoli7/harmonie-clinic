@@ -3,10 +3,10 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { activatePatient, getPatientById } from "@/services/patientService";
+import { activatePatient } from "@/services/patientService";
 
 const paramsSchema = z.object({
-  id: z.string().uuid("ID inválido"),
+  id: z.string().min(1, "ID inválido"),
 });
 
 type Ctx = {
@@ -23,15 +23,7 @@ export async function PATCH(_: Request, context: Ctx) {
   try {
     const { id } = paramsSchema.parse(await context.params);
 
-    const patient = await getPatientById(id);
-
-    if (!patient) {
-      return NextResponse.json(
-        { error: "Paciente não encontrado" },
-        { status: 404 }
-      );
-    }
-
+    // Só altera o status; paciente inexistente cai no P2025 abaixo.
     const updated = await activatePatient(id);
 
     return NextResponse.json(updated);
@@ -45,6 +37,7 @@ export async function PATCH(_: Request, context: Ctx) {
       }
     }
 
+    console.error("PATCH /api/patients/[id]/activate error:", error);
     return NextResponse.json(
       { error: "Erro ao reativar paciente" },
       { status: 400 }

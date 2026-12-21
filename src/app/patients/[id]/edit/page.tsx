@@ -74,10 +74,12 @@ export default function EditPatientPage({ params }: PageProps) {
       );
       const data = await response.json();
       if (!response.ok) throw new Error(data?.error || "Erro ao atualizar status");
-      setPatient(data);
+      // Volta para a lista, onde a ficha aparece no filtro certo (ativas/inativas).
+      router.push("/patients");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Erro inesperado");
+      // alert em vez de setError: setError troca o formulário inteiro pela mensagem.
+      alert(err instanceof Error ? err.message : "Erro inesperado");
     } finally {
       setChangingStatus(false);
     }

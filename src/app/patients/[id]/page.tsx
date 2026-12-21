@@ -70,6 +70,7 @@ export default function PatientDetailPage() {
   
   // ESTADOS
   const [activeTab, setActiveTab] = useState("GERAL");
+  const [hasSignedContract, setHasSignedContract] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [patient, setPatient] = useState<any>(null);
   const [appointments, setAppointments] = useState<any[]>([]);
@@ -142,8 +143,9 @@ export default function PatientDetailPage() {
             setImageAuthorizations(imageAuthRes.ok ? await imageAuthRes.json() : []);
           }
         } else if (activeTab === "PRONTUARIO") {
-          const res = await fetch(`/api/patients/${id}/contracts`);
-          if (!cancelled) setContracts(res.ok ? await res.json() : []);
+          const res = await fetch(`/api/patients/${id}/contracts?summary=1`);
+          const summary = res.ok ? await res.json() : [];
+          if (!cancelled) setHasSignedContract(Array.isArray(summary) && summary.some((c: any) => c.status === "SIGNED"));
         } else if (activeTab === "FINANCEIRO") {
           const res = await fetch(`/api/sales?patientId=${id}`);
           if (!cancelled) setSales(res.ok ? await res.json() : []);
@@ -598,7 +600,7 @@ export default function PatientDetailPage() {
               <div className="animate-in fade-in duration-500">
                 <ClinicalEvolutionSection 
                   patient={{ id: patient.id, name: patient.name || "Paciente", phone: patient.phone }} 
-                  contractSignature={contracts.find(c => c.status === "SIGNED")?.signatureImage}
+                  contractSignature={hasSignedContract || contracts.some(c => c.status === "SIGNED") ? "signed" : null}
                 />
               </div>
           )}

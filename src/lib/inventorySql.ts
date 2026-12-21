@@ -32,7 +32,21 @@ function toDateOrNull(value?: string | Date | null) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-export async function ensureInventoryItemExtendedColumns(client: PrismaLike) {
+// Reparo de schema do estoque: roda UMA vez por instância do servidor.
+// Antes executava DDL (ALTER TABLE, que trava a tabela) em toda listagem/edição do estoque.
+let inventorySchemaReady: Promise<void> | null = null;
+
+export function ensureInventoryItemExtendedColumns(client: PrismaLike) {
+  if (!inventorySchemaReady) {
+    inventorySchemaReady = runInventorySchemaRepair(client).catch((error) => {
+      inventorySchemaReady = null;
+      throw error;
+    });
+  }
+  return inventorySchemaReady;
+}
+
+async function runInventorySchemaRepair(client: PrismaLike) {
   await ensureInventorySchema(client);
 
   await client.$executeRawUnsafe(`

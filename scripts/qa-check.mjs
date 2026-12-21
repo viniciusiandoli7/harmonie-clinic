@@ -194,7 +194,9 @@ for (const routeFile of walk(apiRoot, (file) => path.basename(file) === 'route.t
     rel.includes('/api/contracts/[token]/sign/') ||
     rel.includes('/api/evolution-sessions/[id]/sign/');
 
-  if (!isPublic && !read(routeFile).includes('getServerSession')) {
+  const source = read(routeFile);
+  const hasAuth = ['getServerSession', 'requireUser(', 'requireAdmin(', 'getAdminSession('].some((guard) => source.includes(guard));
+  if (!isPublic && !hasAuth) {
     errors.push(`Rota interna sem autenticação explícita: ${rel}`);
   }
 }

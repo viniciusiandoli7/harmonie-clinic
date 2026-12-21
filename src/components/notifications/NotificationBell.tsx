@@ -89,8 +89,18 @@ export default function NotificationBell({ inactiveDays = 90 }: Props) {
 
   useEffect(() => {
     loadNotifications();
-    const interval = window.setInterval(loadNotifications, 60000);
-    return () => window.clearInterval(interval);
+    // Atualiza a cada 2 min e só com a aba visível (antes: a cada 1 min, mesmo em segundo plano).
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") loadNotifications();
+    }, 120000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") loadNotifications();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [inactiveDays]);
 
   useEffect(() => {

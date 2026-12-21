@@ -70,14 +70,20 @@ export async function GET(req: NextRequest) {
   const birthdayLimit = addDays(now, 30);
 
   const [patients, overdueInstallments, lowStockItems, expiringItems, upcomingAppointments, followUpTasks, auditLogs] = await Promise.all([
+    // Só os campos necessários (antes trazia a ficha inteira de 300 pacientes a cada minuto
+    // e ignorava quem estava depois da posição 300 em ordem alfabética).
     prisma.patient.findMany({
       where: { isActive: true },
-      include: {
-        appointments: { orderBy: { date: "desc" }, take: 1 },
-        transactions: { orderBy: { date: "desc" }, take: 1 },
+      select: {
+        id: true,
+        name: true,
+        birthDate: true,
+        createdAt: true,
+        appointments: { orderBy: { date: "desc" }, take: 1, select: { date: true } },
+        transactions: { orderBy: { date: "desc" }, take: 1, select: { date: true } },
       },
       orderBy: { name: "asc" },
-      take: 300,
+      take: 3000,
     }),
     // Parcelas vencidas são informação financeira: somente ADMIN.
     !admin ? Promise.resolve([]) : (prisma as any).financialInstallment.findMany({
@@ -86,9 +92,9 @@ export async function GET(req: NextRequest) {
       orderBy: { dueDate: "asc" },
       take: 20,
     }),
-    prisma.inventoryItem.findMany({ orderBy: { product: "asc" }, take: 200 }).then((all) =>
-      all.filter((item) => item.quantity <= item.minimumQuantity).slice(0, 20)
-    ),
+    prisma.inventoryItem
+      .findMany({ orderBy: { product: "asc" }, take: 500, select: { id: true, product: true, quantity: true, minimumQuantity: true, updatedAt: true, createdAt: true } })
+      .then((all) => all.filter((item) => item.quantity <= item.minimumQuantity).slice(0, 20)),
     prisma.inventoryItem.findMany({
       where: { expiresAt: { not: null, lte: expiringLimit } },
       orderBy: { expiresAt: "asc" },

@@ -827,21 +827,38 @@ function AppointmentCard({ app, onDragStart, compact, onClick, rowPx }: any) {
   // assim fica visível que o horário seguinte da sala está ocupado.
   const top = 2 + (app.offsetRatio || 0) * rowPx;
   const height = Math.max(rowPx * (app.slots || 1) - 4, 24);
+  // O conteúdo se ajusta à altura do card: consulta curta mostra tudo em uma linha;
+  // a partir de ~1h os dados ficam empilhados. Nada é cortado no meio da letra.
+  const roomy = height >= 76;
+  const base = `absolute inset-x-1 bg-brand-surface border border-brand-champagne/70 shadow-sm cursor-move border-l-4 border-l-[#641C2C] ${STATUS_STYLE[app.status] || ""} z-20 transition-all hover:shadow-md hover:border-brand-primary group/card rounded-sm overflow-hidden`;
+  const title = `${app.patientName} • ${app.timeRange}${app.procedureName ? ` • ${app.procedureName}` : ""}${app.createdByName ? ` • agendado por ${app.createdByName}` : ""}`;
+  const handlers = {
+    draggable: true,
+    onDragStart: (e: React.DragEvent) => { e.stopPropagation(); onDragStart(e, app.id); },
+    onClick: (e: React.MouseEvent) => { e.stopPropagation(); onClick(); },
+  };
+
+  if (!roomy) {
+    return (
+      // Coluna estreita (semana, celular): nome e horário um embaixo do outro.
+      // Coluna larga: tudo em uma linha, com procedimento e quem agendou.
+      <div {...handlers} style={{ top, height }} title={title} className={`${base} @container flex items-center`}>
+        <div className={`flex w-full min-w-0 flex-col justify-center gap-0.5 px-1.5 ${compact ? "" : "@min-[300px]:flex-row @min-[300px]:items-center @min-[300px]:gap-2 @min-[300px]:px-2.5"}`}>
+          <span className="truncate text-[12px] font-semibold leading-tight text-brand-strong @min-[300px]:max-w-[45%] @min-[300px]:shrink-0">{app.patientName}</span>
+          <span className="truncate text-[11px] font-semibold leading-tight tabular-nums text-brand-primary @min-[300px]:shrink-0 @min-[300px]:overflow-visible">{app.timeRange}</span>
+          {!compact && app.procedureName && <span className="hidden min-w-0 flex-1 truncate text-[11px] leading-tight text-brand-taupe @min-[300px]:block">{app.procedureName}</span>}
+          {!compact && app.createdByName && <span className="ml-auto hidden max-w-[30%] shrink-0 truncate text-[11px] leading-tight text-brand-taupe @min-[480px]:block">por {app.createdByName}</span>}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div 
-      draggable 
-      onDragStart={e => { e.stopPropagation(); onDragStart(e, app.id); }} 
-      onClick={e => { e.stopPropagation(); onClick(); }}
-      style={{ top, height }}
-      className={`absolute inset-x-1 bg-brand-surface border border-brand-champagne/70 p-2 flex flex-col justify-start shadow-sm cursor-move border-l-4 border-l-[#641C2C] ${STATUS_STYLE[app.status] ||""} z-20 transition-all hover:shadow-md hover:border-brand-primary group/card rounded-sm overflow-hidden`}
-      title={`${app.patientName} • ${app.timeRange}${app.procedureName ? ` • ${app.procedureName}` : ""}${app.createdByName ? ` • agendado por ${app.createdByName}` : ""}`}
-    >
-      <p className="micro-label text-brand-strong font-semibold truncate">{app.patientName}</p>
-      <p className="text-brand-primary text-[11px] font-semibold mt-0.5">{app.timeRange}</p>
-      {!compact && <p className="micro-label text-brand-taupe truncate mt-0.5 leading-tight">{app.procedureName}</p>}
-      {!compact && app.slots > 1 && app.createdByName && (
-        <p className="text-brand-taupe text-[11px] font-semibold truncate mt-auto">por {app.createdByName}</p>
-      )}
+    <div {...handlers} style={{ top, height }} title={title} className={`${base} flex flex-col gap-0.5 ${compact ? "p-1.5" : "p-2"}`}>
+      <p className="truncate text-[12px] font-semibold leading-tight text-brand-strong">{app.patientName}</p>
+      <p className="text-[11px] font-semibold leading-tight tabular-nums text-brand-primary">{app.timeRange}</p>
+      {app.procedureName && <p className="truncate text-[11px] leading-tight text-brand-taupe">{app.procedureName}</p>}
+      {!compact && app.createdByName && <p className="mt-auto truncate text-[11px] font-semibold leading-tight text-brand-taupe">por {app.createdByName}</p>}
     </div>
   );
 }
